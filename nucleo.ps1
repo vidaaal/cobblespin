@@ -363,7 +363,7 @@ function Vigia {
     try { Olha } catch { Anota "vigia: $($_.Exception.Message)" }
     if ($S.fim -and -not $S.visual) { try { BaixaVisual } catch { Anota "visual: $($_.Exception.Message)" } }
     if ($S.fim -and -not $S.conta -and $k -lt 3) { $k++; LeConta (AchaModrinth) }
-    foreach ($i in 1..15) { if ($S.para -or $S.olha) { $S.olha = $false; break }; Start-Sleep -Milliseconds 200 }
+    foreach ($i in 1..25) { if ($S.para -or $S.olha) { $S.olha = $false; break }; Start-Sleep -Milliseconds 200 }
   }
 }
 
@@ -389,18 +389,27 @@ function MandaComando($alvo, $texto) {
   $x = Start-Process -FilePath (Get-Process -Id $PID).Path -ArgumentList $a -WindowStyle Hidden -PassThru -Wait
   if ($x.ExitCode -ne 0) { throw "O Windows não deixou escrever na janela do servidor (código $($x.ExitCode)). Digite direto nela." }
 }
-function Comanda($texto) { try { $x = ProcessoServidor $S.srv.pasta; if (-not $x) { throw 'O servidor não está ligado.' }; MandaComando ([int]$x.ProcessId) $texto; Diz "Enviado ao servidor: $texto" } catch { Diz $_.Exception.Message } finally { $S.olha = $true; $S.fim = $true } }
+# digita stop, espera o servidor salvar e sair, e fecha a janela preta que fica no "pressione qualquer tecla"
+function FechaServidor {
+  $x = ProcessoServidor $S.srv.pasta; if (-not $x) { throw 'O servidor não está ligado.' }
+  $bat = $null; try { $pai = Get-CimInstance Win32_Process -Filter "ProcessId=$($x.ParentProcessId)"; $avo = Get-CimInstance Win32_Process -Filter "ProcessId=$($pai.ParentProcessId)"; if ($pai.Name -match 'powershell' -and $avo.Name -eq 'cmd.exe') { $bat = [int]$avo.ProcessId } } catch { }
+  Diz 'Fechando o servidor e salvando o mundo' 10
+  MandaComando ([int]$x.ProcessId) 'stop'
+  foreach ($i in 1..180) { Start-Sleep -Seconds 1; if (-not (Get-Process -Id $x.ProcessId -ErrorAction SilentlyContinue)) { break }; $S.pct = 10 + $i / 3 }
+  if (Get-Process -Id $x.ProcessId -ErrorAction SilentlyContinue) { throw 'O servidor não fechou em 3 minutos. Veja a janela dele. Não forcei nada.' }
+  Start-Sleep -Seconds 1; if ($bat) { try { MandaComando $bat '' } catch { Anota "janela antiga: $($_.Exception.Message)" } }
+}
+function Comanda($texto) {
+  try {
+    if ($texto -eq 'stop') { FechaServidor; Diz 'Servidor desligado, com o mundo salvo' 100 }
+    else { $x = ProcessoServidor $S.srv.pasta; if (-not $x) { throw 'O servidor não está ligado.' }; MandaComando ([int]$x.ProcessId) $texto; Diz "Enviado ao servidor: $texto" }
+  } catch { Diz $_.Exception.Message } finally { $S.olha = $true; $S.fim = $true }
+}
 function AbreServidor($p) { Start-Process -FilePath (Join-Path $p '2 - Abrir servidor.bat') -WorkingDirectory $p }
 # Fecha com stop (o servidor salva o mundo), atualiza se houver versao nova e abre de novo
 function ReiniciaServidor {
   try {
-    $p = $S.srv.pasta; $x = ProcessoServidor $p; if (-not $x) { throw 'O servidor não está ligado.' }
-    $bat = $null; try { $pai = Get-CimInstance Win32_Process -Filter "ProcessId=$($x.ParentProcessId)"; $avo = Get-CimInstance Win32_Process -Filter "ProcessId=$($pai.ParentProcessId)"; if ($pai.Name -match 'powershell' -and $avo.Name -eq 'cmd.exe') { $bat = [int]$avo.ProcessId } } catch { }
-    Diz 'Fechando o servidor e salvando o mundo' 10
-    MandaComando ([int]$x.ProcessId) 'stop'
-    foreach ($i in 1..180) { Start-Sleep -Seconds 1; if (-not (Get-Process -Id $x.ProcessId -ErrorAction SilentlyContinue)) { break }; $S.pct = 10 + $i / 3 }
-    if (Get-Process -Id $x.ProcessId -ErrorAction SilentlyContinue) { throw 'O servidor não fechou em 3 minutos. Veja a janela dele. Não forcei nada.' }
-    Start-Sleep -Seconds 1; if ($bat) { try { MandaComando $bat '' } catch { Anota "janela antiga: $($_.Exception.Message)" } }
+    $p = $S.srv.pasta; FechaServidor
     Trabalha; $S.fim = $false
     if ($S.srv.estado -notin 'pronto', 'maisnova', 'semrede') { return }
     AbreServidor $p; Diz 'Servidor ligando de novo. Espere "Tudo pronto! Pode entrar." na janela dele.' 100

@@ -59,7 +59,7 @@ function PintaNoticias {
   $ui.ListaNot.Children.Clear()
   foreach ($n in @($S.visual.noticias | Select-Object -First 3)) {
     $c = $CorTipo[[string]$n.tipo]; if (-not $c) { $c = $CorTipo.NOVIDADE }
-    $b = New-Object Windows.Controls.Border; $b.Background = Pincel '#B3262A36'; $b.CornerRadius = 7; $b.Padding = '10'; $b.Margin = '0,0,0,10'
+    $b = New-Object Windows.Controls.Border; $b.Background = Pincel '#B3262A36'; $b.CornerRadius = 7; $b.Padding = '10'; $b.Margin = '0,0,0,10'; $b.BorderBrush = Pincel '#40FFFFFF'; $b.BorderThickness = 1
     $d = New-Object Windows.Controls.DockPanel
     if ($n.imagem -and (Test-Path -LiteralPath (CaminhoFoto $n.imagem))) {
       $q = New-Object Windows.Controls.Border; $q.Width = 56; $q.Height = 56; $q.CornerRadius = 5; $q.VerticalAlignment = 'Top'; $q.Margin = '0,2,12,0'
@@ -129,7 +129,7 @@ function Pinta {
     'reimportar' { $t = 'O CobbleSpin precisa ser instalado no Modrinth. É só desta vez.'; $b = 'Instalar o jogo'; $ok = [bool]$pub }
     default { $t = "Não deu para atualizar. $($j.msg)"; $ok = [bool]$j.id; $cor = '#FF8A80' }
   }
-  if ($vi.jogo -and $j.estado -in 'pronto', 'maisnova', 'semrede') { $t = "Versão $v, aberto."; $b = 'Jogo aberto'; $ok = $false }
+  if ($vi.jogo -and $j.estado -in 'pronto', 'maisnova', 'semrede') { $t = "Versão $v, aberto."; $b = 'Jogo aberto'; $ok = $false; $cor = '#4CC38A' }
   $ui.TxtJogo.Text = $t; Letreiro $ui.Jogar $b; $ui.Jogar.IsEnabled = $ok -and $fim; Ponto $ui.PtoJogo $cor
   if ($S.conta) { $ui.ContaT.Text = $(if ($vi.jogo) { 'jogando' } else { 'fora do jogo' }); Ponto $ui.ContaP $(if ($vi.jogo) { '#4CC38A' } else { '#8A91A3' }) }
 
@@ -166,6 +166,7 @@ function Pinta {
 function PintaMods {
   $ui.ListaPac.Children.Clear(); $ui.ListaMods.Text = ''; $g = $S.jogo.pasta
   $ui.PastaMods.Visibility = $(if ($g) { 'Visible' } else { 'Collapsed' })
+  $ui.TitMods.Visibility = $(if ($g -and $S.m) { 'Visible' } else { 'Collapsed' })
   if (-not $g -or -not $S.m) { $ui.ModsAviso.Text = 'Os pacotes aparecem aqui depois que o jogo estiver instalado e o launcher conseguir ver a versão publicada.'; return }
   $ui.ModsAviso.Text = $(if ($S.vivo.jogo) { 'Feche o jogo para mudar os pacotes.' } else { 'Desligar um pacote não apaga nada, e as atualizações respeitam a sua escolha.' })
   foreach ($k in $Pacotes) {
