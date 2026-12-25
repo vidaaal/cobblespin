@@ -1,5 +1,11 @@
 [
  {
+  "tipo": "NOVIDADE",
+  "texto": "TAB novo: logo do CobbleSpin, cargo e sinal de quem está online.",
+  "data": "2026-12-25",
+  "imagem": "n-tab.jpg"
+ },
+ {
   "tipo": "CONSERTO",
   "texto": "Venceu a raid e apertou Y? O pokémon é seu, com qualquer bola.",
   "data": "2026-12-25",
