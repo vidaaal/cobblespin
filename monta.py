@@ -6,7 +6,7 @@ import sys,os,json,zipfile,hashlib,base64,io,urllib.parse
 A=os.path.dirname(os.path.abspath(__file__)); mr,kz,out,*notas=sys.argv[1:]; os.makedirs(out,exist_ok=True)
 sha=lambda b:hashlib.sha512(b).hexdigest()
 Z=zipfile.ZipFile(mr); I=json.loads(Z.read('modrinth.index.json')); V=I['versionId']
-F=os.environ.get('FONTE',f'https://github.com/vidaaal/cobblespin/releases/download/v{V}')
+F=os.environ.get('FONTE',f'https://raw.githubusercontent.com/vidaaal/cobblespin/v{V}')
 def poe(nome,b):
     open(os.path.join(out,nome),'wb').write(b); return {'url':f'{F}/{urllib.parse.quote(nome)}','sha512':sha(b),'tamanho':len(b)}
 arq=[{'caminho':f['path'],'sha512':f['hashes']['sha512'],'tamanho':f['fileSize'],'url':f['downloads'][0],'opcional':f['env']['server']=='unsupported','modo':'sempre'} for f in I['files']]

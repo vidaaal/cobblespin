@@ -2,7 +2,7 @@
 param([switch]$SoNucleo, [string]$Casa = '', [string]$Retrato = '', [string]$Fonte = '')
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
-if (-not $Fonte) { $Fonte = 'https://github.com/vidaaal/cobblespin/releases/latest/download' }
+if (-not $Fonte) { $Fonte = 'https://raw.githubusercontent.com/vidaaal/cobblespin/main/publicado' }
 if (-not $Casa) { $Casa = Join-Path $env:LOCALAPPDATA 'CobbleSpin' }
 $Eu = $PSCommandPath
 $ServidorDllSqlite = 'winsqlite3'
