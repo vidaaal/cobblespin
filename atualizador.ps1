@@ -312,6 +312,8 @@ $LETRA = '@@LETRA@@'
       <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Background" Value="#3A314C"/><Setter TargetName="s" Property="Background" Value="#2A2338"/><Setter Property="Foreground" Value="#B0A5C4"/></Trigger>
      </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
   </Style>
+  <Style x:Key="Principal" TargetType="Button" BasedOn="{StaticResource Bloco}"><Setter Property="Foreground" Value="#21182E"/></Style>
+  <Style x:Key="Segundo" TargetType="Button" BasedOn="{StaticResource Bloco}"><Setter Property="Foreground" Value="#FFFFFF"/></Style>
   <Style x:Key="Leve" TargetType="Button">
    <Setter Property="Foreground" Value="#C9B0FF"/><Setter Property="FontSize" Value="13"/><Setter Property="Cursor" Value="Hand"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="Transparent" CornerRadius="4" Padding="8,5" BorderThickness="1" BorderBrush="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
@@ -336,8 +338,8 @@ $LETRA = '@@LETRA@@'
    <StackPanel Width="350" HorizontalAlignment="Left" Margin="362,22,0,0"><TextBlock Text="Servidor" FontFamily="{DynamicResource Pixel}" FontSize="24"/><TextBlock x:Name="TxtSrv" TextWrapping="Wrap" Foreground="#D3C9E3" LineHeight="20" MaxHeight="80" TextTrimming="CharacterEllipsis"/></StackPanel>
    <TextBlock x:Name="Status" Width="306" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="44,0,0,19" FontSize="13" Foreground="#B5A9C9" TextWrapping="Wrap" MaxHeight="36" TextTrimming="CharacterEllipsis"/>
    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="354,0,0,13"><Button x:Name="DeNovo" Style="{StaticResource Leve}" Content="Conferir de novo" IsEnabled="False"/><Button x:Name="Trocar" Style="{StaticResource Leve}" Content="Trocar pasta do servidor" Visibility="Collapsed"/></StackPanel>
-   <Button x:Name="Jogar" Style="{StaticResource Bloco}" Width="260" Height="68" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,24,36,0" Background="#F5C451" BorderBrush="#B0701E" Foreground="#21182E" FontSize="38" Content="JOGAR" IsEnabled="False"/>
-   <Button x:Name="Ligar" Style="{StaticResource Bloco}" Width="260" Height="44" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,104,36,0" Background="#8B4DEB" BorderBrush="#5A2AA8" Foreground="#FFFFFF" FontSize="24" Content="Ligar servidor" IsEnabled="False"/>
+   <Button x:Name="Jogar" Style="{StaticResource Principal}" Width="260" Height="68" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,24,36,0" Background="#F5C451" BorderBrush="#B0701E" FontSize="38" Content="JOGAR" IsEnabled="False"/>
+   <Button x:Name="Ligar" Style="{StaticResource Segundo}" Width="260" Height="44" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,104,36,0" Background="#8B4DEB" BorderBrush="#5A2AA8" FontSize="24" Content="Ligar servidor" IsEnabled="False"/>
   </Grid>
  </Grid>
 </Window>
@@ -399,6 +401,7 @@ function PintaCartoes {
     'reimportar' { $t = 'O CobbleSpin precisa ser instalado no Modrinth. É só desta vez.'; $b = 'Instalar o jogo'; $ok = [bool]$S.publicada }
     default { $t = "Não deu para atualizar. $($j.msg)"; $b = 'JOGAR'; $ok = [bool]$j.id }
   }
+  if ($fim -and $j.pasta -and $j.estado -in 'pronto', 'maisnova', 'semrede' -and ($jj = JarJojo (Join-Path $j.pasta 'mods')) -and (EmUso $jj.arquivo)) { $t = "Versão $v, aberto."; $b = 'Jogo aberto'; $ok = $false }
   $ui.TxtJogo.Text = $t; Rotulo $ui.Jogar $b; $ui.Jogar.IsEnabled = $ok -and $fim
   $s2 = $S.srv; $v = $s2.versao; $b = 'Ligar servidor'
   switch ($s2.estado) {
@@ -470,6 +473,6 @@ $w.Add_ContentRendered({
     }
     $rel.Start(); CriaAtalho; Comeca 'Trabalha'
   })
-if ($Retrato) { $S.jogo = @{ estado = 'pronto'; versao = '1.3.2' }; $S.srv = @{ estado = 'pronto'; versao = '1.3.2'; pasta = 'C:\Exemplo\Servidor-JoJo' }; $S.publicada = '1.3.2'; $S.notas = @('Venceu a raid ou o colosso e apertou Y com uma pokébola na mão: o pokémon é seu, com qualquer bola.', 'A bola aparece balançando na sua frente, e um cartão diz se foi pro time ou pra qual caixa do PC.', 'As skins do altar não mostram mais códigos no nome.'); $S.fim = $true; $S.pct = 100; $ui.Barra.Width = 1040; $ui.Status.Text = 'Tudo na versão mais nova'; PintaCartoes }
+if ($Retrato) { $S.jogo = @{ estado = 'pronto'; versao = '1.3.3' }; $S.srv = @{ estado = 'pronto'; versao = '1.3.3'; pasta = 'C:\Exemplo\Servidor-JoJo' }; $S.publicada = '1.3.3'; $S.notas = @('Venceu a raid ou o colosso e apertou Y com uma pokébola na mão: o pokémon é seu, com qualquer bola.', 'A bola aparece balançando na sua frente, e um cartão diz se foi pro time ou pra qual caixa do PC.', 'As skins do altar não mostram mais códigos no nome.'); $S.fim = $true; $S.pct = 100; $ui.Barra.Width = 1040; $ui.Status.Text = 'Tudo na versão mais nova'; PintaCartoes }
 [void]$w.ShowDialog()
 if ($ps) { try { $ps.Stop() } catch { } }
