@@ -26,7 +26,7 @@ $ui.Maximiza.Add_Click({ $w.WindowState = $(if ($w.WindowState -eq 'Maximized') 
 $w.Add_StateChanged({ $m = $w.WindowState -eq 'Maximized'; $ui.Tudo.Margin = $(if ($m) { '7' } else { '0' }); $ui.Maximiza.Content = [string][char]$(if ($m) { 0xE923 } else { 0xE922 }); $ui.Maximiza.ToolTip = $(if ($m) { 'Restaurar' } else { 'Maximizar' }) })
 $cfg = LeConfig; $anima = [Windows.SystemParameters]::ClientAreaAnimation
 
-# --- bola da logo gira enquanto trabalha
+# --- a bola verde da logo gira enquanto trabalha
 $giro = $ui.Bola.RenderTransform; $script:girando = $false
 function Gira($liga) {
   if ($liga -eq $script:girando -or -not $anima) { return }
