@@ -195,7 +195,7 @@ function PintaConfig {
 }
 function MostraAba($a) {
   foreach ($p in 'Inicio', 'Mods', 'Config', 'Console') { $ui["Pag$p"].Visibility = $(if ($p -eq $a) { 'Visible' } else { 'Collapsed' }) }
-  if ($a -eq 'Mods') { PintaMods } elseif ($a -eq 'Config') { PintaConfig } elseif ($a -eq 'Console') { $script:logVisto = $null; Pinta; $ui.Log.ScrollToEnd() }
+  if ($a -eq 'Mods') { PintaMods } elseif ($a -eq 'Config') { PintaConfig } elseif ($a -eq 'Console') { $script:logVisto = $null; Pinta; $ui.Log.UpdateLayout(); $ui.Log.ScrollToEnd() }
 }
 $ui.AbaInicio.Add_Checked({ MostraAba 'Inicio' }); $ui.AbaMods.Add_Checked({ MostraAba 'Mods' }); $ui.AbaConfig.Add_Checked({ MostraAba 'Config' }); $ui.AbaConsole.Add_Checked({ MostraAba 'Console' })
 
