@@ -1,4 +1,4 @@
-# Atualizador do CobbleSpin: confere a versao publicada, baixa so o que mudou e abre o jogo ou o servidor.
+# Launcher do CobbleSpin: confere a versao publicada, baixa so o que mudou e abre o jogo ou o servidor.
 param([switch]$SoNucleo, [string]$Casa = '', [string]$Retrato = '', [string]$Fonte = '')
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -292,48 +292,75 @@ if (-not $minha) { exit }
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, System.Windows.Forms
 function DeBase64($t) { return , [Convert]::FromBase64String(($t -replace '\s', '')) }
 function Imagem($t) { $b = New-Object Windows.Media.Imaging.BitmapImage; $b.BeginInit(); $b.CacheOption = 'OnLoad'; $b.StreamSource = New-Object IO.MemoryStream (, (DeBase64 $t)); $b.EndInit(); $b.Freeze(); return $b }
-$FOTO = '@@FOTO@@'
+$FUNDO = '@@FUNDO@@'
+$LETRAS = '@@LETRAS@@'
+$BOLA = '@@BOLA@@'
 $ICONE = '@@ICONE@@'
+$LETRA = '@@LETRA@@'
 [xml]$x = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-  Title="CobbleSpin" Width="760" SizeToContent="Height" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen" Background="#17131F" FontFamily="Segoe UI" Foreground="#F4F0FA" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  Title="CobbleSpin" Width="1040" Height="620" WindowStyle="None" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen" Background="#17121F" FontFamily="Segoe UI" FontSize="14" Foreground="#F6F1FC" UseLayoutRounding="True" SnapsToDevicePixels="True">
  <Window.Resources>
-  <Style x:Key="Forte" TargetType="Button">
-   <Setter Property="Foreground" Value="#1B1526"/><Setter Property="Background" Value="#F5C451"/><Setter Property="FontSize" Value="15"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Height" Value="42"/><Setter Property="Cursor" Value="Hand"/>
-   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="6" BorderThickness="2" BorderBrush="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.88"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#FFFFFF"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Background" Value="#3A3348"/><Setter Property="Foreground" Value="#A79DB8"/><Setter Property="Cursor" Value="Arrow"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  <Style x:Key="Bloco" TargetType="Button">
+   <Setter Property="FontFamily" Value="{DynamicResource Pixel}"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+     <Border x:Name="s" Background="{TemplateBinding BorderBrush}" CornerRadius="4"><Grid><Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="4" Margin="0,0,0,5"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border x:Name="f" BorderThickness="2" BorderBrush="Transparent" CornerRadius="4"/></Grid></Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.9"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Margin" Value="0,3,0,2"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="f" Property="BorderBrush" Value="#FFFFFF"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Background" Value="#3A314C"/><Setter TargetName="s" Property="Background" Value="#2A2338"/><Setter Property="Foreground" Value="#B0A5C4"/></Trigger>
+     </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style x:Key="Leve" TargetType="Button">
-   <Setter Property="Foreground" Value="#C9B8F5"/><Setter Property="FontSize" Value="13"/><Setter Property="Cursor" Value="Hand"/>
-   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="Transparent" CornerRadius="4" Padding="8,5" BorderThickness="1" BorderBrush="Transparent"><ContentPresenter/></Border>
-    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#2A2438"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#C9B8F5"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+   <Setter Property="Foreground" Value="#C9B0FF"/><Setter Property="FontSize" Value="13"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="Transparent" CornerRadius="4" Padding="8,5" BorderThickness="1" BorderBrush="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#3A314C"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#C9B0FF"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
   </Style>
  </Window.Resources>
- <StackPanel>
-  <Grid Height="230" ClipToBounds="True">
-   <Image x:Name="Foto" Stretch="UniformToFill" VerticalAlignment="Center"/>
-   <Border><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#0017131F" Offset="0.35"/><GradientStop Color="#FF17131F" Offset="1"/></LinearGradientBrush></Border.Background></Border>
-   <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="28,0,28,8">
-    <Image x:Name="Logo" Width="52" Height="52" RenderOptions.BitmapScalingMode="HighQuality"/>
-    <StackPanel Margin="14,0,0,0" VerticalAlignment="Center"><TextBlock Text="CobbleSpin" FontSize="30" FontWeight="Bold"/><TextBlock x:Name="Publicada" FontSize="13" Foreground="#CFC6DE" Text=" "/></StackPanel>
-   </StackPanel>
+ <Grid ClipToBounds="True">
+  <Image x:Name="Fundo" Width="1040" Height="620" Stretch="Fill" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+  <Border><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#E617121F" Offset="0"/><GradientStop Color="#B817121F" Offset="0.38"/><GradientStop Color="#0017121F" Offset="0.72"/></LinearGradientBrush></Border.Background></Border>
+  <Border Height="190" VerticalAlignment="Top" Margin="0,260,0,0"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#0017121F" Offset="0"/><GradientStop Color="#FF17121F" Offset="1"/></LinearGradientBrush></Border.Background></Border>
+  <Border x:Name="Arrasta" Background="Transparent" Height="448" VerticalAlignment="Top"/>
+  <Image x:Name="Letras" Width="522" Height="138" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="36,60,0,0" IsHitTestVisible="False" RenderOptions.BitmapScalingMode="HighQuality"/>
+  <Image x:Name="Bola" Width="114" Height="114" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="93,72,0,0" IsHitTestVisible="False" RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.5,0.5"><Image.RenderTransform><RotateTransform Angle="0"/></Image.RenderTransform></Image>
+  <StackPanel x:Name="Novidades" Width="430" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="44,230,0,0" MaxHeight="210" Visibility="Hidden" IsHitTestVisible="False"><TextBlock x:Name="TitNovas" FontFamily="{DynamicResource Pixel}" FontSize="24"/><StackPanel x:Name="ListaNovas"/></StackPanel>
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,10,0">
+   <Button x:Name="Minimiza" Style="{StaticResource Leve}" Width="40" Height="34" ToolTip="Minimizar" AutomationProperties.Name="Minimizar" Background="#8017121F"><Path Data="M0,6 H12" Stroke="#FFFFFF" StrokeThickness="2"/></Button>
+   <Button x:Name="Fecha" Style="{StaticResource Leve}" Width="40" Height="34" ToolTip="Fechar" AutomationProperties.Name="Fechar"><Path Data="M0,0 L11,11 M11,0 L0,11" Stroke="#FFFFFF" StrokeThickness="2"/></Button>
+  </StackPanel>
+  <Grid Height="172" VerticalAlignment="Bottom" Background="#17121F">
+   <Border Height="4" VerticalAlignment="Top" Background="#2C2440"/><Border x:Name="Barra" Height="4" Width="0" HorizontalAlignment="Left" VerticalAlignment="Top" Background="#F5C451"/>
+   <StackPanel Width="290" HorizontalAlignment="Left" Margin="44,22,0,0"><TextBlock Text="Jogo" FontFamily="{DynamicResource Pixel}" FontSize="24"/><TextBlock x:Name="TxtJogo" TextWrapping="Wrap" Foreground="#D3C9E3" LineHeight="20" MaxHeight="80" TextTrimming="CharacterEllipsis"/></StackPanel>
+   <StackPanel Width="350" HorizontalAlignment="Left" Margin="362,22,0,0"><TextBlock Text="Servidor" FontFamily="{DynamicResource Pixel}" FontSize="24"/><TextBlock x:Name="TxtSrv" TextWrapping="Wrap" Foreground="#D3C9E3" LineHeight="20" MaxHeight="80" TextTrimming="CharacterEllipsis"/></StackPanel>
+   <TextBlock x:Name="Status" Width="306" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="44,0,0,19" FontSize="13" Foreground="#B5A9C9" TextWrapping="Wrap" MaxHeight="36" TextTrimming="CharacterEllipsis"/>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="354,0,0,13"><Button x:Name="DeNovo" Style="{StaticResource Leve}" Content="Conferir de novo" IsEnabled="False"/><Button x:Name="Trocar" Style="{StaticResource Leve}" Content="Trocar pasta do servidor" Visibility="Collapsed"/></StackPanel>
+   <Button x:Name="Jogar" Style="{StaticResource Bloco}" Width="260" Height="68" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,24,36,0" Background="#F5C451" BorderBrush="#B0701E" Foreground="#21182E" FontSize="38" Content="JOGAR" IsEnabled="False"/>
+   <Button x:Name="Ligar" Style="{StaticResource Bloco}" Width="260" Height="44" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,104,36,0" Background="#8B4DEB" BorderBrush="#5A2AA8" Foreground="#FFFFFF" FontSize="24" Content="Ligar servidor" IsEnabled="False"/>
   </Grid>
-  <Grid Margin="28,16,28,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="28"/><ColumnDefinition/></Grid.ColumnDefinitions>
-   <DockPanel LastChildFill="True"><Button x:Name="Jogar" DockPanel.Dock="Bottom" Style="{StaticResource Forte}" Content="Jogar" IsEnabled="False" Margin="0,12,0,0"/>
-    <StackPanel><TextBlock Text="Jogo" FontSize="17" FontWeight="SemiBold"/><TextBlock x:Name="TxtJogo" TextWrapping="Wrap" FontSize="13.5" Foreground="#CFC6DE" Margin="0,4,0,0" MinHeight="56"/></StackPanel></DockPanel>
-   <DockPanel Grid.Column="2" LastChildFill="True"><Button x:Name="Ligar" DockPanel.Dock="Bottom" Style="{StaticResource Forte}" Background="#A78BFA" Content="Ligar servidor" IsEnabled="False" Margin="0,12,0,0"/>
-    <StackPanel><TextBlock Text="Servidor" FontSize="17" FontWeight="SemiBold"/><TextBlock x:Name="TxtSrv" TextWrapping="Wrap" FontSize="13.5" Foreground="#CFC6DE" Margin="0,4,0,0" MinHeight="56"/></StackPanel></DockPanel>
-  </Grid>
-  <DockPanel x:Name="LinhaPasta" Margin="28,8,20,0" Visibility="Collapsed"><Button x:Name="Trocar" DockPanel.Dock="Right" Style="{StaticResource Leve}" Content="Trocar pasta"/><TextBlock x:Name="TxtPasta" FontSize="12.5" Foreground="#A79DB8" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/></DockPanel>
-  <StackPanel x:Name="Novidades" Margin="28,18,28,0" Visibility="Collapsed"><TextBlock x:Name="TitNovas" FontSize="13.5" FontWeight="SemiBold"/><TextBlock x:Name="TxtNovas" TextWrapping="Wrap" FontSize="13" Foreground="#CFC6DE" Margin="0,3,0,0" LineHeight="19"/></StackPanel>
-  <ProgressBar x:Name="Barra" Height="6" Margin="28,20,28,0" Minimum="0" Maximum="100" Background="#2A2438" Foreground="#F5C451" BorderThickness="0"/>
-  <DockPanel Margin="28,8,20,16"><Button x:Name="DeNovo" DockPanel.Dock="Right" Style="{StaticResource Leve}" Content="Conferir de novo" IsEnabled="False" VerticalAlignment="Top"/><TextBlock x:Name="Status" TextWrapping="Wrap" FontSize="13" Foreground="#CFC6DE" VerticalAlignment="Center" Margin="0,5,12,5"/></DockPanel>
- </StackPanel>
+ </Grid>
 </Window>
 '@
+# agrupa na barra de tarefas como CobbleSpin, e nao como PowerShell
+try { Add-Type -Namespace CobbleSpin -Name Barra -MemberDefinition '[DllImport("shell32.dll", CharSet=CharSet.Unicode)] public static extern int SetCurrentProcessExplicitAppUserModelID(string id);'; [void][CobbleSpin.Barra]::SetCurrentProcessExplicitAppUserModelID('CobbleSpin.Launcher') } catch { Anota "barra: $($_.Exception.Message)" }
 $w = [Windows.Markup.XamlReader]::Load((New-Object Xml.XmlNodeReader $x))
-$ui = @{}; foreach ($n in 'Foto', 'Logo', 'Publicada', 'Jogar', 'TxtJogo', 'Ligar', 'TxtSrv', 'Novidades', 'TitNovas', 'TxtNovas', 'Barra', 'DeNovo', 'Status', 'LinhaPasta', 'TxtPasta', 'Trocar') { $ui[$n] = $w.FindName($n) }
-$ui.Foto.Source = Imagem $FOTO; $ui.Logo.Source = Imagem $ICONE; $w.Icon = $ui.Logo.Source
+$ui = @{}; foreach ($n in 'Fundo', 'Letras', 'Bola', 'Arrasta', 'Minimiza', 'Fecha', 'Novidades', 'TitNovas', 'ListaNovas', 'Barra', 'TxtJogo', 'TxtSrv', 'Status', 'DeNovo', 'Trocar', 'Jogar', 'Ligar') { $ui[$n] = $w.FindName($n) }
+$ui.Fundo.Source = Imagem $FUNDO; $ui.Letras.Source = Imagem $LETRAS; $ui.Bola.Source = Imagem $BOLA; $w.Icon = Imagem $ICONE
+try { $lf = Join-Path $Casa 'Jersey10.ttf'; if (-not (Test-Path -LiteralPath $lf)) { [IO.File]::WriteAllBytes($lf, (DeBase64 $LETRA)) }
+  $w.Resources['Pixel'] = [Windows.Media.FontFamily]::new([Uri]($Casa.TrimEnd('\') + '\'), './#Jersey 10') } catch { Anota "letra: $($_.Exception.Message)" }
+$ui.Arrasta.Add_MouseLeftButtonDown({ try { $w.DragMove() } catch { } })
+$ui.Minimiza.Add_Click({ $w.WindowState = 'Minimized' }); $ui.Fecha.Add_Click({ $w.Close() })
+$giro = $ui.Bola.RenderTransform; $script:girando = $false
+function Gira($liga) {
+  if ($liga -eq $script:girando -or -not [Windows.SystemParameters]::ClientAreaAnimation) { return }
+  $script:girando = $liga; $p = [Windows.Media.RotateTransform]::AngleProperty; $de = $giro.Angle % 360
+  $an = New-Object Windows.Media.Animation.DoubleAnimation; $an.From = $de
+  if ($liga) { $an.To = $de + 360; $an.Duration = [Windows.Duration][TimeSpan]::FromSeconds(1.6); $an.RepeatBehavior = [Windows.Media.Animation.RepeatBehavior]::Forever }
+  else { $an.To = 360; $an.Duration = [Windows.Duration][TimeSpan]::FromSeconds(1.2); $an.EasingFunction = New-Object Windows.Media.Animation.CubicEase }
+  $giro.BeginAnimation($p, $an)
+}
+function Rotulo($b, $t) { $b.Content = $t; if ($b -eq $ui.Jogar) { $b.FontSize = $(if ($t -eq 'JOGAR') { 38 } else { 26 }) } }
 
 function CriaAtalho {
   $c = LeConfig; if ($c.atalho) { return }
@@ -363,16 +390,16 @@ function Comeca($tarefa) {
 function PintaCartoes {
   $j = $S.jogo; $v = $j.versao; $fim = $S.fim
   switch ($j.estado) {
-    'conferindo' { $t = 'Conferindo.'; $b = 'Jogar'; $ok = $false }
-    'pronto' { $t = "Versão $v, pronta para jogar."; $b = 'Jogar'; $ok = $true }
-    'maisnova' { $t = "Versão $v, mais nova que a publicada. Não mexi nela."; $b = 'Jogar'; $ok = $true }
-    'semrede' { $t = "Versão $v. Não consegui ver se saiu outra."; $b = 'Jogar'; $ok = $true }
-    'aberto' { $t = "O jogo está aberto na $v. Feche o jogo e clique em Conferir de novo para receber a $($S.publicada)."; $b = 'Jogar'; $ok = $false }
-    'semmodrinth' { $t = 'Falta o Modrinth App neste PC. Instale, entre com a sua conta do Minecraft e volte aqui.'; $b = 'Baixar o Modrinth App'; $ok = $true }
+    'conferindo' { $t = 'Conferindo.'; $b = 'JOGAR'; $ok = $false }
+    'pronto' { $t = "Versão $v, pronta para jogar."; $b = 'JOGAR'; $ok = $true }
+    'maisnova' { $t = "Versão $v, mais nova que a publicada. Não mexi nela."; $b = 'JOGAR'; $ok = $true }
+    'semrede' { $t = "Versão $v. Não consegui ver se saiu outra."; $b = 'JOGAR'; $ok = $true }
+    'aberto' { $t = "O jogo está aberto na $v. Feche o jogo e clique em Conferir de novo para receber a $($S.publicada)."; $b = 'JOGAR'; $ok = $false }
+    'semmodrinth' { $t = 'Falta o Modrinth App neste PC. Instale, entre com a sua conta do Minecraft e volte aqui.'; $b = 'Baixar o Modrinth'; $ok = $true }
     'reimportar' { $t = 'O CobbleSpin precisa ser instalado no Modrinth. É só desta vez.'; $b = 'Instalar o jogo'; $ok = [bool]$S.publicada }
-    default { $t = "Não deu para atualizar. $($j.msg)"; $b = 'Jogar'; $ok = [bool]$j.id }
+    default { $t = "Não deu para atualizar. $($j.msg)"; $b = 'JOGAR'; $ok = [bool]$j.id }
   }
-  $ui.TxtJogo.Text = $t; $ui.Jogar.Content = $b; $ui.Jogar.IsEnabled = $ok -and $fim
+  $ui.TxtJogo.Text = $t; Rotulo $ui.Jogar $b; $ui.Jogar.IsEnabled = $ok -and $fim
   $s2 = $S.srv; $v = $s2.versao; $b = 'Ligar servidor'
   switch ($s2.estado) {
     'conferindo' { $t = 'Conferindo.'; $ok = $false }
@@ -380,22 +407,25 @@ function PintaCartoes {
     'maisnova' { $t = "Versão $v, mais nova que a publicada. Não mexi nela."; $ok = $true }
     'semrede' { $t = "Versão $v. Não consegui ver se saiu outra."; $ok = $true }
     'aberto' { $t = "Ligado na $v. Para receber a $($S.publicada), digite stop na janela do servidor e clique em Conferir de novo."; $ok = $false }
-    'nenhum' { $t = 'Nenhum servidor neste PC. Se você só joga, não precisa.'; $b = 'Tenho um, escolher a pasta'; $ok = $true }
+    'nenhum' { $t = 'Nenhum servidor neste PC. Se você só joga, não precisa.'; $b = 'Escolher a pasta'; $ok = $true }
     'semeula' { $t = 'Falta aceitar os termos do Minecraft. O instalador vai perguntar.'; $b = 'Abrir o instalador'; $ok = $true }
     default { $t = "Não deu para atualizar. $($s2.msg)"; $ok = $false }
   }
   $script:ligado = $false
   if ($fim -and $s2.pasta -and $s2.estado -in 'pronto', 'maisnova', 'semrede' -and (ServidorLigado $s2.pasta)) { $script:ligado = $true; $t = "Versão $v, ligado."; $b = 'Servidor ligado'; $ok = $false }
   $ui.TxtSrv.Text = $t; $ui.Ligar.Content = $b; $ui.Ligar.IsEnabled = $ok -and $fim
-  $ui.Publicada.Text = $(if ($S.publicada) { "Versão mais nova: $($S.publicada)" } else { ' ' })
-  if ($S.notas.Count) { $ui.TitNovas.Text = "O que mudou na $($S.publicada)"; $ui.TxtNovas.Text = (@($S.notas) -join "`n"); $ui.Novidades.Visibility = 'Visible' }
-  $ui.DeNovo.IsEnabled = $fim
-  if ($s2.pasta) { $ui.LinhaPasta.Visibility = 'Visible'; $ui.TxtPasta.Text = "Pasta do servidor: $($s2.pasta)"; $ui.TxtPasta.ToolTip = $s2.pasta; $ui.Trocar.IsEnabled = $fim }
+  if ($S.notas.Count) {
+    $ui.TitNovas.Text = "O que mudou na $($S.publicada)"; $ui.ListaNovas.Children.Clear()
+    foreach ($n in $S.notas) { $tb = New-Object Windows.Controls.TextBlock; $tb.Text = $n; $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 20; $tb.Margin = '0,8,0,0'; $tb.Foreground = '#E4DCF0'; [void]$ui.ListaNovas.Children.Add($tb) }
+    $ui.Novidades.Visibility = 'Visible'
+  }
+  $ui.DeNovo.IsEnabled = $fim; $ui.Trocar.IsEnabled = $fim
+  if ($s2.pasta) { $ui.Trocar.Visibility = 'Visible'; $ui.Trocar.ToolTip = "Agora: $($s2.pasta)" }
 }
 $conta = 0
 $rel = New-Object Windows.Threading.DispatcherTimer; $rel.Interval = [TimeSpan]::FromMilliseconds(120)
 $rel.Add_Tick({
-    $ui.Barra.Value = $S.pct; $ui.Status.Text = $S.texto
+    $ui.Barra.Width = 10.4 * $S.pct; Gira (-not $S.fim); $ui.Status.Text = $S.texto
     if ($S.reinicia) { $rel.Stop(); $trava.ReleaseMutex(); Start-Process -WindowStyle Hidden -FilePath (Get-Process -Id $PID).Path -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $Eu + '"'); $w.Close(); return }
     $script:conta++
     $k = "$($S.fim)|$($S.jogo.estado)|$($S.srv.estado)|$($S.publicada)"
@@ -440,6 +470,6 @@ $w.Add_ContentRendered({
     }
     $rel.Start(); CriaAtalho; Comeca 'Trabalha'
   })
-if ($Retrato) { $S.jogo = @{ estado = 'pronto'; versao = '1.3.2' }; $S.srv = @{ estado = 'pronto'; versao = '1.3.2'; pasta = 'C:\Exemplo\Servidor-JoJo' }; $S.publicada = '1.3.2'; $S.notas = @('Captura das raids refeita, com a bola balançando na sua frente.', 'Nomes das skins do altar sem código.'); $S.fim = $true; $S.pct = 100; $ui.Barra.Value = 100; $ui.Status.Text = 'Tudo na versão mais nova'; PintaCartoes }
+if ($Retrato) { $S.jogo = @{ estado = 'pronto'; versao = '1.3.2' }; $S.srv = @{ estado = 'pronto'; versao = '1.3.2'; pasta = 'C:\Exemplo\Servidor-JoJo' }; $S.publicada = '1.3.2'; $S.notas = @('Venceu a raid ou o colosso e apertou Y com uma pokébola na mão: o pokémon é seu, com qualquer bola.', 'A bola aparece balançando na sua frente, e um cartão diz se foi pro time ou pra qual caixa do PC.', 'As skins do altar não mostram mais códigos no nome.'); $S.fim = $true; $S.pct = 100; $ui.Barra.Width = 1040; $ui.Status.Text = 'Tudo na versão mais nova'; PintaCartoes }
 [void]$w.ShowDialog()
 if ($ps) { try { $ps.Stop() } catch { } }

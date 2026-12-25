@@ -32,7 +32,8 @@ kit=poe('servidor-kit.zip',o.getvalue())
 ant=set(json.load(open(f'{A}/antigos.json')))|{a['caminho'] for a in arq if a['modo']=='sempre'}
 json.dump(sorted(ant),open(f'{A}/antigos.json','w'),indent=1,ensure_ascii=False)
 b64=lambda f:base64.b64encode(open(f'{A}/{f}','rb').read()).decode()
-p=open(f'{A}/atualizador.ps1',encoding='utf-8-sig').read().replace('@@FOTO@@',b64('foto.jpg')).replace('@@ICONE@@',b64('icone.png'))
+p=open(f'{A}/atualizador.ps1',encoding='utf-8-sig').read()
+for k,v in {'FUNDO':'fundo.jpg','LETRAS':'letras.png','BOLA':'bola.png','ICONE':'icone.png','LETRA':'Jersey10.ttf'}.items(): p=p.replace(f'@@{k}@@',b64(v))
 prog=poe('atualizador.ps1',b'\xef\xbb\xbf'+p.replace('\r\n','\n').replace('\n','\r\n').encode())
 poe('Instalar CobbleSpin.bat'.replace(' ','-'),open(f'{A}/Instalar CobbleSpin.bat').read().replace('\n','\r\n').encode())
 m={'formato':1,'versao':V,'notas':notas,'programa':prog,
