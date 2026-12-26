@@ -1,5 +1,11 @@
 [
  {
+  "tipo": "CONSERTO",
+  "texto": "Caminhos livres e árvores consertadas em todas as ilhas.",
+  "data": "2026-12-26",
+  "imagem": "n-caminhos.jpg"
+ },
+ {
   "tipo": "NOVIDADE",
   "texto": "TAB novo: logo do CobbleSpin, cargo e sinal de quem está online.",
   "data": "2026-12-25",
