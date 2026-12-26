@@ -1,6 +1,18 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Inventário de skins: digite /skins, escolha o pokémon e vista.",
+  "data": "2026-12-26",
+  "imagem": "n-skins.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "97 skins aposentadas: não saem mais. Quem tem usa e vende.",
+  "data": "2026-12-26",
+  "imagem": "n-desafios.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Menu novo: JOGAR entra direto no servidor e as skins giram em 3D.",
   "data": "2026-12-26",
   "imagem": "n-menu.jpg"
