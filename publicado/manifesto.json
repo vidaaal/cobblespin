@@ -1,72 +1,82 @@
 {
  "formato": 1,
- "versao": "1.3.4",
+ "versao": "1.3.5",
  "notas": [
-  "TAB novo com a logo do CobbleSpin"
+  "Caminhos livres e árvores consertadas em todas as ilhas"
  ],
  "programa": {
-  "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/atualizador.ps1",
-  "sha512": "3c5ee4638e4660fe9f730ff032fec4d99c5dfb55a45ba9fe9d6af306b401cde4a4a4299cd75f968aad4dc980618c82a83376a34a1a5263ce2f96e952b8c78912",
-  "tamanho": 918631
+  "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/atualizador.ps1",
+  "sha512": "cece7cb6364f0e59fe84bb14e7b75d5a1d1cd0eaacb0414e8e5597bd776c7e2892c083028feb015b1baa128000162decc6dc75cb4fd62b9379ab2e4bc0123f66",
+  "tamanho": 822343
  },
  "visual": {
   "fotos": [
    {
     "lugar": "Casa dos Gachas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/foto-casa-dos-gachas-frente.jpg",
-    "sha512": "610b5d7976f995dfb9df879491ee64cacc76aff56332f6c35d0b4206edd50745f9166dbccc01c10a6fa8b47c4249622c8aa28ef533ce017de096590284a192e6",
-    "tamanho": 303350
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/foto-casa-dos-gachas-frente.jpg",
+    "sha512": "d3c635cd0e86c4fb353990c09ea944d67eeeba7de443142ecde4e4c7a770237f798c6417827a2fbfb939ed5c1b5279bbae6c9286a498848b12c8b240674e6b63",
+    "tamanho": 231134
    },
    {
     "lugar": "Cidade Neon, na Alameda das Lendas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/foto-alameda-cidade-neon.jpg",
-    "sha512": "d6b86cf6fd57b6a2d12b003b6f83c0703ceaecfe879e77d1f7019fa91878c1a173295840a2955d90ae1231d6cc63906c5240a469dbc52c9cb02a1a0ce580a8e9",
-    "tamanho": 235166
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/foto-alameda-cidade-neon.jpg",
+    "sha512": "e3577ff17aaaf39a98035b589ce828131e937eb780fb5340faad22dea41e1b816cf079612915c931826021fb69cc29ca9beee00dfd4de0a2bc44a8f2a1219a2b",
+    "tamanho": 181830
    },
    {
     "lugar": "Praça do spawn",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/foto-spawn-de-cima.jpg",
-    "sha512": "215ff5753553570385a5b6cab08a89aae96642e2255913dee9a0d1b5ac5c21788b3f5a45e975951183f9dbb4142e4881f595d54e4914b85c60e74ccc7b9a1f15",
-    "tamanho": 307548
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/foto-spawn-de-cima.jpg",
+    "sha512": "47603121a6ba5bdf97a28c8d2c7c8726a7bfe2a0283070d74f77e3e00016f19d414759786a899f0f146ca3bb137e4616c8a88dc3dfd031f839006a565df3bac2",
+    "tamanho": 303796
    },
    {
     "lugar": "Por dentro da Casa dos Gachas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/foto-casa-dos-gachas-dentro.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/foto-casa-dos-gachas-dentro.jpg",
     "sha512": "c1cb39aa68a4b3a8376f94be3ef58182dc3838cf23cb526d7ddec60efc22f84b769fec28299dfcd14ae9dc49cb9c582414654816e96f36d6d87daa3b278e8e08",
     "tamanho": 213442
    },
    {
     "lugar": "Alameda das Lendas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/foto-alameda-rua.jpg",
-    "sha512": "1191cb7b0692acea0277e3a88d8d1c018c14254fb18d307dae0de0827c5bfe7d05c0b5d1e8f5e09ce14d67de06c872b26dd92711d6343d09b629f3c9f58e2f3c",
-    "tamanho": 264885
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/foto-alameda-rua.jpg",
+    "sha512": "a7d59e99fac94645f1a81051a5f9788406dc8322ab12f367dae1394f03eec93ad93304b9df606864c1a7a3d2c27939157b30427932a21b47cdfe2222750d97b0",
+    "tamanho": 264010
    },
    {
     "lugar": "Museu das Skins",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/foto-museu-frente.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/foto-museu-frente.jpg",
     "sha512": "a91325bebfe1c548ced573bac5b8002788ca990271d4cf307482658a30711a31af6771ce73b4dc7440d1bc0df4b7d042d6ff8455681fe2394784e0ad2ce2c2a9",
     "tamanho": 256914
    },
    {
     "lugar": "Confeitaria, na Alameda das Lendas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/foto-alameda-confeitaria.jpg",
-    "sha512": "1d281bf0ece5409590c7183fa5c160a464c3e9cdb1294c0b6bb077dd9fd8fd88e548405c89a2497378299b59dd8e9a3a19dd76b192f7b7de0c28437b59959c46",
-    "tamanho": 228082
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/foto-alameda-confeitaria.jpg",
+    "sha512": "67fe97c8d473d1d17880cfb12c427149d37c6bfc64e99b4698fd571c18568be7c0670ebde572a398ea5ac5d4285f2521e3e31d85c81d80ec930cb8b1d906ccc5",
+    "tamanho": 165867
    },
    {
     "lugar": "Vila do spawn",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/foto-spawn-vila.jpg",
-    "sha512": "13627784803b367a42a1585a24604a93512b25786d2881d77f1d153504bbd6251ee3a8357d9fc356ae164dd0d2fb631c6760d0fe141845c5b8b7a6ea75f24b29",
-    "tamanho": 299824
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/foto-spawn-vila.jpg",
+    "sha512": "5886a0de09432fe08616d2fcb18631ac0fbc6aa0cc4499ac8eb9fe6284921cfdad6ef5c9958e128196cee240f9b02e52e2408d8f8db95a926a76f5f8a0b78cff",
+    "tamanho": 276736
    }
   ],
   "noticias": [
+   {
+    "tipo": "CONSERTO",
+    "texto": "Caminhos livres e árvores consertadas em todas as ilhas.",
+    "data": "2026-12-26",
+    "imagem": {
+     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/foto-n-caminhos.jpg",
+     "sha512": "9e175d3e903580d43664c49c9490fa89791bb835b5fadc4c0b53d4dba07995878e2aee48ad41a1c7a4ad3075d99e66a82165de8d230791da9f08804a75095251",
+     "tamanho": 12935
+    }
+   },
    {
     "tipo": "NOVIDADE",
     "texto": "TAB novo: logo do CobbleSpin, cargo e sinal de quem está online.",
     "data": "2026-12-25",
     "imagem": {
-     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/foto-n-tab.jpg",
+     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/foto-n-tab.jpg",
      "sha512": "787f2b3977a1c5f9737dd85ef6d28c306debb40af476bad5dc2714bee6ed99e54fb4e004316a22ad16b9a7b9f4679b470bdf4a71c6462f064e630ca9a6c3ef1d",
      "tamanho": 7387
     }
@@ -76,19 +86,9 @@
     "texto": "Venceu a raid e apertou Y? O pokémon é seu, com qualquer bola.",
     "data": "2026-12-25",
     "imagem": {
-     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/foto-n-captura.jpg",
+     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/foto-n-captura.jpg",
      "sha512": "cd4fc336317e55a5dca54a1298f838d9387082fc6285e39c92725f3a9b160702c9f4e9fa4b0250ed5c542ff7a179c09616d46eeed7c4b6a60f254b16b4d732f0",
      "tamanho": 9186
-    }
-   },
-   {
-    "tipo": "NOVIDADE",
-    "texto": "Alameda das Lendas: 6 temas novos, com 120 skins nos gachas.",
-    "data": "2026-12-25",
-    "imagem": {
-     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/foto-n-alameda.jpg",
-     "sha512": "40918742d82e004060da621c712711afe8354b06ba533a25bdc4af0c5b3ec278aa1ac73955042a4c1091ca796e97cb8a3d262be525d3cc87495530f5081fb06e",
-     "tamanho": 9087
     }
    }
   ]
@@ -97,9 +97,9 @@
   "loader": "0.20.1+1.21.1",
   "loader_antigo": "0.20.1+1.21.1",
   "mrpack": {
-   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/CobbleSpin.mrpack",
-   "sha512": "27ca9e06919fb1079457f3d397893e6f4561851c639d9be7eebe4a93f091603570093934225aa6960c7d0bde79d5b36f090dc60e03822147a8751e0afcc982ef",
-   "tamanho": 27610673
+   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/CobbleSpin.mrpack",
+   "sha512": "120195ec76b2437fb1c2e85eb3520e03ae3c3b76aec79bd76d7561620b86fa54b1268edf4e1b27643d7c549ae78e9892833c72e6ae95ebec8cd69dfc86e4a9fc",
+   "tamanho": 27900166
   },
   "arquivos": [
    {
@@ -319,16 +319,16 @@
     "modo": "sempre"
    },
    {
-    "caminho": "mods/jojo-cobblemon-1.3.4.jar",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/jojo-cobblemon-1.3.4.jar",
-    "sha512": "dd55b000643a64f00ce046706a1a578174af3a042399880549d6368f5116b8a4ebdcbb4f2991a41def3832c60e31226c34f3e58e0640caf6fc9a82a1adbeb2f2",
-    "tamanho": 28338616,
+    "caminho": "mods/jojo-cobblemon-1.3.5.jar",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/jojo-cobblemon-1.3.5.jar",
+    "sha512": "20dffd4aee7f0bbcd93bcf523ca01f641973c48988dfd858e9cfadcd10b037d55360c87e3e91170ca90881f4d273434f898eee5b96e28e90d6b80d20ae45996e",
+    "tamanho": 28693221,
     "opcional": false,
     "modo": "sempre"
    },
    {
     "caminho": "config/daycareplus/server-config.json",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/cfg-config-daycareplus-server-config.json",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/cfg-config-daycareplus-server-config.json",
     "sha512": "25a11a174d7dbde3be432bf65934eb6c2857a0f45b6e3c2f7b7c2e58912444517d8ac5587050731a5b84ce9f00c81a6ffc2bf4422044eded6473d08a1a5447b7",
     "tamanho": 995,
     "opcional": false,
@@ -336,7 +336,7 @@
    },
    {
     "caminho": "config/cobbledollars/common.json",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/cfg-config-cobbledollars-common.json",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/cfg-config-cobbledollars-common.json",
     "sha512": "233e8a01a781ee3d0e3ec5234daa6de15bf48cee22e02bfac4b04a393039fd7668c1f48e6a460fedf20da005c337442ef247e4f7b596824b86f54032d75a177a",
     "tamanho": 199,
     "opcional": false,
@@ -344,7 +344,7 @@
    },
    {
     "caminho": "config/cobbledollars/default_bank.json",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/cfg-config-cobbledollars-default_bank.json",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/cfg-config-cobbledollars-default_bank.json",
     "sha512": "e8317e1c7b2be386d4a915936922c121227bc4ad45f87975472af739c3a0a73e3e552082806f667f0802e2d69489b8eaf8d9863ba8e2fcac83153c8b596ed788",
     "tamanho": 63,
     "opcional": false,
@@ -355,15 +355,15 @@
  "servidor": {
   "kit": {
    "caminho": "servidor-kit.zip",
-   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/servidor-kit.zip",
-   "sha512": "085f4564ec37726c0e3153bd079381d2b48d04f33fb914e6f44cf1a253d339dd203ba02a852b133def20ab237702e82eae5e875c4106ae67e8a694393c5eef91",
+   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/servidor-kit.zip",
+   "sha512": "da42788a8da44c1a3dd58e9686ace68bcdea6dde41c9484629aa9fac3acc16485d34691f605545eeb609bdcccd52cd18ed46a2aff40b23680feb94e63567c355",
    "tamanho": 28990
   },
   "mod": {
-   "caminho": "mods/jojo-cobblemon-1.3.4.jar",
-   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.4/jojo-cobblemon-1.3.4.jar",
-   "sha512": "dd55b000643a64f00ce046706a1a578174af3a042399880549d6368f5116b8a4ebdcbb4f2991a41def3832c60e31226c34f3e58e0640caf6fc9a82a1adbeb2f2",
-   "tamanho": 28338616
+   "caminho": "mods/jojo-cobblemon-1.3.5.jar",
+   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.3.5/jojo-cobblemon-1.3.5.jar",
+   "sha512": "20dffd4aee7f0bbcd93bcf523ca01f641973c48988dfd858e9cfadcd10b037d55360c87e3e91170ca90881f4d273434f898eee5b96e28e90d6b80d20ae45996e",
+   "tamanho": 28693221
   }
  },
  "antigos": [
@@ -401,6 +401,7 @@
   "mods/jojo-cobblemon-1.3.2.jar",
   "mods/jojo-cobblemon-1.3.3.jar",
   "mods/jojo-cobblemon-1.3.4.jar",
+  "mods/jojo-cobblemon-1.3.5.jar",
   "mods/lithium-fabric-0.15.4+mc1.21.1.jar",
   "mods/mega_showdown-fabric-1.4+1.8.4+1.21.1-release.jar",
   "mods/mezz_config-1.21.1-fabric-0.7.6.jar",
