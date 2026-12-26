@@ -1,6 +1,30 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Kits e 8 classes: digite /kits, escolha a sua e pegue seu kit.",
+  "data": "2026-12-26",
+  "imagem": "n-kits.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "Tela nova: cartão de treinador, minimapa e seu time colorido.",
+  "data": "2026-12-26",
+  "imagem": "n-tela.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "VIPs LUME, AURORA e ZÊNITE, só visual. Veja em /vip.",
+  "data": "2026-12-26",
+  "imagem": "n-vip.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "Quadros novos na praça: sua jornada e o mural do servidor.",
+  "data": "2026-12-26",
+  "imagem": "n-quadros.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Casa dos Gachas nova: três portas, uma sala pra cada mundo e /gachas.",
   "data": "2026-12-26",
   "imagem": "n-salas.jpg"
