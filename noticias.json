@@ -1,6 +1,12 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Menu novo: JOGAR entra direto no servidor e as skins giram em 3D.",
+  "data": "2026-12-26",
+  "imagem": "n-menu.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Star Platinum refeito do zero: relógio, punhos fantasmas e ORA ORA!",
   "data": "2026-12-26",
   "imagem": "n-starplatinum.jpg"

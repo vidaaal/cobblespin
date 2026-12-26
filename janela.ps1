@@ -226,7 +226,7 @@ $ui.Jogar.Add_Click({
         $u = 'modrinth://launch/instance/' + [Uri]::EscapeDataString($S.jogo.id); $onde = ''
         if ($S.vivo.responde) { $onde = $(if ($S.srv.pasta) { $pt = PortaLocal $S.srv.pasta; if ($pt -eq 25565) { 'localhost' } else { "localhost:$pt" } } else { (LeConfig).endereco }) }
         if ($onde) { $u += '?server=' + [Uri]::EscapeDataString($onde) }
-        Start-Process $u; $S.texto = $(if ($onde) { 'Abrindo o jogo, direto no servidor' } else { 'Abrindo o jogo pelo Modrinth' })
+        Start-Process $u; $S.texto = $(if ($onde) { 'Abrindo o jogo. No menu, clique em JOGAR' } else { 'Abrindo o jogo pelo Modrinth' })
       } else { Start-Process -FilePath (AchaProgramaModrinth); $S.texto = 'No Modrinth, abra o CobbleSpin e clique em Play' }
     } catch { Anota "jogar: $($_.Exception.Message)"; $S.texto = "Não consegui abrir o Modrinth: $($_.Exception.Message)" }
   })
