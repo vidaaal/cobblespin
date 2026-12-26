@@ -1,0 +1,445 @@
+{
+ "formato": 1,
+ "versao": "1.4.0",
+ "notas": [
+  "Casa dos Gachas nova, com uma sala pra cada mundo",
+  "Vitrine com /gachas",
+  "Celular: aperte C"
+ ],
+ "programa": {
+  "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/atualizador.ps1",
+  "sha512": "cece7cb6364f0e59fe84bb14e7b75d5a1d1cd0eaacb0414e8e5597bd776c7e2892c083028feb015b1baa128000162decc6dc75cb4fd62b9379ab2e4bc0123f66",
+  "tamanho": 822343
+ },
+ "visual": {
+  "fotos": [
+   {
+    "lugar": "Sala de JoJo, na Casa dos Gachas",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/foto-sala-jojo.jpg",
+    "sha512": "231ac6fff32cbc36e0e49f6de545ffc95cd80b81e148085881305eeb52054939f1427355041cfa1836048312084ae06c4d3ad97924941dbdd11ff520c7eba3e1",
+    "tamanho": 275230
+   },
+   {
+    "lugar": "Feira dos Mundos, na Casa dos Gachas",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/foto-sala-temas.jpg",
+    "sha512": "5ee79f01f9339b5d96038d7b6cd48669d93ffef461c271d35cc2254c89d12f230c92e300f08696b03900f4d5f48ba7a4e68e41a3a56df9b57424b4819fcdf93b",
+    "tamanho": 331869
+   },
+   {
+    "lugar": "Mirante das pokébolas",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/foto-mirante-pokebolas.jpg",
+    "sha512": "68861c1a1464b552474d152b36b140644490fe2969d90df6ec52dc746186dbf2736ac15ed898f3b08c832e5bbbc24e2a93fdb5275ad18fc597f38172ca0de794",
+    "tamanho": 299829
+   },
+   {
+    "lugar": "Cachoeira do sul, no spawn",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/foto-cachoeira-do-sul.jpg",
+    "sha512": "b9022910ea8d4ec200264d16a20ec13981fc9359cd937add771e86dbfe6c916e80fe9dd75c6fa10378e2bb09294165bce534fbab5cfa0070b7941b4bba0870b9",
+    "tamanho": 267010
+   },
+   {
+    "lugar": "Casa dos Gachas",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/foto-casa-dos-gachas-frente.jpg",
+    "sha512": "d3c635cd0e86c4fb353990c09ea944d67eeeba7de443142ecde4e4c7a770237f798c6417827a2fbfb939ed5c1b5279bbae6c9286a498848b12c8b240674e6b63",
+    "tamanho": 231134
+   },
+   {
+    "lugar": "Cidade Neon, na Alameda das Lendas",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/foto-alameda-cidade-neon.jpg",
+    "sha512": "e3577ff17aaaf39a98035b589ce828131e937eb780fb5340faad22dea41e1b816cf079612915c931826021fb69cc29ca9beee00dfd4de0a2bc44a8f2a1219a2b",
+    "tamanho": 181830
+   },
+   {
+    "lugar": "Praça do spawn",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/foto-spawn-de-cima.jpg",
+    "sha512": "47603121a6ba5bdf97a28c8d2c7c8726a7bfe2a0283070d74f77e3e00016f19d414759786a899f0f146ca3bb137e4616c8a88dc3dfd031f839006a565df3bac2",
+    "tamanho": 303796
+   },
+   {
+    "lugar": "Por dentro da Casa dos Gachas",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/foto-casa-dos-gachas-dentro.jpg",
+    "sha512": "448943d170c9c961b1b331654cfd34d91fe5c2f7ff02cfe41f796c9e908953bd4bd927af8fb45390e222436e3905070aa4c9731b1a38e52cec98b2f500515106",
+    "tamanho": 397981
+   },
+   {
+    "lugar": "Alameda das Lendas",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/foto-alameda-rua.jpg",
+    "sha512": "a7d59e99fac94645f1a81051a5f9788406dc8322ab12f367dae1394f03eec93ad93304b9df606864c1a7a3d2c27939157b30427932a21b47cdfe2222750d97b0",
+    "tamanho": 264010
+   },
+   {
+    "lugar": "Museu das Skins",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/foto-museu-frente.jpg",
+    "sha512": "a91325bebfe1c548ced573bac5b8002788ca990271d4cf307482658a30711a31af6771ce73b4dc7440d1bc0df4b7d042d6ff8455681fe2394784e0ad2ce2c2a9",
+    "tamanho": 256914
+   },
+   {
+    "lugar": "Confeitaria, na Alameda das Lendas",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/foto-alameda-confeitaria.jpg",
+    "sha512": "67fe97c8d473d1d17880cfb12c427149d37c6bfc64e99b4698fd571c18568be7c0670ebde572a398ea5ac5d4285f2521e3e31d85c81d80ec930cb8b1d906ccc5",
+    "tamanho": 165867
+   },
+   {
+    "lugar": "Vila do spawn",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/foto-spawn-vila.jpg",
+    "sha512": "5886a0de09432fe08616d2fcb18631ac0fbc6aa0cc4499ac8eb9fe6284921cfdad6ef5c9958e128196cee240f9b02e52e2408d8f8db95a926a76f5f8a0b78cff",
+    "tamanho": 276736
+   }
+  ],
+  "noticias": [
+   {
+    "tipo": "NOVIDADE",
+    "texto": "Casa dos Gachas nova: três portas, uma sala pra cada mundo e /gachas.",
+    "data": "2026-12-26",
+    "imagem": {
+     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/foto-n-salas.jpg",
+     "sha512": "842da169f50eee7c489c0560befd6403716aebb54c3416a0568036d0d542d4a424e40d7ae6ae826eb4e48cbcda3f21cbf5c471bcfb6d12b1c9615db4194f4db2",
+     "tamanho": 11837
+    }
+   },
+   {
+    "tipo": "NOVIDADE",
+    "texto": "Celular: aperte C e tenha os comandos do servidor em apps.",
+    "data": "2026-12-26",
+    "imagem": {
+     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/foto-n-celular.jpg",
+     "sha512": "0cd10623f7f0053c60b9a34562088c578c24901ec08f3ef3bfe747e2443aac1c229a5ecb54546668c6ac954dd0d99abee7a9079c664b9955a1491519c2a3d9ab",
+     "tamanho": 17656
+    }
+   },
+   {
+    "tipo": "NOVIDADE",
+    "texto": "Cachoeiras naturais no spawn e montanha de verdade atrás do mirante.",
+    "data": "2026-12-26",
+    "imagem": {
+     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/foto-n-cachoeiras.jpg",
+     "sha512": "093b313c1ca56fe396e5a9deacfa02420a973d39e6409f76a41e24efa376d1b4510b7c409b9a169893831fd4710304aa36b4c14434dd1fa4ed2dffc8183bba53",
+     "tamanho": 10380
+    }
+   }
+  ]
+ },
+ "jogo": {
+  "loader": "0.20.1+1.21.1",
+  "loader_antigo": "0.20.1+1.21.1",
+  "mrpack": {
+   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/CobbleSpin.mrpack",
+   "sha512": "e4f60b29acba3a26a2ddc12227fd04933c22cb862ad9a95406506464c0461f0e49b4f93c44e9bbd045469f6090a05217e12dd406df221826c933b5df1556a495",
+   "tamanho": 31141751
+  },
+  "arquivos": [
+   {
+    "caminho": "mods/fabric-api-0.116.19+1.21.1.jar",
+    "sha512": "f63299c1af20f56938b34cfdd800dceb867906cd02c4c9ff05181c5f2bf4b4511febe4e0ff47541ed22684db560974b4de93952c11cc5ea77165a7c614f26b82",
+    "tamanho": 2453994,
+    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/xAFIszFy/fabric-api-0.116.19%2B1.21.1.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
+    "sha512": "abba59557a24f1a8d01d5d34106bea4ab3af5e20a3329ca09ec838247105eacdcadf8c6bbf8c94a7849623df6b28efab17dd6fbe3729a57c83af982db6e9aac7",
+    "tamanho": 8344584,
+    "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/Cobblemon-fabric-1.8.4+1.21.1.jar",
+    "sha512": "8ba3bc7eb0bb6d52309ca339dfc9fb11adcffebe36d183e0a8df7c8e741edbcbc436c60cc877fd2b42aa224670825cf4f55946676b58ecf0e998f9feae2173c2",
+    "tamanho": 139966403,
+    "url": "https://cdn.modrinth.com/data/MdwFAVRL/versions/PdOzYHKU/Cobblemon-fabric-1.8.4%2B1.21.1.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/cobbleworkers-fabric-2.0.7+1.8.3.jar",
+    "sha512": "aa3bd8e3ed637bad50a084dec3338ab55fc6af75c9a30f2facc1bc37c7ad614fc19818ce36e7934b2e3196f2bd9d3534b4230738d65578a4da541898e70bf21e",
+    "tamanho": 300895,
+    "url": "https://cdn.modrinth.com/data/i3XVG2gn/versions/QKvjId4J/cobbleworkers-fabric-2.0.7%2B1.8.3.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/gachamachine-fabric-1.21.1-2.0.2.jar",
+    "sha512": "fb9cc599ca5c59e4179cd98cb52bdf493c527eda53109a97df057b328a3dfafd209fe61f5f07885125ce8aa0ffe40aca1dc29253958fb4a99097aef679a5f838",
+    "tamanho": 356291,
+    "url": "https://cdn.modrinth.com/data/67dS28p4/versions/zJyIPRC7/gachamachine-fabric-1.21.1-2.0.2.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/geckolib-fabric-1.21.1-4.9.6.jar",
+    "sha512": "5ae4a66aee1e1e1d9d1c03ffd6b5adc81f59c5b572a34c0c9e10ae91032afb0b2f01f8b2af5d45fc700c48c7a3752c06d0b7c7f2132703871fe14332816d91d9",
+    "tamanho": 669054,
+    "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/RqHzSFlo/geckolib-fabric-1.21.1-4.9.6.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/CobbleDollars-fabric-2.0.0+Beta-6.1+1.21.1.jar",
+    "sha512": "082078d40948bcfd73b7eeaf334d21bee05a6d839c0981d5dd12f592bcd45d1d7bc6b69f74ee28b6aa4c9840f7c189c692695336f6434c03400fcabeeb67e0fc",
+    "tamanho": 500815,
+    "url": "https://cdn.modrinth.com/data/s7N7AsqL/versions/NQdxKsW7/CobbleDollars-fabric-2.0.0%2BBeta-6.1%2B1.21.1.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/open-parties-and-claims-fabric-1.21.1-0.34.1.jar",
+    "sha512": "62223a696d312ed8f7af401cdb8fefcdb1f122a66c3e48449bed86a5611dee13f676edcfadaede6a2f186198a4275fa529e7e75d897c7e09905d16f4a7348d39",
+    "tamanho": 2137935,
+    "url": "https://cdn.modrinth.com/data/gF3BGWvG/versions/FkGpTyjL/open-parties-and-claims-fabric-1.21.1-0.34.1.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar",
+    "sha512": "cd9296e78ba969f7aed6e3692aa25eb61c102c79c55ca5f9592576bacaa26feab5d5d48fa30cf07ca852e0f1d42afc4d4558feff69a67b225183d2bc15898cf9",
+    "tamanho": 633065,
+    "url": "https://cdn.modrinth.com/data/ohNO6lps/versions/N5qzq0XV/ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/lithium-fabric-0.15.4+mc1.21.1.jar",
+    "sha512": "182064b00e6315e2255b857eaab8eb759e6b042ebd4cc8b855ff0d93f875a5a7188fac49f878d7b29d4ef7e6b6341190ad7f6f6f39f4a6d2c62003468b08e4c6",
+    "tamanho": 797454,
+    "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/N08Z8wog/lithium-fabric-0.15.4%2Bmc1.21.1.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/ferritecore-7.0.3-fabric.jar",
+    "sha512": "3ad31620fac4ff44327dc7dedbe162b2d978f3f246dc16255a6e400ce9592a0d326fe36a626f3c1bf30a11f813093cbb4dcc107af039cff724d0cdf648541fdf",
+    "tamanho": 123450,
+    "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/sOzRw3CG/ferritecore-7.0.3-fabric.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/mega_showdown-fabric-1.4+1.8.4+1.21.1-release.jar",
+    "sha512": "7be02ff10a19af8ab45e238912aa62f497ee29c243f1f07ad36e34694c59bba5c351ff9d991c64b06ce0e95c680a90a3db0813e551e530eb5eaefb3eb66cdf03",
+    "tamanho": 20276173,
+    "url": "https://cdn.modrinth.com/data/SszvX85I/versions/ZyP6pGGc/mega_showdown-fabric-1.4%2B1.8.4%2B1.21.1-release.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/architectury-13.0.12-fabric.jar",
+    "sha512": "e436b24aa54f9401bd0c3bfff95fd8df1fe44ebb7ea6e41aca0b337e09413265fbf96761065b8d7ebf3fabe45bd0fad0dee43d302efbf43e7bb8853dc9c821af",
+    "tamanho": 600949,
+    "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/WklfM1A0/architectury-13.0.12-fabric.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/owo-lib-0.13.0-alpha.15.1+1.21.jar",
+    "sha512": "837c2605544cae43677e10230102b085891dcfd455d38c10a2220b959858c9c99ee2b1748dbb330773c39e8be37c617940aecc245b4a7bc3248bcfba2b46840a",
+    "tamanho": 1966022,
+    "url": "https://cdn.modrinth.com/data/ccKDOlHs/versions/7B3jQilk/owo-lib-0.13.0-alpha.15.1%2B1.21.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/accessories-fabric-1.1.0-beta.54+1.21.1.jar",
+    "sha512": "4b83f2f00db833ac7dc7cabe2f74c9df7067c35170b9e7aeb794a85038f7b34bc4d40ce92e16e142358c5cf4b6f3ca3866155592c4dc80beb818f6e28bfa9799",
+    "tamanho": 1103673,
+    "url": "https://cdn.modrinth.com/data/jtmvUHXj/versions/YZ9RWTNl/accessories-fabric-1.1.0-beta.54%2B1.21.1.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/cobblemonraiddens-fabric-0.14.10+1.21.1.jar",
+    "sha512": "185c126583b08cfcb99545dcc561b75f93fb3402ca8c79feb33ab12320f708769041884c7ffca59a01a72454cac121e04090b1d44312d68a21d635b4716612d6",
+    "tamanho": 3135677,
+    "url": "https://cdn.modrinth.com/data/GebWh45l/versions/kuEb2i3g/cobblemonraiddens-fabric-0.14.10%2B1.21.1.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/asymmetricbattles-fabric-1.5.7+1.21.1.jar",
+    "sha512": "ed9c83b58ed08b3c13f7023413d4063f8d7c490a4cdb130461dcce8b4f2616fe5e3dbd2a7f4ff49d9b98feb6b0f1d455aad7a404f93c2c51099f61bae1b0c328",
+    "tamanho": 1416117,
+    "url": "https://cdn.modrinth.com/data/sI88vVWl/versions/erGKd2oD/asymmetricbattles-fabric-1.5.7%2B1.21.1.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/daycareplus-1.5.1+1.21.1.jar",
+    "sha512": "08e55cc73b76bed02f5691947d07a0e0a3c520a010030b8046be88bf6229ab2cf2fbde7dcb3cd88e4d49dc93715e5ccd41bd2a2c4e6e584679ebeacb111f76d3",
+    "tamanho": 672002,
+    "url": "https://cdn.modrinth.com/data/sw1l2uBq/versions/f4qMJvqk/daycareplus-1.5.1%2B1.21.1.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/polymer-bundled-0.9.19+1.21.1.jar",
+    "sha512": "6a804059be62ed312f6f3c8ef31fbda5889d2a0d088891966bf5a9ae18756198617b7fede322f596b1c98c0068638e28d9b6099037e00eca32a864f3441354cf",
+    "tamanho": 1705944,
+    "url": "https://cdn.modrinth.com/data/xGdtZczs/versions/xqZ9fctS/polymer-bundled-0.9.19%2B1.21.1.jar",
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/sodium-fabric-0.8.15+mc1.21.1.jar",
+    "sha512": "76c151defafcee9aedcdfaee142bc9ca426bd2b2cccd15994e10c5a4ed8d7e0c3e2b38466cd3b4810d125908a091576f6e5e9908be016dc62fb6c23843e4f8a0",
+    "tamanho": 1578370,
+    "url": "https://cdn.modrinth.com/data/AANobbMI/versions/P6SEPTir/sodium-fabric-0.8.15%2Bmc1.21.1.jar",
+    "opcional": true,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/jei-1.21.1-fabric-19.76.1.484.jar",
+    "sha512": "8751468c71ff32b9e6f34a9826cefb971ba84981965e76e6cec10fa65aaa22fb2daaded42aa3a8983077917c1e3dd716b180be47ea8b7a4f0b70bc2a2a98edb2",
+    "tamanho": 7141160,
+    "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/VCxABAyw/jei-1.21.1-fabric-19.76.1.484.jar",
+    "opcional": true,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/mezz_config-1.21.1-fabric-0.7.6.jar",
+    "sha512": "282826b74c87e2e6d5d15ae56de8d38f10474f16d42c20e437ccbcc1690fd5394fc655e6fad7c9c813089661a40e3417290bae192e22cfea4d6c0de6326cf7cf",
+    "tamanho": 395153,
+    "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/PX8ilsBA/mezz_config-1.21.1-fabric-0.7.6.jar",
+    "opcional": true,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/iris-fabric-1.8.14-beta.1+mc1.21.1.jar",
+    "sha512": "a7fbb629793c52f0be8b049f787cb598879239b1ad8e1de62e103c8b9efff140e3232b93ef1f14e505d262897d8cf9505b1126396429ad4056bff969c8674e52",
+    "tamanho": 2791343,
+    "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/bAo1Qhte/iris-fabric-1.8.14-beta.1%2Bmc1.21.1.jar",
+    "opcional": true,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "resourcepacks/Whimscape_1.20.2-1.21.11_r7.zip",
+    "sha512": "73cdf1b1d70b8ae7ec332cd0332a2ab8edf7cd2fa6f54cf1b8eb61b63f67127187c237bfb057d64f87f35f41cce480fbba5514887f4941e68bd420072c31fad0",
+    "tamanho": 6849227,
+    "url": "https://cdn.modrinth.com/data/4YkvO5Rp/versions/np1Effoc/Whimscape_1.20.2-1.21.11_r7.zip",
+    "opcional": true,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "resourcepacks/Whimscape_Leaves_1.20-26.3_r1.zip",
+    "sha512": "69a6cc767bf16d148b944acd3539ed764e272d41b5b8990fa5af33577e940c92a6fc7e524c7d1fd55a34853e7dbf429f19abae59d31f87284a132c13f484704c",
+    "tamanho": 113090,
+    "url": "https://cdn.modrinth.com/data/zREUZ4Cs/versions/HU6RQlgP/Whimscape_Leaves_1.20-26.3_r1.zip",
+    "opcional": true,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "resourcepacks/Whimscape x Cobblemon v1.8.zip",
+    "sha512": "55c4924a8e7fb4b1af378d1134b0b0ea1ae0eb2342a10267e95f9a440871ac84a2f07d4377af93f6b2c58b93c03cc33a46d41cddcb6f75f5c19d4a45cecb8bd8",
+    "tamanho": 1782438,
+    "url": "https://cdn.modrinth.com/data/JKNppUZf/versions/c0pSAWXe/Whimscape%20x%20Cobblemon%20v1.8.zip",
+    "opcional": true,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "shaderpacks/ComplementaryReimagined_r5.10.1.zip",
+    "sha512": "0dd864b05e7682b7321111ffce667b7599bf61f8e99a53790a5fd6911cd16809e4b8f381b5d6b316e930e14eafafe1eb8b6e69a99c51459f931078edb224321e",
+    "tamanho": 567666,
+    "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
+    "opcional": true,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "mods/jojo-cobblemon-1.4.0.jar",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/jojo-cobblemon-1.4.0.jar",
+    "sha512": "cf65f1fd24590bf1a62f25b236b41e2f4a4b6e7a0888bb97c78f3f5d9c68d1f6c1513a9eb320eb6b17491b113ad6a586c12d38921f638566564f0b5f717b0300",
+    "tamanho": 31882980,
+    "opcional": false,
+    "modo": "sempre"
+   },
+   {
+    "caminho": "config/daycareplus/server-config.json",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/cfg-config-daycareplus-server-config.json",
+    "sha512": "25a11a174d7dbde3be432bf65934eb6c2857a0f45b6e3c2f7b7c2e58912444517d8ac5587050731a5b84ce9f00c81a6ffc2bf4422044eded6473d08a1a5447b7",
+    "tamanho": 995,
+    "opcional": false,
+    "modo": "se_faltar"
+   },
+   {
+    "caminho": "config/cobbledollars/common.json",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/cfg-config-cobbledollars-common.json",
+    "sha512": "233e8a01a781ee3d0e3ec5234daa6de15bf48cee22e02bfac4b04a393039fd7668c1f48e6a460fedf20da005c337442ef247e4f7b596824b86f54032d75a177a",
+    "tamanho": 199,
+    "opcional": false,
+    "modo": "se_faltar"
+   },
+   {
+    "caminho": "config/cobbledollars/default_bank.json",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/cfg-config-cobbledollars-default_bank.json",
+    "sha512": "e8317e1c7b2be386d4a915936922c121227bc4ad45f87975472af739c3a0a73e3e552082806f667f0802e2d69489b8eaf8d9863ba8e2fcac83153c8b596ed788",
+    "tamanho": 63,
+    "opcional": false,
+    "modo": "se_faltar"
+   }
+  ]
+ },
+ "servidor": {
+  "kit": {
+   "caminho": "servidor-kit.zip",
+   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/servidor-kit.zip",
+   "sha512": "66158a82d8b29fb8e2c0b2673a25cbf19e38f354936b8b6efc5fbecd6c8d095de27dbe39292d51b41c78cec369cf05615b6f79d4835890262cff71e01fb1af29",
+   "tamanho": 28990
+  },
+  "mod": {
+   "caminho": "mods/jojo-cobblemon-1.4.0.jar",
+   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.4.0/jojo-cobblemon-1.4.0.jar",
+   "sha512": "cf65f1fd24590bf1a62f25b236b41e2f4a4b6e7a0888bb97c78f3f5d9c68d1f6c1513a9eb320eb6b17491b113ad6a586c12d38921f638566564f0b5f717b0300",
+   "tamanho": 31882980
+  }
+ },
+ "antigos": [
+  "mods/CobbleDollars-fabric-2.0.0+Beta-6.1+1.21.1.jar",
+  "mods/Cobblemon-fabric-1.8.4+1.21.1.jar",
+  "mods/ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar",
+  "mods/accessories-fabric-1.1.0-beta.54+1.21.1.jar",
+  "mods/architectury-13.0.12-fabric.jar",
+  "mods/asymmetricbattles-fabric-1.5.7+1.21.1.jar",
+  "mods/cobblemonraiddens-fabric-0.14.10+1.21.1.jar",
+  "mods/cobbleworkers-fabric-2.0.7+1.8.3.jar",
+  "mods/daycareplus-1.5.1+1.21.1.jar",
+  "mods/fabric-api-0.116.19+1.21.1.jar",
+  "mods/fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
+  "mods/ferritecore-7.0.3-fabric.jar",
+  "mods/gachamachine-fabric-1.21.1-2.0.2.jar",
+  "mods/geckolib-fabric-1.21.1-4.9.6.jar",
+  "mods/iris-fabric-1.8.14-beta.1+mc1.21.1.jar",
+  "mods/jei-1.21.1-fabric-19.76.1.484.jar",
+  "mods/jojo-cobblemon-0.2.0.jar",
+  "mods/jojo-cobblemon-0.3.0.jar",
+  "mods/jojo-cobblemon-0.4.0.jar",
+  "mods/jojo-cobblemon-0.5.0.jar",
+  "mods/jojo-cobblemon-0.6.0.jar",
+  "mods/jojo-cobblemon-0.7.0.jar",
+  "mods/jojo-cobblemon-0.8.0.jar",
+  "mods/jojo-cobblemon-0.9.0.jar",
+  "mods/jojo-cobblemon-0.9.1.jar",
+  "mods/jojo-cobblemon-1.0.0.jar",
+  "mods/jojo-cobblemon-1.0.1.jar",
+  "mods/jojo-cobblemon-1.1.0.jar",
+  "mods/jojo-cobblemon-1.2.0.jar",
+  "mods/jojo-cobblemon-1.3.0.jar",
+  "mods/jojo-cobblemon-1.3.1.jar",
+  "mods/jojo-cobblemon-1.3.2.jar",
+  "mods/jojo-cobblemon-1.3.3.jar",
+  "mods/jojo-cobblemon-1.3.4.jar",
+  "mods/jojo-cobblemon-1.3.5.jar",
+  "mods/jojo-cobblemon-1.3.6.jar",
+  "mods/jojo-cobblemon-1.4.0.jar",
+  "mods/lithium-fabric-0.15.4+mc1.21.1.jar",
+  "mods/mega_showdown-fabric-1.4+1.8.4+1.21.1-release.jar",
+  "mods/mezz_config-1.21.1-fabric-0.7.6.jar",
+  "mods/open-parties-and-claims-fabric-1.21.1-0.34.1.jar",
+  "mods/owo-lib-0.13.0-alpha.15.1+1.21.jar",
+  "mods/polymer-bundled-0.9.19+1.21.1.jar",
+  "mods/sodium-fabric-0.8.15+mc1.21.1.jar",
+  "resourcepacks/Whimscape x Cobblemon v1.8.zip",
+  "resourcepacks/Whimscape_1.20.2-1.21.11_r7.zip",
+  "resourcepacks/Whimscape_Leaves_1.20-26.3_r1.zip",
+  "shaderpacks/ComplementaryReimagined_r5.10.1.zip"
+ ]
+}
