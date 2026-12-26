@@ -191,7 +191,7 @@ function Pinta {
     'maisnova' { $t = "Versão $v (mais nova). Não mexi."; $ok = $true; $cor = '#4CE06F'; $bj = 'ATUAL'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
     'semrede' { $t = "Versão $v (sem conexão)."; $ok = $true; $bj = 'OFFLINE'; $bjF = '#21262E'; $bjB = '#4A5866'; $bjT = '#C4D2DC' }
     'aberto' { $t = "Aberto na $v. Feche para receber a $pub."; $b = 'Jogo aberto'; $ok = $false; $cor = '#F5C451'; $bj = 'ABERTO'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
-    'semmodrinth' { $t = 'Falta o Modrinth App neste PC.'; $b = 'Baixar Modrinth'; $ok = $true; $bj = 'MODRINTH'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
+    'semmodrinth' { $t = 'Falta o Modrinth App. Instale, entre com a sua conta e volte aqui.'; $b = 'Baixar Modrinth'; $ok = $true; $bj = 'MODRINTH'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
     'reimportar' { $t = 'Precisa instalar no Modrinth desta vez.'; $b = 'Instalar jogo'; $ok = [bool]$pub; $bj = 'INSTALAR'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
     default { $t = "Falhou: $($j.msg)"; $ok = [bool]$j.id; $cor = '#FF8A80'; $bj = 'ERRO'; $bjF = '#36181A'; $bjB = '#9E3E44'; $bjT = '#FFB3AD' }
   }
@@ -222,7 +222,7 @@ function Pinta {
     else { $t = "Ligando a $v..."; $b = 'Ligando...'; $ok = $false; $cor = '#F5C451'; $bs = 'LIGANDO'; $bsF = '#2C2310'; $bsB = '#8F6C1B'; $bsT = '#FFE28A' }
   }
   if ($s2.estado -eq 'aberto' -and -not $lig -and $vi.hora) { $t = "Fechado na $v. Clique em Conferir."; $b = 'Ligar servidor'; $ok = $false; $bs = 'FECHADO'; $bsF = '#2C2310'; $bsB = '#8F6C1B'; $bsT = '#FFE28A' }
-  $ui.TxtSrv.Text = $t; $ui.TxtSrv.ToolTip = $(if ($s2.pasta) { $s2.pasta } else { $t }); $ui.TxtLigar.Text = $b; $ui.Ligar.IsEnabled = $ok -and $fim
+  $ui.TxtSrv.Text = $t; $ui.TxtSrv.ToolTip = $(if ($s2.pasta) { "$t`n$($s2.pasta)" } else { $t }); $ui.TxtLigar.Text = $b; $ui.Ligar.IsEnabled = $ok -and $fim
   SetaBadge $ui.BadgeSrv $ui.BadgeSrvT $ui.PtoSrv $bs $cor $bsF $bsB $bsT
   $ui.PtoLigar.Visibility = $(if ($b -eq 'Servidor ligado') { 'Visible' } else { 'Collapsed' })
   $script:botaoSrv = $b
@@ -251,7 +251,7 @@ function Pinta {
   $ui.Dados.Visibility = $(if ($temDados) { 'Visible' } else { 'Collapsed' })
   $ui.SemDados.Visibility = $(if ($temDados) { 'Collapsed' } else { 'Visible' })
   if (-not $temDados) {
-    $ui.SemDadosT.Text = $(if ($s2.estado -eq 'nenhum' -and -not (LeConfig).endereco) { 'Configure o endereço em Configurações para ver quem está online.' } elseif ($s2.estado -eq 'conferindo') { 'Aguardando verificação do servidor...' } else { 'Servidor desligado — ligue para ver RAM, jogadores e ping.' })
+    $ui.SemDadosT.Text = $(if ($s2.estado -eq 'nenhum' -and -not (LeConfig).endereco) { 'Configure o endereço em Configurações para ver quem está online.' } elseif ($s2.estado -eq 'conferindo') { 'Aguardando verificação do servidor...' } else { 'Servidor desligado. Ligue para ver RAM, jogadores e ping.' })
   }
   $temRam = [bool]$vi.ram
   $ui.CxRam.Visibility = $(if ($temRam) { 'Visible' } else { 'Collapsed' })
