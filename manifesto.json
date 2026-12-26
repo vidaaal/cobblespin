@@ -3,81 +3,81 @@
  "versao": "1.9.0",
  "notas": [],
  "programa": {
-  "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/atualizador.ps1",
-  "sha512": "ac68ce7885358c6111521aaed2485082af0c9231b378bd09aaac201890cc3d1c48426c71cf3950c7f57aad9aa95513b4dee89a91b77a0bb550bcad42a81b35eb",
-  "tamanho": 1525586
+  "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/atualizador.ps1",
+  "sha512": "e19cba81ab27f9d26477916c113f6548a59b5a68a0980f07bb373f5c49fe2a60d22f563077f950b6950b20e93a53e532741b25552ef024a394fa87584e7d60d6",
+  "tamanho": 1525858
  },
  "visual": {
   "fotos": [
    {
     "lugar": "Sala de JoJo, na Casa dos Gachas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/foto-sala-jojo.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/foto-sala-jojo.jpg",
     "sha512": "231ac6fff32cbc36e0e49f6de545ffc95cd80b81e148085881305eeb52054939f1427355041cfa1836048312084ae06c4d3ad97924941dbdd11ff520c7eba3e1",
     "tamanho": 275230
    },
    {
     "lugar": "Feira dos Mundos, na Casa dos Gachas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/foto-sala-temas.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/foto-sala-temas.jpg",
     "sha512": "5ee79f01f9339b5d96038d7b6cd48669d93ffef461c271d35cc2254c89d12f230c92e300f08696b03900f4d5f48ba7a4e68e41a3a56df9b57424b4819fcdf93b",
     "tamanho": 331869
    },
    {
     "lugar": "Mirante das pokébolas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/foto-mirante-pokebolas.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/foto-mirante-pokebolas.jpg",
     "sha512": "68861c1a1464b552474d152b36b140644490fe2969d90df6ec52dc746186dbf2736ac15ed898f3b08c832e5bbbc24e2a93fdb5275ad18fc597f38172ca0de794",
     "tamanho": 299829
    },
    {
     "lugar": "Cachoeira do sul, no spawn",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/foto-cachoeira-do-sul.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/foto-cachoeira-do-sul.jpg",
     "sha512": "b9022910ea8d4ec200264d16a20ec13981fc9359cd937add771e86dbfe6c916e80fe9dd75c6fa10378e2bb09294165bce534fbab5cfa0070b7941b4bba0870b9",
     "tamanho": 267010
    },
    {
     "lugar": "Casa dos Gachas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/foto-casa-dos-gachas-frente.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/foto-casa-dos-gachas-frente.jpg",
     "sha512": "d3c635cd0e86c4fb353990c09ea944d67eeeba7de443142ecde4e4c7a770237f798c6417827a2fbfb939ed5c1b5279bbae6c9286a498848b12c8b240674e6b63",
     "tamanho": 231134
    },
    {
     "lugar": "Cidade Neon, na Alameda das Lendas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/foto-alameda-cidade-neon.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/foto-alameda-cidade-neon.jpg",
     "sha512": "e3577ff17aaaf39a98035b589ce828131e937eb780fb5340faad22dea41e1b816cf079612915c931826021fb69cc29ca9beee00dfd4de0a2bc44a8f2a1219a2b",
     "tamanho": 181830
    },
    {
     "lugar": "Praça do spawn",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/foto-spawn-de-cima.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/foto-spawn-de-cima.jpg",
     "sha512": "47603121a6ba5bdf97a28c8d2c7c8726a7bfe2a0283070d74f77e3e00016f19d414759786a899f0f146ca3bb137e4616c8a88dc3dfd031f839006a565df3bac2",
     "tamanho": 303796
    },
    {
     "lugar": "Por dentro da Casa dos Gachas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/foto-casa-dos-gachas-dentro.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/foto-casa-dos-gachas-dentro.jpg",
     "sha512": "448943d170c9c961b1b331654cfd34d91fe5c2f7ff02cfe41f796c9e908953bd4bd927af8fb45390e222436e3905070aa4c9731b1a38e52cec98b2f500515106",
     "tamanho": 397981
    },
    {
     "lugar": "Alameda das Lendas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/foto-alameda-rua.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/foto-alameda-rua.jpg",
     "sha512": "a7d59e99fac94645f1a81051a5f9788406dc8322ab12f367dae1394f03eec93ad93304b9df606864c1a7a3d2c27939157b30427932a21b47cdfe2222750d97b0",
     "tamanho": 264010
    },
    {
     "lugar": "Museu das Skins",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/foto-museu-frente.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/foto-museu-frente.jpg",
     "sha512": "a91325bebfe1c548ced573bac5b8002788ca990271d4cf307482658a30711a31af6771ce73b4dc7440d1bc0df4b7d042d6ff8455681fe2394784e0ad2ce2c2a9",
     "tamanho": 256914
    },
    {
     "lugar": "Confeitaria, na Alameda das Lendas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/foto-alameda-confeitaria.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/foto-alameda-confeitaria.jpg",
     "sha512": "67fe97c8d473d1d17880cfb12c427149d37c6bfc64e99b4698fd571c18568be7c0670ebde572a398ea5ac5d4285f2521e3e31d85c81d80ec930cb8b1d906ccc5",
     "tamanho": 165867
    },
    {
     "lugar": "Vila do spawn",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/foto-spawn-vila.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/foto-spawn-vila.jpg",
     "sha512": "5886a0de09432fe08616d2fcb18631ac0fbc6aa0cc4499ac8eb9fe6284921cfdad6ef5c9958e128196cee240f9b02e52e2408d8f8db95a926a76f5f8a0b78cff",
     "tamanho": 276736
    }
@@ -88,7 +88,7 @@
     "texto": "Inventário de skins: digite /skins, escolha o pokémon e vista.",
     "data": "2026-12-26",
     "imagem": {
-     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/foto-n-skins.jpg",
+     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/foto-n-skins.jpg",
      "sha512": "ec481a2873d7df42f8239a4e79f6e78241e3b0e66fd3684c4cc2aad37983515fd9005b7fcf18ab46b2f4a6a4c4aa58dd09a0a1b60c761de7db1909da7f4258ff",
      "tamanho": 6283
     }
@@ -98,7 +98,7 @@
     "texto": "97 skins aposentadas: não saem mais. Quem tem usa e vende.",
     "data": "2026-12-26",
     "imagem": {
-     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/foto-n-desafios.jpg",
+     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/foto-n-desafios.jpg",
      "sha512": "a0209adfa8987b21ac1c9b92f4be4fc5e171e0b0d880aafff0f5561a4ea6f454aba118c2d68d5feed58daaef8e2a8cfabc4e69366c83c79793d13f0f8679198c",
      "tamanho": 4744
     }
@@ -108,7 +108,7 @@
     "texto": "Menu novo: JOGAR entra direto no servidor e as skins giram em 3D.",
     "data": "2026-12-26",
     "imagem": {
-     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/foto-n-menu.jpg",
+     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/foto-n-menu.jpg",
      "sha512": "023a68dbeea1fde95ee9a12af97b3ae776fc761e83f1e3c4816bd42ccc76421c84d6fa30b21a43dd0e159e6ca03fb17ceb8fd0503102e3b083f2e475cd7ccdff",
      "tamanho": 19362
     }
@@ -119,7 +119,7 @@
   "loader": "0.20.1+1.21.1",
   "loader_antigo": "0.20.1+1.21.1",
   "mrpack": {
-   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/CobbleSpin.mrpack",
+   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/CobbleSpin.mrpack",
    "sha512": "b38621fe8ed0162fb76afddef3e699873dd90e76355fa8495dc1c9e4ef0dc73163e7c42f6941451c5bec295b1efd7baa9e6b0513d85ac58c85b0b3a1f4ca9cfd",
    "tamanho": 32826812
   },
@@ -342,7 +342,7 @@
    },
    {
     "caminho": "mods/jojo-cobblemon-1.9.0.jar",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/jojo-cobblemon-1.9.0.jar",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/jojo-cobblemon-1.9.0.jar",
     "sha512": "b7f45d589b781116138fcd0862df9bd55c83996cb4e14fd3278dc96b6690a6592e7098bfc222c3132f4c8378a95cded8e113ae7e23691fc69b04d1d43d0cc406",
     "tamanho": 33579412,
     "opcional": false,
@@ -350,7 +350,7 @@
    },
    {
     "caminho": "config/daycareplus/server-config.json",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/cfg-config-daycareplus-server-config.json",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/cfg-config-daycareplus-server-config.json",
     "sha512": "25a11a174d7dbde3be432bf65934eb6c2857a0f45b6e3c2f7b7c2e58912444517d8ac5587050731a5b84ce9f00c81a6ffc2bf4422044eded6473d08a1a5447b7",
     "tamanho": 995,
     "opcional": false,
@@ -358,7 +358,7 @@
    },
    {
     "caminho": "config/cobbledollars/common.json",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/cfg-config-cobbledollars-common.json",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/cfg-config-cobbledollars-common.json",
     "sha512": "233e8a01a781ee3d0e3ec5234daa6de15bf48cee22e02bfac4b04a393039fd7668c1f48e6a460fedf20da005c337442ef247e4f7b596824b86f54032d75a177a",
     "tamanho": 199,
     "opcional": false,
@@ -366,7 +366,7 @@
    },
    {
     "caminho": "config/cobbledollars/default_bank.json",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/cfg-config-cobbledollars-default_bank.json",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/cfg-config-cobbledollars-default_bank.json",
     "sha512": "e8317e1c7b2be386d4a915936922c121227bc4ad45f87975472af739c3a0a73e3e552082806f667f0802e2d69489b8eaf8d9863ba8e2fcac83153c8b596ed788",
     "tamanho": 63,
     "opcional": false,
@@ -377,13 +377,13 @@
  "servidor": {
   "kit": {
    "caminho": "servidor-kit.zip",
-   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/servidor-kit.zip",
+   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/servidor-kit.zip",
    "sha512": "25ecf99aa2121f91761486215029e78614290c760a4fc16de2b0ee47456b2211254342f5a6cc9ad75bdefa705108250b47efb89f9f3071c52bdc1314eed3dff6",
    "tamanho": 28989
   },
   "mod": {
    "caminho": "mods/jojo-cobblemon-1.9.0.jar",
-   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-2/jojo-cobblemon-1.9.0.jar",
+   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-visual-3/jojo-cobblemon-1.9.0.jar",
    "sha512": "b7f45d589b781116138fcd0862df9bd55c83996cb4e14fd3278dc96b6690a6592e7098bfc222c3132f4c8378a95cded8e113ae7e23691fc69b04d1d43d0cc406",
    "tamanho": 33579412
   }
