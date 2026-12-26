@@ -1,13 +1,25 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Pátio dos Portais novo: Exploração, Boss da Vez e Liga dos Animes.",
+  "data": "2026-12-26",
+  "imagem": "n-patio.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "Alameda, Parque, Liga dos Stands e Raids agora abrem pelo celular, em Viagem.",
+  "data": "2026-12-26",
+  "imagem": "n-celular.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Mochilas: a sua vem no kit do inicial, abre no K, e tem maiores no Tonho.",
   "data": "2026-12-26",
   "imagem": "n-mochila.jpg"
  },
  {
   "tipo": "NOVIDADE",
-  "texto": "Mundo de Exploração: entre pelo portal novo do spawn e ache biomas e vilas.",
+  "texto": "Mundo de Exploração: entre pelo portal verde do spawn e ache biomas e vilas.",
   "data": "2026-12-26",
   "imagem": "n-exploracao.jpg"
  },
