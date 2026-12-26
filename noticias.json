@@ -1,5 +1,11 @@
 [
  {
+  "tipo": "NOVIDADE",
+  "texto": "Cachoeiras naturais no spawn e montanha de verdade atrás do mirante.",
+  "data": "2026-12-26",
+  "imagem": "n-cachoeiras.jpg"
+ },
+ {
   "tipo": "CONSERTO",
   "texto": "Caminhos livres e árvores consertadas em todas as ilhas.",
   "data": "2026-12-26",
