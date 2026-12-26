@@ -1,6 +1,18 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Casa dos Gachas nova: três portas, uma sala pra cada mundo e /gachas.",
+  "data": "2026-12-26",
+  "imagem": "n-salas.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "Celular: aperte C e tenha os comandos do servidor em apps.",
+  "data": "2026-12-26",
+  "imagem": "n-celular.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Cachoeiras naturais no spawn e montanha de verdade atrás do mirante.",
   "data": "2026-12-26",
   "imagem": "n-cachoeiras.jpg"
