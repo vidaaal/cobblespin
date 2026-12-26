@@ -1,4 +1,4 @@
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib"
   Title="CobbleSpin" Width="1200" Height="752" MinWidth="1080" MinHeight="660" WindowStyle="SingleBorderWindow" ResizeMode="CanResize" WindowStartupLocation="CenterScreen" Background="#070E15" FontFamily="{DynamicResource Texto}" FontSize="12" Foreground="#F2FAFF" UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Display">
  <WindowChrome.WindowChrome><WindowChrome CaptionHeight="80" ResizeBorderThickness="6" CornerRadius="0" GlassFrameThickness="0,0,0,1" UseAeroCaptionButtons="False"/></WindowChrome.WindowChrome>
  <Window.Resources>
@@ -8,6 +8,8 @@
 
   <!-- Paleta derivada diretamente da logo CobbleSpin -->
   <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#060D14"/>
+  <!-- puxador da rolagem nunca menor que metade disto -->
+  <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarButtonHeightKey}">64</sys:Double>
   <SolidColorBrush x:Key="Fraco" Color="#9ABCCD"/>
   <SolidColorBrush x:Key="Apagado" Color="#6F93A6"/>
   <SolidColorBrush x:Key="Ouro" Color="#F5C451"/>
@@ -359,7 +361,7 @@
         </Border.Background>
         <Grid ClipToBounds="True">
          <!-- Faixa de luz superior -->
-         <Border Height="3" VerticalAlignment="Top" Background="#80FFFFFF" Margin="4,0"/>
+         <Border x:Name="luz" Height="3" VerticalAlignment="Top" Background="#80FFFFFF" Margin="4,0"/>
          <!-- Brilho diagonal animado no hover -->
          <Border x:Name="sh" Width="62" Margin="0,-24" HorizontalAlignment="Left" IsHitTestVisible="False" Opacity="0.45">
           <Border.Background>
@@ -379,14 +381,14 @@
          <!-- Overlay sutil de hover -->
          <Border x:Name="ov" Background="#FFFFFF" Opacity="0" IsHitTestVisible="False"/>
          <!-- Detalhes em pixel nos cantos -->
-         <Rectangle Width="5" Height="5" Fill="#FFF7CC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8,8,0,0" IsHitTestVisible="False"/>
-         <Rectangle Width="5" Height="5" Fill="#FFF7CC" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,8" IsHitTestVisible="False"/>
+         <Rectangle x:Name="d1" Width="5" Height="5" Fill="#FFF7CC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8,8,0,0" IsHitTestVisible="False"/>
+         <Rectangle x:Name="d2" Width="5" Height="5" Fill="#FFF7CC" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,8" IsHitTestVisible="False"/>
          <!-- Estrelas pixel 4 pontas (iguais as da logo) -->
-         <Path Data="M5,0 H7 V5 H12 V7 H7 V12 H5 V7 H0 V5 H5 Z" Fill="#FFF6C4" Opacity="0.9" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="16,14,0,0" IsHitTestVisible="False"/>
-         <Path Data="M4,0 H6 V4 H10 V6 H6 V10 H4 V6 H0 V4 H4 Z" Fill="#FFF6C4" Opacity="0.85" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,18,12" IsHitTestVisible="False"/>
+         <Path x:Name="d3" Data="M5,0 H7 V5 H12 V7 H7 V12 H5 V7 H0 V5 H5 Z" Fill="#FFF6C4" Opacity="0.9" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="16,14,0,0" IsHitTestVisible="False"/>
+         <Path x:Name="d4" Data="M4,0 H6 V4 H10 V6 H6 V10 H4 V6 H0 V4 H4 Z" Fill="#FFF6C4" Opacity="0.85" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,18,12" IsHitTestVisible="False"/>
          <!-- Conteudo central com leve relevo dourado -->
          <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,0">
-          <TextBlock Text="{TemplateBinding Content}" Foreground="#FFF6BF" Margin="0,2,0,0" Opacity="0.55" IsHitTestVisible="False"/>
+          <TextBlock x:Name="relevo" Text="{TemplateBinding Content}" Foreground="#FFF6BF" Margin="0,2,0,0" Opacity="0.55" IsHitTestVisible="False"/>
           <ContentPresenter/>
          </Grid>
         </Grid>
@@ -409,6 +411,12 @@
         <Setter TargetName="b" Property="Background" Value="#152B3A"/>
         <Setter TargetName="b" Property="BorderBrush" Value="#284B60"/>
         <Setter TargetName="sh" Property="Visibility" Value="Collapsed"/>
+        <Setter TargetName="luz" Property="Visibility" Value="Collapsed"/>
+        <Setter TargetName="d1" Property="Visibility" Value="Collapsed"/>
+        <Setter TargetName="d2" Property="Visibility" Value="Collapsed"/>
+        <Setter TargetName="d3" Property="Visibility" Value="Collapsed"/>
+        <Setter TargetName="d4" Property="Visibility" Value="Collapsed"/>
+        <Setter TargetName="relevo" Property="Visibility" Value="Collapsed"/>
         <Setter Property="Foreground" Value="#8AB0C4"/>
        </Trigger>
        <EventTrigger RoutedEvent="MouseEnter">
@@ -665,7 +673,7 @@
 
    <!-- Selo de localizacao da foto + indicadores da galeria -->
    <StackPanel HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="28,0,0,18">
-    <Border Background="#E00A1620" BorderBrush="#2A586E" BorderThickness="1" CornerRadius="9" Padding="11,7">
+    <Border x:Name="SeloLugar" Visibility="Collapsed" Background="#E00A1620" BorderBrush="#2A586E" BorderThickness="1" CornerRadius="9" Padding="11,7">
      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
       <Rectangle Width="6" Height="6" Fill="#34D16A" Margin="0,0,8,0" VerticalAlignment="Center"/>
       <TextBlock Text="&#xE707;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#F5C451" VerticalAlignment="Center" Margin="0,0,7,0"/>
@@ -906,7 +914,7 @@
       </Border>
 
       <!-- Area do log -->
-      <TextBox x:Name="Log" Style="{StaticResource Campo}" Background="#050C12" Foreground="#CBEFE0" BorderThickness="0" IsReadOnly="True" FontSize="11.5" Padding="12,8,12,12" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"/>
+      <TextBox x:Name="Log" Style="{StaticResource Campo}" Background="#050C12" Foreground="#CBEFE0" BorderThickness="0" IsReadOnly="True" FontSize="11.5" TextBlock.LineHeight="15" Padding="12,8,12,12" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"/>
      </DockPanel>
     </Border>
    </DockPanel>
@@ -963,7 +971,7 @@
            <Image.RenderTransform><RotateTransform/></Image.RenderTransform>
           </Image>
          </Border>
-         <TextBlock x:Name="Status" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="10.5" Foreground="{StaticResource Fraco}" LineHeight="14" MaxHeight="30" TextTrimming="CharacterEllipsis"/>
+         <TextBlock x:Name="Status" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="10.5" Foreground="{StaticResource Fraco}" LineHeight="14" MaxHeight="30" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
         </DockPanel>
        </Border>
 
@@ -994,12 +1002,12 @@
           <TextBlock x:Name="BadgeSrvT" Text="..." FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="9.5" Foreground="#C8E4F0" VerticalAlignment="Center"/>
          </StackPanel>
         </Border>
-        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <DockPanel VerticalAlignment="Center">
          <Rectangle Width="5" Height="15" Fill="#34D16A" Margin="0,0,8,0"/>
          <TextBlock Style="{StaticResource Cab}" FontSize="15.5" Text="SERVIDOR"/>
          <Rectangle Width="4" Height="4" Fill="#20D3B8" Margin="10,1,10,0" VerticalAlignment="Center"/>
          <TextBlock x:Name="TxtSrv" Foreground="{StaticResource Fraco}" FontSize="11" Margin="0,1,12,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-        </StackPanel>
+        </DockPanel>
        </DockPanel>
 
        <!-- Linha de acoes simetrica na base do card (1 linha so!) -->
@@ -1069,7 +1077,7 @@
 
         <!-- Mensagem discreta quando nao ha servidor ativo/dados -->
         <Border x:Name="SemDados" Visibility="Collapsed" Background="#071018" BorderBrush="#183142" BorderThickness="1" CornerRadius="9" Padding="12,16">
-         <TextBlock x:Name="SemDadosT" Text="Aguardando dados do servidor..." Foreground="{StaticResource Apagado}" FontSize="11" HorizontalAlignment="Center"/>
+         <TextBlock x:Name="SemDadosT" Text="Aguardando dados do servidor..." Foreground="{StaticResource Apagado}" FontSize="11" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxHeight="64" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
         </Border>
        </Grid>
       </DockPanel>

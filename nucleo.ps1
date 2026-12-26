@@ -264,7 +264,7 @@ function Trabalha {
       }
     } catch { Anota "ERRO servidor: $($_ | Out-String)"; $S.srv = @{ estado = 'erro'; msg = $_.Exception.Message; pasta = $p } }
     if ($S.jogo.estado -ne 'erro' -and $S.srv.estado -ne 'erro') { Remove-Item -Recurse -Force -LiteralPath $Baixando -ErrorAction SilentlyContinue }
-    if (-not $m) { Diz 'Sem conexão com as versões. Dá para jogar com a que você já tem.' 0 }
+    if (-not $m) { Diz 'Sem conexão. Dá para jogar com a versão que você tem.' 0 }
     elseif ($S.jogo.estado -eq 'erro' -or $S.srv.estado -eq 'erro') { Diz 'Algo falhou. Clique em Conferir de novo.' 0 }
     elseif ($S.jogo.mudou -or $S.srv.mudou) { Diz "Atualizado para a $($m.versao)" 100 }
     elseif ($S.jogo.estado -eq 'pronto' -and $S.srv.estado -in 'pronto', 'nenhum') { Diz 'Tudo na versão mais nova' 100 }
@@ -412,7 +412,7 @@ function ReiniciaServidor {
     $p = $S.srv.pasta; FechaServidor
     Trabalha; $S.fim = $false
     if ($S.srv.estado -notin 'pronto', 'maisnova', 'semrede') { return }
-    AbreServidor $p; Diz 'Servidor ligando de novo. Espere "Tudo pronto! Pode entrar." na janela dele.' 100
+    AbreServidor $p; Diz 'Servidor ligando de novo. Espere o selo LIGADO.' 100
   } catch { Anota "reiniciar: $($_ | Out-String)"; Diz $_.Exception.Message 0 } finally { $S.olha = $true; $S.fim = $true }
 }
 

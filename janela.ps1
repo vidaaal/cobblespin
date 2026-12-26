@@ -73,7 +73,7 @@ function TrocaFoto {
   if ($script:naB) { $ui.FundoA.Source = $img; $para = 0.0 } else { $ui.FundoB.Source = $img; $para = 1.0 }
   $script:naB = -not $script:naB
   $ui.FundoB.BeginAnimation([Windows.UIElement]::OpacityProperty, (New-Object Windows.Media.Animation.DoubleAnimation $para, $t))
-  $ui.Lugar.Text = $f.lugar
+  $ui.Lugar.Text = $f.lugar; $ui.SeloLugar.Visibility = 'Visible'
   PintaDotsFoto $l.Count $script:foto
 }
 $relFoto = New-Object Windows.Threading.DispatcherTimer; $relFoto.Interval = [TimeSpan]::FromSeconds(9)
@@ -214,15 +214,15 @@ function Pinta {
       else { $bs = 'REMOTO'; $bsF = '#14202B'; $bsB = '#2E485C'; $bsT = '#A7C7D8' }
       $b = 'Escolher pasta'; $ok = $true
     }
-    'semeula' { $t = 'Falta aceitar os termos do Minecraft.'; $b = 'Abrir instalador'; $ok = $true; $bs = 'EULA'; $bsF = '#2C2310'; $bsB = '#8F6C1B'; $bsT = '#FFE28A' }
-    default { $t = "Falhou: $($s2.msg)"; $ok = $false; $cor = '#FF8A80'; $bs = 'ERRO'; $bsF = '#36181A'; $bsB = '#9E3E44'; $bsT = '#FFB3AD' }
+    'semeula' { $t = 'Falta aceitar os termos.'; $b = 'Abrir instalador'; $ok = $true; $bs = 'EULA'; $bsF = '#2C2310'; $bsB = '#8F6C1B'; $bsT = '#FFE28A' }
+    default { $t = 'Não deu para atualizar.'; $ok = $false; $cor = '#FF8A80'; $bs = 'ERRO'; $bsF = '#36181A'; $bsB = '#9E3E44'; $bsT = '#FFB3AD' }
   }
   if ($lig -and $s2.estado -in 'pronto', 'maisnova', 'semrede') {
     if ($vi.responde) { $t = "Versão $v"; $b = 'Servidor ligado'; $ok = $false; $cor = '#4CE06F'; $bs = 'LIGADO'; $bsF = '#0D2922'; $bsB = '#267A52'; $bsT = '#8BF5B0' }
     else { $t = "Ligando a $v..."; $b = 'Ligando...'; $ok = $false; $cor = '#F5C451'; $bs = 'LIGANDO'; $bsF = '#2C2310'; $bsB = '#8F6C1B'; $bsT = '#FFE28A' }
   }
   if ($s2.estado -eq 'aberto' -and -not $lig -and $vi.hora) { $t = "Fechado na $v. Clique em Conferir."; $b = 'Ligar servidor'; $ok = $false; $bs = 'FECHADO'; $bsF = '#2C2310'; $bsB = '#8F6C1B'; $bsT = '#FFE28A' }
-  $ui.TxtSrv.Text = $t; $ui.TxtSrv.ToolTip = $(if ($s2.pasta) { "$t`n$($s2.pasta)" } else { $t }); $ui.TxtLigar.Text = $b; $ui.Ligar.IsEnabled = $ok -and $fim
+  $ui.TxtSrv.Text = $t; $ui.TxtSrv.ToolTip = $(if ($s2.pasta) { "$t`n$($s2.msg)`n$($s2.pasta)".Replace("`n`n", "`n") } else { $t }); $ui.TxtLigar.Text = $b; $ui.Ligar.IsEnabled = $ok -and $fim
   SetaBadge $ui.BadgeSrv $ui.BadgeSrvT $ui.PtoSrv $bs $cor $bsF $bsB $bsT
   $ui.PtoLigar.Visibility = $(if ($b -eq 'Servidor ligado') { 'Visible' } else { 'Collapsed' })
   $script:botaoSrv = $b
@@ -251,7 +251,7 @@ function Pinta {
   $ui.Dados.Visibility = $(if ($temDados) { 'Visible' } else { 'Collapsed' })
   $ui.SemDados.Visibility = $(if ($temDados) { 'Collapsed' } else { 'Visible' })
   if (-not $temDados) {
-    $ui.SemDadosT.Text = $(if ($s2.estado -eq 'nenhum' -and -not (LeConfig).endereco) { 'Configure o endereço em Configurações para ver quem está online.' } elseif ($s2.estado -eq 'conferindo') { 'Aguardando verificação do servidor...' } else { 'Servidor desligado. Ligue para ver RAM, jogadores e ping.' })
+    $ui.SemDadosT.Text = $(if ($s2.estado -eq 'nenhum' -and -not (LeConfig).endereco) { 'Configure o endereço em Configurações para ver quem está online.' } elseif ($s2.estado -eq 'semeula') { 'Clique em Abrir instalador e aceite os termos do Minecraft.' } elseif ($s2.estado -notin 'pronto', 'maisnova', 'semrede', 'aberto', 'nenhum', 'conferindo') { "$($s2.msg)" } elseif ($s2.estado -eq 'conferindo') { 'Aguardando verificação do servidor...' } else { 'Servidor desligado. Ligue para ver RAM, jogadores e ping.' })
   }
   $temRam = [bool]$vi.ram
   $ui.CxRam.Visibility = $(if ($temRam) { 'Visible' } else { 'Collapsed' })
@@ -414,7 +414,7 @@ $ui.Ligar.Add_Click({
       if ($S.srv.estado -eq 'nenhum') { EscolhePasta; return }
       if ($script:botaoSrv -eq 'Reiniciar e atualizar') { Reiniciar; return }
       if ($S.srv.estado -eq 'semeula') { Start-Process -FilePath (Join-Path $S.srv.pasta '1 - Instalar.bat') -WorkingDirectory $S.srv.pasta; return }
-      AbreServidor $S.srv.pasta; $ui.Ligar.IsEnabled = $false; $S.olha = $true; $S.texto = 'Servidor ligando. Espere "Tudo pronto! Pode entrar." na janela dele.'
+      AbreServidor $S.srv.pasta; $ui.Ligar.IsEnabled = $false; $S.olha = $true; $S.texto = 'Servidor ligando. Espere o selo LIGADO.'
     } catch { Anota "ligar: $($_.Exception.Message)"; $S.texto = "Não consegui abrir o servidor: $($_.Exception.Message)" }
   })
 $ui.DeNovo.Add_Click({ $S.jogo = @{ estado = 'conferindo' }; $S.srv = @{ estado = 'conferindo' }; Comeca 'Trabalha' })
@@ -430,6 +430,9 @@ $rel.Add_Tick({
       if ($S.conta -and "$($S.conta.nome)|$($S.conta.pele)" -ne $script:contaVista) { $script:contaVista = "$($S.conta.nome)|$($S.conta.pele)"; PintaConta }
       $k = "$($S.fim)|$($S.jogo.estado)|$($S.srv.estado)|$($S.publicada)|$($S.vivo.hora.Ticks)|$($S.conta.nome)"
       if ($k -ne $script:pintado) { $script:pintado = $k; Pinta }
+      # a aba Mods acompanha o fim da conferencia e o jogo abrindo ou fechando
+      $km = "$($S.fim)|$($S.jogo.estado)|$($S.jogo.pasta)|$($S.publicada)|$([bool]$S.vivo.jogo)"
+      if ($km -ne $script:modsVisto) { $script:modsVisto = $km; if ($ui.AbaMods.IsChecked) { PintaMods } }
     } catch { Anota "janela: $($_.Exception.Message) linha $($_.InvocationInfo.ScriptLineNumber)" }
   })
 $w.Add_Closing({ param($quem, $e) if (-not $S.fim -and -not $S.reinicia -and -not $Retrato -and -not (Pergunta 'Ainda estou trabalhando. Fechar mesmo assim?')) { $e.Cancel = $true } })
