@@ -1,88 +1,1090 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-  Title="CobbleSpin" Width="1200" Height="752" MinWidth="1080" MinHeight="660" WindowStyle="SingleBorderWindow" ResizeMode="CanResize" WindowStartupLocation="CenterScreen" Background="#12141C" FontFamily="Segoe UI" FontSize="14" Foreground="#F2F4F8" UseLayoutRounding="True" SnapsToDevicePixels="True">
- <WindowChrome.WindowChrome><WindowChrome CaptionHeight="84" ResizeBorderThickness="6" CornerRadius="0" GlassFrameThickness="0,0,0,1" UseAeroCaptionButtons="False"/></WindowChrome.WindowChrome>
+  Title="CobbleSpin" Width="1200" Height="752" MinWidth="1080" MinHeight="660" WindowStyle="SingleBorderWindow" ResizeMode="CanResize" WindowStartupLocation="CenterScreen" Background="#070E15" FontFamily="{DynamicResource Texto}" FontSize="12" Foreground="#F2FAFF" UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Display">
+ <WindowChrome.WindowChrome><WindowChrome CaptionHeight="80" ResizeBorderThickness="6" CornerRadius="0" GlassFrameThickness="0,0,0,1" UseAeroCaptionButtons="False"/></WindowChrome.WindowChrome>
  <Window.Resources>
-  <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#0C0E14"/>
-  <SolidColorBrush x:Key="Fraco" Color="#B4BAC8"/>
-  <Style TargetType="ToolTip"><Setter Property="Background" Value="#262A36"/><Setter Property="Foreground" Value="#F2F4F8"/><Setter Property="BorderBrush" Value="#4A5062"/></Style>
-  <Style x:Key="Puxador" TargetType="Thumb"><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb"><Border x:Name="b" Background="#565D70" CornerRadius="4" Margin="2"/><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#7A8299"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
-  <Style x:Key="Vazio" TargetType="RepeatButton"><Setter Property="Focusable" Value="False"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></Setter.Value></Setter></Style>
-  <Style TargetType="ScrollBar"><Setter Property="Width" Value="12"/><Setter Property="MinWidth" Value="0"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Border Background="#0C0E14"><Track x:Name="PART_Track" IsDirectionReversed="True"><Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource Vazio}" Command="ScrollBar.PageUpCommand"/></Track.DecreaseRepeatButton><Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource Vazio}" Command="ScrollBar.PageDownCommand"/></Track.IncreaseRepeatButton><Track.Thumb><Thumb Style="{StaticResource Puxador}"/></Track.Thumb></Track></Border></ControlTemplate></Setter.Value></Setter>
-   <Style.Triggers><Trigger Property="Orientation" Value="Horizontal"><Setter Property="Width" Value="Auto"/><Setter Property="Height" Value="12"/><Setter Property="MinHeight" Value="0"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Border Background="#0C0E14"><Track x:Name="PART_Track"><Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource Vazio}" Command="ScrollBar.PageLeftCommand"/></Track.DecreaseRepeatButton><Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource Vazio}" Command="ScrollBar.PageRightCommand"/></Track.IncreaseRepeatButton><Track.Thumb><Thumb Style="{StaticResource Puxador}"/></Track.Thumb></Track></Border></ControlTemplate></Setter.Value></Setter></Trigger></Style.Triggers></Style>
-  <Style x:Key="Aba" TargetType="RadioButton">
-   <Setter Property="Foreground" Value="#C6CBD8"/><Setter Property="FontSize" Value="15"/><Setter Property="Cursor" Value="Hand"/><Setter Property="GroupName" Value="abas"/><Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
-   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton"><Border x:Name="b" CornerRadius="6" Padding="14,6" BorderThickness="1" BorderBrush="Transparent" Background="Transparent"><Grid><ContentPresenter/><Border x:Name="l" Height="2" Background="#F5C451" VerticalAlignment="Bottom" Margin="0,0,0,-7" Visibility="Collapsed"/></Grid></Border>
-    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#22FFFFFF"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="Background" Value="#33FFFFFF"/><Setter TargetName="b" Property="BorderBrush" Value="#40FFFFFF"/><Setter TargetName="l" Property="Visibility" Value="Visible"/><Setter Property="Foreground" Value="#FFFFFF"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#F5C451"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
-  </Style>
-  <Style x:Key="Jan" TargetType="Button">
-   <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="12"/><Setter Property="Width" Value="44"/><Setter Property="Height" Value="36"/><Setter Property="Foreground" Value="#F2F4F8"/><Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
-   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="Transparent" CornerRadius="6" BorderThickness="1" BorderBrush="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#33FFFFFF"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#F5C451"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
-  </Style>
-  <!-- botao pequeno com icone: o icone vai no Tag -->
-  <Style x:Key="Chip" TargetType="Button">
-   <Setter Property="Foreground" Value="#E3E7EF"/><Setter Property="FontSize" Value="13"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,0,8,8"/>
-   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="#262A36" BorderBrush="#434959" BorderThickness="1" CornerRadius="5" Padding="9,4"><StackPanel Orientation="Horizontal"><TextBlock x:Name="i" Text="{TemplateBinding Tag}" FontFamily="Segoe MDL2 Assets" FontSize="13" VerticalAlignment="Center" Margin="0,0,7,0"/><ContentPresenter VerticalAlignment="Center"/></StackPanel></Border>
-    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#363C4C"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#F5C451"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
-  </Style>
-  <Style x:Key="Dado" TargetType="Border"><Setter Property="Margin" Value="0,0,8,0"/><Setter Property="Padding" Value="9,4"/><Setter Property="CornerRadius" Value="5"/><Setter Property="Background" Value="#1B1E28"/></Style>
-  <Style x:Key="DadoI" TargetType="TextBlock"><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="13"/><Setter Property="Foreground" Value="#B4BAC8"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Margin" Value="0,0,7,0"/></Style>
-  <Style x:Key="Bloco" TargetType="Button">
-   <Setter Property="FontFamily" Value="{DynamicResource Titulo}"/><Setter Property="Cursor" Value="Hand"/>
-   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
-     <Border x:Name="s" Background="{TemplateBinding BorderBrush}" CornerRadius="8"><Grid><Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8" Margin="0,0,0,4"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border x:Name="f" BorderThickness="2" BorderBrush="Transparent" CornerRadius="8"/></Grid></Border>
-     <ControlTemplate.Triggers>
-      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.92"/></Trigger>
-      <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Margin" Value="0,3,0,1"/></Trigger>
-      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="f" Property="BorderBrush" Value="#FFFFFF"/></Trigger>
-      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Background" Value="#2B303D"/><Setter TargetName="s" Property="Background" Value="#434959"/><Setter Property="Foreground" Value="#C6CBD8"/></Trigger>
-     </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
-  </Style>
-  <Style x:Key="Principal" TargetType="Button" BasedOn="{StaticResource Bloco}"><Setter Property="Foreground" Value="#2B1D06"/><Setter Property="BorderBrush" Value="#A86A1C"/><Setter Property="Background"><Setter.Value><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#FFDD85" Offset="0"/><GradientStop Color="#EFB13C" Offset="1"/></LinearGradientBrush></Setter.Value></Setter></Style>
-  <Style x:Key="Segundo" TargetType="Button" BasedOn="{StaticResource Bloco}"><Setter Property="Foreground" Value="#FFFFFF"/><Setter Property="Background" Value="#17803F"/><Setter Property="BorderBrush" Value="#0C4A25"/></Style>
-  <Style x:Key="Chave" TargetType="CheckBox">
-   <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#F2F4F8"/>
-   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox"><DockPanel Background="Transparent"><Border x:Name="t" DockPanel.Dock="Right" Width="44" Height="24" CornerRadius="12" Background="#434959" BorderThickness="2" BorderBrush="Transparent" VerticalAlignment="Center" Margin="16,0,0,0"><Ellipse x:Name="p" Width="16" Height="16" Fill="#FFFFFF" HorizontalAlignment="Left" Margin="2,0"/></Border><ContentPresenter VerticalAlignment="Center"/></DockPanel>
-    <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="t" Property="Background" Value="#17803F"/><Setter TargetName="p" Property="HorizontalAlignment" Value="Right"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="t" Property="BorderBrush" Value="#F5C451"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
-  </Style>
-  <Style x:Key="Campo" TargetType="TextBox"><Setter Property="Background" Value="#0C0E14"/><Setter Property="Foreground" Value="#F2F4F8"/><Setter Property="CaretBrush" Value="#F2F4F8"/><Setter Property="BorderBrush" Value="#434959"/><Setter Property="Padding" Value="8,6"/><Setter Property="FontSize" Value="14"/></Style>
-  <Style x:Key="Cab" TargetType="TextBlock"><Setter Property="FontFamily" Value="{DynamicResource Titulo}"/><Setter Property="FontSize" Value="22"/></Style>
-  <Style x:Key="Folha" TargetType="Border"><Setter Property="Background" Value="#EB12141C"/><Setter Property="Visibility" Value="Collapsed"/><Setter Property="Padding" Value="48,24,48,20"/></Style>
- </Window.Resources>
- <Grid x:Name="Tudo">
-  <Grid.RowDefinitions><RowDefinition Height="84"/><RowDefinition/><RowDefinition Height="222"/></Grid.RowDefinitions>
-  <Grid Grid.RowSpan="2" ClipToBounds="True"><Image x:Name="FundoA" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"/><Image x:Name="FundoB" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0"/></Grid>
-  <Border Grid.Row="1" Height="150" VerticalAlignment="Bottom" IsHitTestVisible="False"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#0012141C" Offset="0"/><GradientStop Color="#E612141C" Offset="1"/></LinearGradientBrush></Border.Background></Border>
+  <!-- Fontes: substituidas em tempo de execucao por Monocraft (Regular + SemiBold) -->
+  <FontFamily x:Key="Titulo">Segoe UI</FontFamily>
+  <FontFamily x:Key="Texto">Segoe UI</FontFamily>
 
-  <Border Background="#D91A1D27" BorderBrush="#33FFFFFF" BorderThickness="0,0,0,1">
-   <DockPanel LastChildFill="False" Margin="26,0,14,0">
-    <Image x:Name="Letras" Width="231" Height="75" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="CobbleSpin"/>
-    <Border Background="#66262A36" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="8" Padding="3" Margin="24,0,0,0" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><RadioButton x:Name="AbaInicio" Style="{StaticResource Aba}" Content="Início" IsChecked="True"/><RadioButton x:Name="AbaMods" Style="{StaticResource Aba}" Content="Mods e pacotes"/><RadioButton x:Name="AbaConfig" Style="{StaticResource Aba}" Content="Configurações"/><RadioButton x:Name="AbaConsole" Style="{StaticResource Aba}" Content="Console"/></StackPanel></Border>
-    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"><Button x:Name="Minimiza" Style="{StaticResource Jan}" Content="&#xE921;" ToolTip="Minimizar" AutomationProperties.Name="Minimizar"/><Button x:Name="Maximiza" Style="{StaticResource Jan}" Content="&#xE922;" ToolTip="Maximizar" AutomationProperties.Name="Maximizar"/><Button x:Name="Fecha" Style="{StaticResource Jan}" Content="&#xE8BB;" ToolTip="Fechar" AutomationProperties.Name="Fechar"/></StackPanel>
-    <Border x:Name="Conta" DockPanel.Dock="Right" Visibility="Collapsed" Background="#66262A36" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="8" Padding="10,6,12,6" Margin="0,0,14,0" VerticalAlignment="Center"><StackPanel Orientation="Horizontal"><Grid x:Name="Cara" Width="24" Height="24" Margin="0,0,9,0"><Image x:Name="CaraA" RenderOptions.BitmapScalingMode="NearestNeighbor" Stretch="Fill"/><Image x:Name="CaraB" RenderOptions.BitmapScalingMode="NearestNeighbor" Stretch="Fill"/></Grid><TextBlock x:Name="Nome" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center"/><Ellipse x:Name="ContaP" Width="8" Height="8" Margin="9,2,6,0" VerticalAlignment="Center" Fill="#8A91A3"/><TextBlock x:Name="ContaT" FontSize="14" VerticalAlignment="Center" Foreground="#C6CBD8"/></StackPanel></Border>
+  <!-- Paleta derivada diretamente da logo CobbleSpin -->
+  <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#060D14"/>
+  <SolidColorBrush x:Key="Fraco" Color="#9ABCCD"/>
+  <SolidColorBrush x:Key="Apagado" Color="#6F93A6"/>
+  <SolidColorBrush x:Key="Ouro" Color="#F5C451"/>
+  <SolidColorBrush x:Key="Verde" Color="#34D16A"/>
+  <SolidColorBrush x:Key="Turq" Color="#20D3B8"/>
+
+  <!-- Grade pixel sutil de fundo para abas secundarias (leve, sem blur) -->
+  <DrawingBrush x:Key="GradePixel" TileMode="Tile" Viewport="0,0,28,28" ViewportUnits="Absolute">
+   <DrawingBrush.Drawing>
+    <DrawingGroup>
+     <GeometryDrawing Brush="#0A141E" Geometry="M0,0 H28 V28 H0 Z"/>
+     <GeometryDrawing Brush="#10202E" Geometry="M0,0 H28 V1 H0 Z M0,0 H1 V28 H0 Z"/>
+     <GeometryDrawing Brush="#182C3D" Geometry="M0,0 H2 V2 H0 Z"/>
+    </DrawingGroup>
+   </DrawingBrush.Drawing>
+  </DrawingBrush>
+
+  <!-- Segmentos pixel sobre a barra de progresso -->
+  <DrawingBrush x:Key="BlocosBarra" TileMode="Tile" Viewport="0,0,14,6" ViewportUnits="Absolute">
+   <DrawingBrush.Drawing>
+    <DrawingGroup>
+     <GeometryDrawing Brush="#33070E15" Geometry="M11,0 H14 V6 H11 Z"/>
+     <GeometryDrawing Brush="#3DFFFFFF" Geometry="M0,0 H11 V2 H0 Z"/>
+    </DrawingGroup>
+   </DrawingBrush.Drawing>
+  </DrawingBrush>
+
+  <!-- Gradiente assinatura da logo: amarelo -> verde -> turquesa -->
+  <LinearGradientBrush x:Key="FaixaLogo" StartPoint="0,0" EndPoint="1,0">
+   <GradientStop Color="#FFDA5C" Offset="0"/>
+   <GradientStop Color="#F5BA38" Offset="0.28"/>
+   <GradientStop Color="#4CE06F" Offset="0.62"/>
+   <GradientStop Color="#20D3B8" Offset="1"/>
+  </LinearGradientBrush>
+
+  <Style TargetType="ToolTip">
+   <Setter Property="Background" Value="#0E1E2B"/>
+   <Setter Property="Foreground" Value="#F2FAFF"/>
+   <Setter Property="BorderBrush" Value="#2A586E"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="9,5"/>
+   <Setter Property="FontFamily" Value="{DynamicResource Texto}"/>
+   <Setter Property="FontSize" Value="11.5"/>
+  </Style>
+
+  <!-- Barra de rolagem estilizada -->
+  <Style x:Key="Puxador" TargetType="Thumb">
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Thumb">
+      <Border x:Name="b" Background="#25485C" BorderBrush="#396D87" BorderThickness="1" CornerRadius="4" Margin="2"/>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#20D3B8"/><Setter TargetName="b" Property="BorderBrush" Value="#7DF5E2"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="Vazio" TargetType="RepeatButton">
+   <Setter Property="Focusable" Value="False"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ScrollBar">
+   <Setter Property="Width" Value="12"/><Setter Property="MinWidth" Value="0"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ScrollBar">
+      <Border Background="#060D14" CornerRadius="4">
+       <Track x:Name="PART_Track" IsDirectionReversed="True">
+        <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource Vazio}" Command="ScrollBar.PageUpCommand"/></Track.DecreaseRepeatButton>
+        <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource Vazio}" Command="ScrollBar.PageDownCommand"/></Track.IncreaseRepeatButton>
+        <Track.Thumb><Thumb Style="{StaticResource Puxador}"/></Track.Thumb>
+       </Track>
+      </Border>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+   <Style.Triggers>
+    <Trigger Property="Orientation" Value="Horizontal">
+     <Setter Property="Width" Value="Auto"/><Setter Property="Height" Value="12"/><Setter Property="MinHeight" Value="0"/>
+     <Setter Property="Template">
+      <Setter.Value>
+       <ControlTemplate TargetType="ScrollBar">
+        <Border Background="#060D14" CornerRadius="4">
+         <Track x:Name="PART_Track">
+          <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource Vazio}" Command="ScrollBar.PageLeftCommand"/></Track.DecreaseRepeatButton>
+          <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource Vazio}" Command="ScrollBar.PageRightCommand"/></Track.IncreaseRepeatButton>
+          <Track.Thumb><Thumb Style="{StaticResource Puxador}"/></Track.Thumb>
+         </Track>
+        </Border>
+       </ControlTemplate>
+      </Setter.Value>
+     </Setter>
+    </Trigger>
+   </Style.Triggers>
+  </Style>
+
+  <!-- Abas de navegacao com visual de cartucho / HUD -->
+  <Style x:Key="Aba" TargetType="RadioButton">
+   <Setter Property="Foreground" Value="#9ABCCD"/>
+   <Setter Property="FontFamily" Value="{DynamicResource Titulo}"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="FontSize" Value="12"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="GroupName" Value="abas"/>
+   <Setter Property="Margin" Value="2,0"/>
+   <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="RadioButton">
+      <Border x:Name="b" CornerRadius="8" Padding="11,7" BorderThickness="1" BorderBrush="Transparent" Background="Transparent">
+       <Grid>
+        <Border x:Name="glow" Background="#FFFFFF" CornerRadius="7" Margin="-11,-7" Opacity="0" IsHitTestVisible="False"/>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+         <Rectangle x:Name="px" Width="5" Height="5" Fill="#F5C451" Margin="0,0,7,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+         <ContentPresenter VerticalAlignment="Center"/>
+        </StackPanel>
+        <Border x:Name="l" Height="3" CornerRadius="1.5" Background="{StaticResource FaixaLogo}" VerticalAlignment="Bottom" Margin="-4,0,-4,-7" Visibility="Collapsed"/>
+       </Grid>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Foreground" Value="#F2FAFF"/>
+        <Setter TargetName="b" Property="Background" Value="#142938"/>
+        <Setter TargetName="b" Property="BorderBrush" Value="#255168"/>
+       </Trigger>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="b" Property="Background" Value="#132F3B"/>
+        <Setter TargetName="b" Property="BorderBrush" Value="#20D3B8"/>
+        <Setter TargetName="l" Property="Visibility" Value="Visible"/>
+        <Setter TargetName="px" Property="Visibility" Value="Visible"/>
+        <Setter Property="Foreground" Value="#FFFFFF"/>
+       </Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True">
+        <Setter TargetName="b" Property="BorderBrush" Value="#F5C451"/>
+       </Trigger>
+       <EventTrigger RoutedEvent="MouseEnter">
+        <BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="glow" Storyboard.TargetProperty="Opacity" To="0.06" Duration="0:0:0.15"/></Storyboard></BeginStoryboard>
+       </EventTrigger>
+       <EventTrigger RoutedEvent="MouseLeave">
+        <BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="glow" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.18"/></Storyboard></BeginStoryboard>
+       </EventTrigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <!-- Botoes de janela -->
+  <Style x:Key="Jan" TargetType="Button">
+   <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+   <Setter Property="FontSize" Value="11"/>
+   <Setter Property="Width" Value="38"/>
+   <Setter Property="Height" Value="34"/>
+   <Setter Property="Margin" Value="2,0,0,0"/>
+   <Setter Property="Foreground" Value="#BFD7E3"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border x:Name="b" Background="Transparent" CornerRadius="7" BorderThickness="1" BorderBrush="Transparent">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#1B3647"/><Setter TargetName="b" Property="BorderBrush" Value="#2D5A73"/><Setter Property="Foreground" Value="#FFFFFF"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Background" Value="#132836"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#F5C451"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="JanFecha" TargetType="Button" BasedOn="{StaticResource Jan}">
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border x:Name="b" Background="Transparent" CornerRadius="7" BorderThickness="1" BorderBrush="Transparent">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#C43B4B"/><Setter TargetName="b" Property="BorderBrush" Value="#FF8594"/><Setter Property="Foreground" Value="#FFFFFF"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Background" Value="#9E2D3A"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#F5C451"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <!-- Botao compacto estilo bloco chanfrado (o icone vai no Tag) -->
+  <Style x:Key="Chip" TargetType="Button">
+   <Setter Property="Foreground" Value="#E6F4FA"/>
+   <Setter Property="FontFamily" Value="{DynamicResource Texto}"/>
+   <Setter Property="FontSize" Value="11"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Height" Value="34"/>
+   <Setter Property="Padding" Value="10,0"/>
+   <Setter Property="BorderBrush" Value="#25485C"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border x:Name="base" Background="#071119" CornerRadius="8">
+       <Grid>
+        <Border x:Name="b" Background="#122636" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7" Margin="0,0,0,3" Padding="{TemplateBinding Padding}">
+         <Grid>
+          <Border x:Name="brilho" Background="#20D3B8" CornerRadius="6" Margin="-10,0" Opacity="0" IsHitTestVisible="False"/>
+          <Border Height="1" VerticalAlignment="Top" Background="#26FFFFFF" CornerRadius="1" Margin="-4,1,-4,0" IsHitTestVisible="False"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+           <TextBlock x:Name="i" Text="{TemplateBinding Tag}" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#46F0D8" VerticalAlignment="Center" Margin="0,0,6,0"/>
+           <ContentPresenter VerticalAlignment="Center"/>
+          </StackPanel>
+         </Grid>
+        </Border>
+       </Grid>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="b" Property="Background" Value="#1A3549"/>
+        <Setter TargetName="b" Property="BorderBrush" Value="#20D3B8"/>
+        <Setter TargetName="i" Property="Foreground" Value="#FFDA63"/>
+        <Setter Property="Foreground" Value="#FFFFFF"/>
+       </Trigger>
+       <Trigger Property="IsPressed" Value="True">
+        <Setter TargetName="b" Property="Margin" Value="0,2,0,1"/>
+       </Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True">
+        <Setter TargetName="b" Property="BorderBrush" Value="#F5C451"/>
+       </Trigger>
+       <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Opacity" Value="0.45"/>
+       </Trigger>
+       <EventTrigger RoutedEvent="MouseEnter">
+        <BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="brilho" Storyboard.TargetProperty="Opacity" To="0.08" Duration="0:0:0.14"/></Storyboard></BeginStoryboard>
+       </EventTrigger>
+       <EventTrigger RoutedEvent="MouseLeave">
+        <BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="brilho" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.18"/></Storyboard></BeginStoryboard>
+       </EventTrigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <!-- Chip verde para acoes positivas (Enviar, Salvar) -->
+  <Style x:Key="ChipVerde" TargetType="Button" BasedOn="{StaticResource Chip}">
+   <Setter Property="Foreground" Value="#FFFFFF"/>
+   <Setter Property="BorderBrush" Value="#4FE380"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border Background="#0B4A22" CornerRadius="8">
+       <Border x:Name="b" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7" Margin="0,0,0,3" Padding="{TemplateBinding Padding}">
+        <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#2BC962" Offset="0"/><GradientStop Color="#16873D" Offset="1"/></LinearGradientBrush></Border.Background>
+        <Grid>
+         <Border Height="1" VerticalAlignment="Top" Background="#55FFFFFF" Margin="-4,1,-4,0" IsHitTestVisible="False"/>
+         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <TextBlock x:Name="i" Text="{TemplateBinding Tag}" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#D8FFE3" VerticalAlignment="Center" Margin="0,0,6,0"/>
+          <ContentPresenter VerticalAlignment="Center"/>
+         </StackPanel>
+        </Grid>
+       </Border>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#B9FFCC"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Margin" Value="0,2,0,1"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#F5C451"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False">
+        <Setter TargetName="b" Property="Background" Value="#10212C"/>
+        <Setter TargetName="b" Property="BorderBrush" Value="#214052"/>
+        <Setter Property="Opacity" Value="0.5"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <!-- Chip de alerta/reinicio (ambar discreto no hover) -->
+  <Style x:Key="ChipAviso" TargetType="Button" BasedOn="{StaticResource Chip}">
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border Background="#071119" CornerRadius="8">
+       <Border x:Name="b" Background="#17242E" BorderBrush="#3E5663" BorderThickness="1" CornerRadius="7" Margin="0,0,0,3" Padding="{TemplateBinding Padding}">
+        <Grid>
+         <Border Height="1" VerticalAlignment="Top" Background="#20FFFFFF" Margin="-4,1,-4,0" IsHitTestVisible="False"/>
+         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <TextBlock x:Name="i" Text="{TemplateBinding Tag}" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#F5C451" VerticalAlignment="Center" Margin="0,0,6,0"/>
+          <ContentPresenter VerticalAlignment="Center"/>
+         </StackPanel>
+        </Grid>
+       </Border>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#2B2415"/><Setter TargetName="b" Property="BorderBrush" Value="#F5C451"/><Setter Property="Foreground" Value="#FFE9A8"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Margin" Value="0,2,0,1"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#F5C451"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <!-- Slot de telemetria no HUD do servidor -->
+  <Style x:Key="Dado" TargetType="Border">
+   <Setter Property="Background" Value="#071018"/>
+   <Setter Property="BorderBrush" Value="#1B3648"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="CornerRadius" Value="9"/>
+   <Setter Property="ClipToBounds" Value="True"/>
+  </Style>
+  <Style x:Key="DadoRot" TargetType="TextBlock">
+   <Setter Property="FontFamily" Value="{DynamicResource Titulo}"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="FontSize" Value="10"/>
+   <Setter Property="Foreground" Value="#88ADC0"/>
+   <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <Style x:Key="DadoVal" TargetType="TextBlock">
+   <Setter Property="FontFamily" Value="{DynamicResource Titulo}"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="FontSize" Value="16.5"/>
+   <Setter Property="Foreground" Value="#F2FAFF"/>
+   <Setter Property="Margin" Value="0,3,0,0"/>
+  </Style>
+
+  <!-- Botao 3D JOGAR dourado com brilho animado e estrelas pixel -->
+  <Style x:Key="Principal" TargetType="Button">
+   <Setter Property="FontFamily" Value="{DynamicResource Titulo}"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Foreground" Value="#2D1902"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Grid>
+       <!-- Sombra / base 3D chanfrada estilo bloco dourado -->
+       <Border x:Name="s" CornerRadius="12" Background="#8A4E06" Margin="0,4,0,0"/>
+       <!-- Face dourada principal -->
+       <Border x:Name="b" CornerRadius="11" BorderThickness="2" BorderBrush="#FFF0A8" Margin="0,0,0,6" ClipToBounds="True">
+        <Border.Background>
+         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+          <GradientStop Color="#FFE885" Offset="0"/>
+          <GradientStop Color="#F8C23C" Offset="0.48"/>
+          <GradientStop Color="#DE961B" Offset="1"/>
+         </LinearGradientBrush>
+        </Border.Background>
+        <Grid ClipToBounds="True">
+         <!-- Faixa de luz superior -->
+         <Border Height="3" VerticalAlignment="Top" Background="#80FFFFFF" Margin="4,0"/>
+         <!-- Brilho diagonal animado no hover -->
+         <Border x:Name="sh" Width="62" Margin="0,-24" HorizontalAlignment="Left" IsHitTestVisible="False" Opacity="0.45">
+          <Border.Background>
+           <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#00FFFFFF" Offset="0"/>
+            <GradientStop Color="#B3FFFFFF" Offset="0.5"/>
+            <GradientStop Color="#00FFFFFF" Offset="1"/>
+           </LinearGradientBrush>
+          </Border.Background>
+          <Border.RenderTransform>
+           <TransformGroup>
+            <SkewTransform AngleX="-24"/>
+            <TranslateTransform x:Name="shT" X="-120"/>
+           </TransformGroup>
+          </Border.RenderTransform>
+         </Border>
+         <!-- Overlay sutil de hover -->
+         <Border x:Name="ov" Background="#FFFFFF" Opacity="0" IsHitTestVisible="False"/>
+         <!-- Detalhes em pixel nos cantos -->
+         <Rectangle Width="5" Height="5" Fill="#FFF7CC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8,8,0,0" IsHitTestVisible="False"/>
+         <Rectangle Width="5" Height="5" Fill="#FFF7CC" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,8" IsHitTestVisible="False"/>
+         <!-- Estrelas pixel 4 pontas (iguais as da logo) -->
+         <Path Data="M5,0 H7 V5 H12 V7 H7 V12 H5 V7 H0 V5 H5 Z" Fill="#FFF6C4" Opacity="0.9" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="16,14,0,0" IsHitTestVisible="False"/>
+         <Path Data="M4,0 H6 V4 H10 V6 H6 V10 H4 V6 H0 V4 H4 Z" Fill="#FFF6C4" Opacity="0.85" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,18,12" IsHitTestVisible="False"/>
+         <!-- Conteudo central com leve relevo dourado -->
+         <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,0">
+          <TextBlock Text="{TemplateBinding Content}" Foreground="#FFF6BF" Margin="0,2,0,0" Opacity="0.55" IsHitTestVisible="False"/>
+          <ContentPresenter/>
+         </Grid>
+        </Grid>
+       </Border>
+       <Border x:Name="f" BorderThickness="2" BorderBrush="Transparent" CornerRadius="12" Margin="-2,-2,-2,4" IsHitTestVisible="False"/>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="b" Property="BorderBrush" Value="#FFFFFF"/>
+        <Setter TargetName="ov" Property="Opacity" Value="0.1"/>
+       </Trigger>
+       <Trigger Property="IsPressed" Value="True">
+        <Setter TargetName="b" Property="Margin" Value="0,4,0,2"/>
+       </Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True">
+        <Setter TargetName="f" Property="BorderBrush" Value="#46F0D8"/>
+       </Trigger>
+       <Trigger Property="IsEnabled" Value="False">
+        <Setter TargetName="s" Property="Background" Value="#0A1822"/>
+        <Setter TargetName="b" Property="Background" Value="#152B3A"/>
+        <Setter TargetName="b" Property="BorderBrush" Value="#284B60"/>
+        <Setter TargetName="sh" Property="Visibility" Value="Collapsed"/>
+        <Setter Property="Foreground" Value="#8AB0C4"/>
+       </Trigger>
+       <EventTrigger RoutedEvent="MouseEnter">
+        <BeginStoryboard>
+         <Storyboard>
+          <DoubleAnimation Storyboard.TargetName="sh" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.X)" From="-120" To="340" Duration="0:0:0.55">
+           <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+          </DoubleAnimation>
+         </Storyboard>
+        </BeginStoryboard>
+       </EventTrigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <!-- Botao secundario esmeralda (Servidor) -->
+  <Style x:Key="Segundo" TargetType="Button">
+   <Setter Property="FontFamily" Value="{DynamicResource Titulo}"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Foreground" Value="#FFFFFF"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Grid>
+       <Border x:Name="s" CornerRadius="10" Background="#0A4520" Margin="0,3,0,0"/>
+       <Border x:Name="b" CornerRadius="9" BorderThickness="1.5" BorderBrush="#64EB90" Margin="0,0,0,4">
+        <Border.Background>
+         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+          <GradientStop Color="#2BC962" Offset="0"/>
+          <GradientStop Color="#168C3E" Offset="1"/>
+         </LinearGradientBrush>
+        </Border.Background>
+        <Grid>
+         <Border Height="2" VerticalAlignment="Top" Background="#4DFFFFFF" Margin="4,0"/>
+         <Border x:Name="ov" Background="#FFFFFF" CornerRadius="8" Opacity="0" IsHitTestVisible="False"/>
+         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,0"/>
+        </Grid>
+       </Border>
+       <Border x:Name="f" BorderThickness="2" BorderBrush="Transparent" CornerRadius="10" Margin="-2,-2,-2,2" IsHitTestVisible="False"/>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="b" Property="BorderBrush" Value="#C4FFD6"/>
+        <Setter TargetName="ov" Property="Opacity" Value="0.08"/>
+       </Trigger>
+       <Trigger Property="IsPressed" Value="True">
+        <Setter TargetName="b" Property="Margin" Value="0,3,0,1"/>
+       </Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True">
+        <Setter TargetName="f" Property="BorderBrush" Value="#F5C451"/>
+       </Trigger>
+       <!-- Quando desligado/ja ligado, mantem aura verde-petroleo gamer em vez de cinza sem graca -->
+       <Trigger Property="IsEnabled" Value="False">
+        <Setter TargetName="s" Property="Background" Value="#061D15"/>
+        <Setter TargetName="b" Property="Background" Value="#0D2922"/>
+        <Setter TargetName="b" Property="BorderBrush" Value="#267A52"/>
+        <Setter Property="Foreground" Value="#A5F2C0"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <!-- Switch estilo alavanca pixel arredondada -->
+  <Style x:Key="Chave" TargetType="CheckBox">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Foreground" Value="#F2FAFF"/>
+   <Setter Property="FontFamily" Value="{DynamicResource Texto}"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="CheckBox">
+      <DockPanel Background="Transparent">
+       <Border x:Name="t" DockPanel.Dock="Right" Width="60" Height="28" CornerRadius="8" Background="#071018" BorderThickness="1.5" BorderBrush="#284B60" VerticalAlignment="Center" Margin="14,0,0,0">
+        <Grid>
+         <TextBlock x:Name="lbl" Text="OFF" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="10" Foreground="#7A9EB3" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,7,0"/>
+         <Border x:Name="p" Width="22" Height="20" CornerRadius="5" Background="#5C7F94" BorderBrush="#8CB1C4" BorderThickness="1" HorizontalAlignment="Left" Margin="2,0"/>
+        </Grid>
+       </Border>
+       <ContentPresenter VerticalAlignment="Center"/>
+      </DockPanel>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="t" Property="BorderBrush" Value="#20D3B8"/>
+       </Trigger>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="t" Property="Background" Value="#0E3824"/>
+        <Setter TargetName="t" Property="BorderBrush" Value="#34D16A"/>
+        <Setter TargetName="p" Property="HorizontalAlignment" Value="Right"/>
+        <Setter TargetName="p" Property="Background" Value="#46E87F"/>
+        <Setter TargetName="p" Property="BorderBrush" Value="#B9FFCC"/>
+        <Setter TargetName="lbl" Property="Text" Value="ON"/>
+        <Setter TargetName="lbl" Property="HorizontalAlignment" Value="Left"/>
+        <Setter TargetName="lbl" Property="Margin" Value="8,0,0,0"/>
+        <Setter TargetName="lbl" Property="Foreground" Value="#7DF5A8"/>
+       </Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True">
+        <Setter TargetName="t" Property="BorderBrush" Value="#F5C451"/>
+       </Trigger>
+       <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Opacity" Value="0.5"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <!-- Campo de texto com moldura pixel escura -->
+  <Style x:Key="Campo" TargetType="TextBox">
+   <Setter Property="Background" Value="#060D14"/>
+   <Setter Property="Foreground" Value="#EBF8FF"/>
+   <Setter Property="CaretBrush" Value="#46F0D8"/>
+   <Setter Property="SelectionBrush" Value="#20D3B8"/>
+   <Setter Property="BorderBrush" Value="#214256"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="10,7"/>
+   <Setter Property="FontFamily" Value="{DynamicResource Texto}"/>
+   <Setter Property="FontSize" Value="12"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="TextBox">
+      <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
+       <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="BorderBrush" Value="#2F627D"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="bd" Property="BorderBrush" Value="#20D3B8"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.55"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <Style x:Key="Cab" TargetType="TextBlock">
+   <Setter Property="FontFamily" Value="{DynamicResource Titulo}"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="FontSize" Value="17"/>
+   <Setter Property="Foreground" Value="#F2FAFF"/>
+  </Style>
+
+  <Style x:Key="Folha" TargetType="Border">
+   <Setter Property="Background" Value="#F208121B"/>
+   <Setter Property="Visibility" Value="Collapsed"/>
+   <Setter Property="Padding" Value="28,14,20,12"/>
+  </Style>
+
+  <Style x:Key="CardPainel" TargetType="Border">
+   <Setter Property="Background" Value="#0E1D2A"/>
+   <Setter Property="BorderBrush" Value="#1E3B4F"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="CornerRadius" Value="12"/>
+   <Setter Property="Padding" Value="16,13"/>
+  </Style>
+ </Window.Resources>
+
+ <Grid x:Name="Tudo" Background="#070E15">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="80"/>
+   <RowDefinition/>
+   <RowDefinition Height="216"/>
+  </Grid.RowDefinitions>
+
+  <!-- Fotos de fundo cobrindo a area da tela de Inicio -->
+  <Grid Grid.Row="1" ClipToBounds="True">
+   <Image x:Name="FundoA" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+   <Image x:Name="FundoB" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0"/>
+   <!-- Gradientes leves para legibilidade do texto sem esconder a foto -->
+   <Border Height="160" VerticalAlignment="Bottom" IsHitTestVisible="False">
+    <Border.Background>
+     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Color="#00070E15" Offset="0"/>
+      <GradientStop Color="#CC070E15" Offset="0.72"/>
+      <GradientStop Color="#F2070E15" Offset="1"/>
+     </LinearGradientBrush>
+    </Border.Background>
+   </Border>
+   <Border Height="70" VerticalAlignment="Top" IsHitTestVisible="False">
+    <Border.Background>
+     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Color="#80070E15" Offset="0"/>
+      <GradientStop Color="#00070E15" Offset="1"/>
+     </LinearGradientBrush>
+    </Border.Background>
+   </Border>
+   <Border Width="260" HorizontalAlignment="Right" IsHitTestVisible="False">
+    <Border.Background>
+     <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+      <GradientStop Color="#00070E15" Offset="0"/>
+      <GradientStop Color="#75070E15" Offset="1"/>
+     </LinearGradientBrush>
+    </Border.Background>
+   </Border>
+  </Grid>
+
+  <!-- ============ CABECALHO ============ -->
+  <Border Background="#F70B1620">
+   <Grid>
+    <Border Height="2" VerticalAlignment="Bottom" Background="{StaticResource FaixaLogo}"/>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="28,0,0,2" IsHitTestVisible="False">
+     <Rectangle Width="4" Height="4" Fill="#FFDA5C"/>
+     <Rectangle Width="4" Height="4" Fill="#34D16A" Margin="4,0,0,0"/>
+     <Rectangle Width="4" Height="4" Fill="#20D3B8" Margin="4,0,0,0"/>
+    </StackPanel>
+    <DockPanel LastChildFill="False" Margin="20,0,12,2">
+     <Image x:Name="Letras" Width="196" Height="64" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="CobbleSpin"/>
+     <!-- Trilho de abas -->
+     <Border Background="#071018" BorderBrush="#1F3C4E" BorderThickness="1" CornerRadius="10" Padding="3" Margin="18,0,0,0" VerticalAlignment="Center">
+      <StackPanel Orientation="Horizontal">
+       <RadioButton x:Name="AbaInicio" Style="{StaticResource Aba}" Content="Início" IsChecked="True"/>
+       <RadioButton x:Name="AbaMods" Style="{StaticResource Aba}" Content="Mods e pacotes"/>
+       <RadioButton x:Name="AbaConfig" Style="{StaticResource Aba}" Content="Configurações"/>
+       <RadioButton x:Name="AbaConsole" Style="{StaticResource Aba}" Content="Console"/>
+      </StackPanel>
+     </Border>
+     <!-- Controles da janela -->
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+      <Button x:Name="Minimiza" Style="{StaticResource Jan}" Content="&#xE921;" ToolTip="Minimizar" AutomationProperties.Name="Minimizar"/>
+      <Button x:Name="Maximiza" Style="{StaticResource Jan}" Content="&#xE922;" ToolTip="Maximizar" AutomationProperties.Name="Maximizar"/>
+      <Button x:Name="Fecha" Style="{StaticResource JanFecha}" Content="&#xE8BB;" ToolTip="Fechar" AutomationProperties.Name="Fechar"/>
+     </StackPanel>
+     <!-- Cracha do jogador -->
+     <Border x:Name="Conta" DockPanel.Dock="Right" Visibility="Collapsed" Background="#0D1F2C" BorderBrush="#23495D" BorderThickness="1" CornerRadius="10" Padding="8,5,11,5" Margin="0,0,10,0" VerticalAlignment="Center">
+      <StackPanel Orientation="Horizontal">
+       <Border x:Name="CaraMoldura" Width="28" Height="28" CornerRadius="6" BorderBrush="#20D3B8" BorderThickness="1" Background="#071018" Margin="0,0,9,0" ClipToBounds="True">
+        <Grid>
+         <TextBlock x:Name="CaraIcone" Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="#46F0D8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+         <Grid x:Name="Cara" Width="26" Height="26" Visibility="Collapsed">
+          <Image x:Name="CaraA" RenderOptions.BitmapScalingMode="NearestNeighbor" Stretch="Fill"/>
+          <Image x:Name="CaraB" RenderOptions.BitmapScalingMode="NearestNeighbor" Stretch="Fill"/>
+         </Grid>
+        </Grid>
+       </Border>
+       <StackPanel VerticalAlignment="Center">
+        <TextBlock x:Name="Nome" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="12" Foreground="#F2FAFF"/>
+        <StackPanel Orientation="Horizontal" Margin="0,1,0,0">
+         <Ellipse x:Name="ContaP" Width="7" Height="7" Margin="0,0,5,0" VerticalAlignment="Center" Fill="#8A91A3"/>
+         <TextBlock x:Name="ContaT" FontSize="10" VerticalAlignment="Center" Foreground="#9ABCCD"/>
+        </StackPanel>
+       </StackPanel>
+      </StackPanel>
+     </Border>
+    </DockPanel>
+   </Grid>
+  </Border>
+
+  <!-- ============ ABA INICIO ============ -->
+  <Grid x:Name="PagInicio" Grid.Row="1">
+   <Grid.RenderTransform><TranslateTransform/></Grid.RenderTransform>
+
+   <!-- Selo de localizacao da foto + indicadores da galeria -->
+   <StackPanel HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="28,0,0,18">
+    <Border Background="#E00A1620" BorderBrush="#2A586E" BorderThickness="1" CornerRadius="9" Padding="11,7">
+     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+      <Rectangle Width="6" Height="6" Fill="#34D16A" Margin="0,0,8,0" VerticalAlignment="Center"/>
+      <TextBlock Text="&#xE707;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#F5C451" VerticalAlignment="Center" Margin="0,0,7,0"/>
+      <TextBlock x:Name="Lugar" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="12.5" Foreground="#F2FAFF" VerticalAlignment="Center"/>
+     </StackPanel>
+    </Border>
+    <StackPanel x:Name="DotsFoto" Orientation="Horizontal" Margin="6,8,0,0"/>
+   </StackPanel>
+
+   <!-- Cartao de Noticias do servidor -->
+   <Border x:Name="Noticias" Visibility="Collapsed" Width="388" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,22,12" CornerRadius="12" Background="#E60A1620" BorderBrush="#264C61" BorderThickness="1">
+    <Grid>
+     <!-- Faixa superior colorida da logo (recuada para respeitar os cantos arredondados) -->
+     <Border Height="3" CornerRadius="1.5" Margin="12,0,12,0" VerticalAlignment="Top" Background="{StaticResource FaixaLogo}"/>
+     <!-- 3 pixels assinatura da logo -->
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,7,10,0" IsHitTestVisible="False">
+      <Rectangle Width="4" Height="4" Fill="#FFDA5C"/>
+      <Rectangle Width="4" Height="4" Fill="#34D16A" Margin="3,0,0,0"/>
+      <Rectangle Width="4" Height="4" Fill="#20D3B8" Margin="3,0,0,0"/>
+     </StackPanel>
+     <StackPanel Margin="14,13,14,5">
+      <DockPanel Margin="0,0,0,8">
+       <Border DockPanel.Dock="Right" Background="#142C3B" BorderBrush="#27536B" BorderThickness="1" CornerRadius="5" Padding="6,2" VerticalAlignment="Center">
+        <TextBlock Text="ÚLTIMAS" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="9.5" Foreground="#46F0D8"/>
+       </Border>
+       <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <Border Width="26" Height="26" CornerRadius="7" Background="#2B2412" BorderBrush="#F5C451" BorderThickness="1" Margin="0,0,9,0">
+         <TextBlock Text="&#xE789;" FontFamily="Segoe MDL2 Assets" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#FFDA63"/>
+        </Border>
+        <TextBlock Text="Notícias do servidor" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="13.5" Foreground="#F2FAFF" VerticalAlignment="Center"/>
+       </StackPanel>
+      </DockPanel>
+      <StackPanel x:Name="ListaNot"/>
+     </StackPanel>
+    </Grid>
+   </Border>
+  </Grid>
+
+  <!-- ============ ABA MODS E PACOTES ============ -->
+  <Border x:Name="PagMods" Grid.Row="1" Style="{StaticResource Folha}" Background="{StaticResource GradePixel}">
+   <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+   <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel MaxWidth="1180" HorizontalAlignment="Stretch" Margin="0,0,10,0">
+     <!-- Topo da aba -->
+     <DockPanel Margin="0,0,0,10">
+      <Button x:Name="PastaMods" DockPanel.Dock="Right" Style="{StaticResource Chip}" Tag="&#xF12B;" Content="Pasta de mods" VerticalAlignment="Center"/>
+      <StackPanel>
+       <StackPanel Orientation="Horizontal">
+        <Rectangle Width="6" Height="18" Fill="#34D16A" Margin="0,0,10,0" VerticalAlignment="Center"/>
+        <TextBlock Style="{StaticResource Cab}" Text="Mods e pacotes" VerticalAlignment="Center"/>
+       </StackPanel>
+       <TextBlock x:Name="ModsAviso" TextWrapping="Wrap" Foreground="{StaticResource Fraco}" FontSize="11.5" Margin="16,3,0,0"/>
+      </StackPanel>
+     </DockPanel>
+
+     <!-- Cards de pacotes opcionais -->
+     <StackPanel x:Name="ListaPac"/>
+
+     <!-- Painel de mods sempre ligados -->
+     <Border x:Name="CardMods" Style="{StaticResource CardPainel}" Padding="16,13" Margin="0,9,0,2">
+      <StackPanel>
+       <DockPanel Margin="0,0,0,9">
+        <Border DockPanel.Dock="Right" Background="#071018" BorderBrush="#1E3E52" BorderThickness="1" CornerRadius="5" Padding="7,2" VerticalAlignment="Center">
+         <TextBlock x:Name="QtdMods" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="10" Foreground="#46F0D8"/>
+        </Border>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+         <Rectangle Width="6" Height="6" Fill="#20D3B8" Margin="0,0,8,0" VerticalAlignment="Center"/>
+         <TextBlock x:Name="TitMods" Text="SEMPRE LIGADOS" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="12" Foreground="#46F0D8"/>
+        </StackPanel>
+       </DockPanel>
+       <WrapPanel x:Name="ListaModsChips"/>
+       <TextBlock x:Name="ListaMods" TextWrapping="Wrap" Foreground="{StaticResource Fraco}" FontSize="11" LineHeight="18"/>
+      </StackPanel>
+     </Border>
+    </StackPanel>
+   </ScrollViewer>
+  </Border>
+
+  <!-- ============ ABA CONFIGURACOES ============ -->
+  <Border x:Name="PagConfig" Grid.Row="1" Style="{StaticResource Folha}" Background="{StaticResource GradePixel}">
+   <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+   <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel MaxWidth="1180" HorizontalAlignment="Stretch" Margin="0,0,10,0">
+     <!-- Topo da aba -->
+     <StackPanel Margin="0,0,0,11">
+      <StackPanel Orientation="Horizontal">
+       <Rectangle Width="6" Height="18" Fill="#F5C451" Margin="0,0,10,0" VerticalAlignment="Center"/>
+       <TextBlock Style="{StaticResource Cab}" Text="Configurações" VerticalAlignment="Center"/>
+      </StackPanel>
+      <TextBlock Text="Ajuste o servidor local, a aparência e os arquivos do launcher." Foreground="{StaticResource Fraco}" FontSize="11.5" Margin="16,4,0,0"/>
+     </StackPanel>
+
+     <!-- Grade de 2 colunas equilibradas e alinhadas na base -->
+     <Grid>
+      <Grid.ColumnDefinitions>
+       <ColumnDefinition Width="1.25*"/>
+       <ColumnDefinition Width="14"/>
+       <ColumnDefinition Width="1*"/>
+      </Grid.ColumnDefinitions>
+
+      <!-- Coluna Esquerda: Servidor -->
+      <Border Grid.Column="0" Style="{StaticResource CardPainel}" VerticalAlignment="Stretch">
+       <DockPanel LastChildFill="False">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+         <Border Width="28" Height="28" CornerRadius="7" Background="#102C22" BorderBrush="#34D16A" BorderThickness="1" Margin="0,0,10,0">
+          <TextBlock Text="&#xE950;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="#52E87A" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+         </Border>
+         <TextBlock Text="SERVIDOR" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="13.5" Foreground="#F2FAFF" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Memoria (grade uniforme 4 colunas sem orfao!) -->
+        <StackPanel x:Name="CfgSrv" DockPanel.Dock="Top" Margin="0,0,0,14">
+         <TextBlock Text="Memória do servidor" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="12.5" Foreground="#F2FAFF"/>
+         <TextBlock x:Name="MemTxt" TextWrapping="Wrap" Foreground="{StaticResource Fraco}" FontSize="11" LineHeight="17" Margin="0,4,0,10"/>
+         <UniformGrid x:Name="MemOp" Columns="4" Margin="0,0,-7,-7"/>
+        </StackPanel>
+
+        <!-- Endereco (quem so joga) -->
+        <StackPanel x:Name="CfgEnd" DockPanel.Dock="Top" Margin="0,0,0,14">
+         <TextBlock Text="Endereço do servidor" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="12.5" Foreground="#F2FAFF"/>
+         <TextBlock Text="Para quem só joga: com o endereço, o launcher mostra quem está online e o menu do jogo já sabe pra onde ir." TextWrapping="Wrap" Foreground="{StaticResource Fraco}" FontSize="11" LineHeight="17" Margin="0,4,0,8"/>
+         <DockPanel>
+          <Button x:Name="SalvaEnd" DockPanel.Dock="Right" Style="{StaticResource ChipVerde}" Height="37" VerticalAlignment="Center" Tag="&#xE74E;" Content="Salvar" Margin="8,1,0,0"/>
+          <TextBox x:Name="End" Style="{StaticResource Campo}" Height="36" VerticalContentAlignment="Center" VerticalAlignment="Center" AutomationProperties.Name="Endereço do servidor"/>
+         </DockPanel>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Bottom">
+         <Border Height="1" Background="#1A3548" Margin="0,0,0,12"/>
+         <TextBlock Text="Pasta do servidor" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="12.5" Foreground="#F2FAFF"/>
+         <Border Background="#071018" BorderBrush="#1A3548" BorderThickness="1" CornerRadius="7" Padding="10,7" Margin="0,6,0,10">
+          <TextBlock x:Name="SrvPasta" TextWrapping="Wrap" Foreground="#A9D2E3" FontSize="11"/>
+         </Border>
+         <StackPanel Orientation="Horizontal">
+          <Button x:Name="AbrirSrv" Style="{StaticResource Chip}" Tag="&#xF12B;" Content="Abrir pasta" Margin="0,0,8,0"/>
+          <Button x:Name="Trocar2" Style="{StaticResource Chip}" Tag="&#xE8AB;" Content="Trocar pasta"/>
+         </StackPanel>
+        </StackPanel>
+       </DockPanel>
+      </Border>
+
+      <!-- Coluna Direita: Aparencia e Launcher -->
+      <Grid Grid.Column="2">
+       <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="12"/>
+        <RowDefinition Height="*"/>
+       </Grid.RowDefinitions>
+       <Border Grid.Row="0" Style="{StaticResource CardPainel}">
+        <StackPanel>
+         <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+          <Border Width="28" Height="28" CornerRadius="7" Background="#0F2A33" BorderBrush="#20D3B8" BorderThickness="1" Margin="0,0,10,0">
+           <TextBlock Text="&#xE790;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="#46F0D8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <TextBlock Text="APARÊNCIA" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="13.5" Foreground="#F2FAFF" VerticalAlignment="Center"/>
+         </StackPanel>
+         <Border Background="#071018" BorderBrush="#1A3548" BorderThickness="1" CornerRadius="9" Padding="12,10">
+          <CheckBox x:Name="Trocando" Style="{StaticResource Chave}">
+           <StackPanel>
+            <TextBlock Text="Trocar a foto de fundo sozinho" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="11.5" Foreground="#F2FAFF"/>
+            <TextBlock Text="Alterna as fotos do servidor na aba Início." FontSize="10.5" Foreground="{StaticResource Fraco}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+           </StackPanel>
+          </CheckBox>
+         </Border>
+        </StackPanel>
+       </Border>
+
+       <Border Grid.Row="2" Style="{StaticResource CardPainel}">
+        <DockPanel LastChildFill="False">
+         <StackPanel DockPanel.Dock="Top">
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+           <Border Width="28" Height="28" CornerRadius="7" Background="#2B2412" BorderBrush="#F5C451" BorderThickness="1" Margin="0,0,10,0">
+            <TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="#FFDA63" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+           </Border>
+           <TextBlock Text="LAUNCHER" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="13.5" Foreground="#F2FAFF" VerticalAlignment="Center"/>
+          </StackPanel>
+          <TextBlock Text="Se algo falhar ao atualizar ou abrir o servidor, confira o registro de eventos." TextWrapping="Wrap" Foreground="{StaticResource Fraco}" FontSize="11" LineHeight="17" Margin="0,0,0,12"/>
+          <Button x:Name="Registro" Style="{StaticResource Chip}" Tag="&#xE8A5;" Content="Abrir registro do launcher" HorizontalAlignment="Left"/>
+         </StackPanel>
+         <StackPanel DockPanel.Dock="Bottom">
+          <Border Height="1" Background="#1A3548" Margin="0,0,0,10"/>
+          <DockPanel>
+           <TextBlock x:Name="CfgVersao" DockPanel.Dock="Right" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="11" Foreground="#46F0D8"/>
+           <TextBlock Text="Seus mundos e mods extras nunca são apagados." FontSize="10.5" Foreground="{StaticResource Apagado}" TextWrapping="Wrap"/>
+          </DockPanel>
+         </StackPanel>
+        </DockPanel>
+       </Border>
+      </Grid>
+     </Grid>
+    </StackPanel>
+   </ScrollViewer>
+  </Border>
+
+  <!-- ============ ABA CONSOLE ============ -->
+  <Border x:Name="PagConsole" Grid.Row="1" Style="{StaticResource Folha}" Background="{StaticResource GradePixel}">
+   <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+   <DockPanel MaxWidth="1180" HorizontalAlignment="Stretch" Margin="0,0,8,0">
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+     <Border x:Name="BadgeConsole" DockPanel.Dock="Right" Background="#0D2922" BorderBrush="#267A52" BorderThickness="1" CornerRadius="7" Padding="10,4" VerticalAlignment="Center">
+      <StackPanel Orientation="Horizontal">
+       <Rectangle x:Name="PtoConsole" Width="6" Height="6" Fill="#34D16A" Margin="0,0,7,0" VerticalAlignment="Center"/>
+       <TextBlock x:Name="ConsoleT" Foreground="#B5F7CD" FontSize="11" VerticalAlignment="Center"/>
+      </StackPanel>
+     </Border>
+     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+      <Rectangle Width="6" Height="18" Fill="#20D3B8" Margin="0,0,10,0" VerticalAlignment="Center"/>
+      <TextBlock Style="{StaticResource Cab}" Text="Console do servidor" VerticalAlignment="Center"/>
+     </StackPanel>
+    </DockPanel>
+
+    <!-- Moldura de terminal arcade -->
+    <Border Background="#050C12" BorderBrush="#204457" BorderThickness="1.5" CornerRadius="12" ClipToBounds="True">
+     <DockPanel>
+      <!-- Barra superior do terminal -->
+      <Border DockPanel.Dock="Top" Background="#0B1924" BorderBrush="#1A3548" BorderThickness="0,0,0,1" Padding="12,7">
+       <DockPanel>
+        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+         <Rectangle Width="8" Height="8" Fill="#FFDA5C" Margin="0,0,5,0"/>
+         <Rectangle Width="8" Height="8" Fill="#34D16A" Margin="0,0,5,0"/>
+         <Rectangle Width="8" Height="8" Fill="#20D3B8" Margin="0,0,10,0"/>
+         <TextBlock Text="latest.log" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="10.5" Foreground="#7EA2B5"/>
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Right" Text="[&gt;_]" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="10.5" Foreground="#46F0D8"/>
+        <Border/>
+       </DockPanel>
+      </Border>
+
+      <!-- Barra de comando na base do terminal -->
+      <Border DockPanel.Dock="Bottom" Background="#09151F" BorderBrush="#1A3548" BorderThickness="0,1,0,0" Padding="10,9">
+       <DockPanel>
+        <Button x:Name="EnviaCmd" DockPanel.Dock="Right" Style="{StaticResource ChipVerde}" Height="37" VerticalAlignment="Center" Tag="&#xE724;" Content="Enviar" Margin="8,1,0,0"/>
+        <Border Width="26" DockPanel.Dock="Left" VerticalAlignment="Center">
+         <TextBlock Text="&gt;" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="15" Foreground="#4CE06F" HorizontalAlignment="Center"/>
+        </Border>
+        <TextBox x:Name="Cmd" Style="{StaticResource Campo}" Height="36" VerticalContentAlignment="Center" VerticalAlignment="Center" BorderBrush="#1E3D50" FontSize="12" AutomationProperties.Name="Comando do servidor"/>
+       </DockPanel>
+      </Border>
+
+      <!-- Area do log -->
+      <TextBox x:Name="Log" Style="{StaticResource Campo}" Background="#050C12" Foreground="#CBEFE0" BorderThickness="0" IsReadOnly="True" FontSize="11.5" Padding="12,8,12,12" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"/>
+     </DockPanel>
+    </Border>
    </DockPanel>
   </Border>
 
-  <Grid x:Name="PagInicio" Grid.Row="1">
-   <TextBlock x:Name="Lugar" FontFamily="{DynamicResource Titulo}" FontSize="17" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="48,0,0,14"/>
-   <Border x:Name="Noticias" Visibility="Collapsed" Width="344" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,18,22,0" Background="#D91C1F29" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="10" Padding="16,12,16,6"><StackPanel><StackPanel Orientation="Horizontal" Margin="0,0,0,10"><TextBlock Text="&#xE789;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" Foreground="#C6CBD8" Margin="0,0,10,0"/><TextBlock Text="Notícias do servidor" FontSize="17" FontWeight="SemiBold"/></StackPanel><StackPanel x:Name="ListaNot"/></StackPanel></Border>
-  </Grid>
-  <Border x:Name="PagMods" Grid.Row="1" Style="{StaticResource Folha}"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel MaxWidth="820" HorizontalAlignment="Left"><TextBlock Style="{StaticResource Cab}" Text="Mods e pacotes"/><TextBlock x:Name="ModsAviso" TextWrapping="Wrap" Foreground="{StaticResource Fraco}" Margin="0,4,0,8"/><StackPanel x:Name="ListaPac"/><TextBlock x:Name="TitMods" Text="Sempre ligados" FontWeight="SemiBold" Margin="0,16,0,4"/><TextBlock x:Name="ListaMods" TextWrapping="Wrap" Foreground="{StaticResource Fraco}" LineHeight="21"/><Button x:Name="PastaMods" Style="{StaticResource Chip}" Tag="&#xF12B;" Content="Abrir pasta de mods" HorizontalAlignment="Left" Margin="0,14,0,0"/></StackPanel></ScrollViewer></Border>
-  <Border x:Name="PagConfig" Grid.Row="1" Style="{StaticResource Folha}"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel MaxWidth="820" HorizontalAlignment="Left"><TextBlock Style="{StaticResource Cab}" Text="Configurações"/>
-    <StackPanel x:Name="CfgSrv"><TextBlock Text="Memória do servidor" FontWeight="SemiBold" Margin="0,12,0,2"/><TextBlock x:Name="MemTxt" TextWrapping="Wrap" Foreground="{StaticResource Fraco}"/><WrapPanel x:Name="MemOp" Margin="0,8,0,0"/></StackPanel>
-    <TextBlock Text="Pasta do servidor" FontWeight="SemiBold" Margin="0,10,0,2"/><TextBlock x:Name="SrvPasta" TextWrapping="Wrap" Foreground="{StaticResource Fraco}"/><StackPanel Orientation="Horizontal" Margin="0,8,0,0"><Button x:Name="AbrirSrv" Style="{StaticResource Chip}" Tag="&#xF12B;" Content="Abrir"/><Button x:Name="Trocar2" Style="{StaticResource Chip}" Tag="&#xE8AB;" Content="Trocar"/></StackPanel>
-    <StackPanel x:Name="CfgEnd"><TextBlock Text="Endereço do servidor" FontWeight="SemiBold" Margin="0,10,0,2"/><TextBlock Text="Para quem só joga: com o endereço, o launcher mostra quem está no servidor e o menu do jogo já sabe pra onde ir." TextWrapping="Wrap" Foreground="{StaticResource Fraco}"/><StackPanel Orientation="Horizontal" Margin="0,8,0,8"><TextBox x:Name="End" Style="{StaticResource Campo}" Width="300" AutomationProperties.Name="Endereço do servidor"/><Button x:Name="SalvaEnd" Style="{StaticResource Chip}" Tag="&#xE74E;" Content="Salvar" Margin="8,0,0,0"/></StackPanel></StackPanel>
-    <CheckBox x:Name="Trocando" Style="{StaticResource Chave}" Width="420" HorizontalAlignment="Left" Margin="0,12,0,0" Content="Trocar a foto de fundo sozinho"/>
-    <Button x:Name="Registro" Style="{StaticResource Chip}" Tag="&#xE8A5;" Content="Abrir o registro do launcher" HorizontalAlignment="Left" Margin="0,18,0,0"/></StackPanel></ScrollViewer></Border>
-  <Border x:Name="PagConsole" Grid.Row="1" Style="{StaticResource Folha}"><DockPanel><DockPanel DockPanel.Dock="Top" Margin="0,0,0,10"><TextBlock Style="{StaticResource Cab}" Text="Console do servidor"/><TextBlock x:Name="ConsoleT" Foreground="{StaticResource Fraco}" Margin="16,0,0,0" VerticalAlignment="Center"/></DockPanel><DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0"><Button x:Name="EnviaCmd" DockPanel.Dock="Right" Style="{StaticResource Chip}" Tag="&#xE724;" Content="Enviar" Margin="8,0,0,0"/><TextBox x:Name="Cmd" Style="{StaticResource Campo}" FontFamily="Consolas" AutomationProperties.Name="Comando do servidor"/></DockPanel><TextBox x:Name="Log" Style="{StaticResource Campo}" IsReadOnly="True" FontFamily="Consolas" FontSize="12.5" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"/></DockPanel></Border>
+  <!-- ============ RODAPE / HUD ============ -->
+  <Grid Grid.Row="2">
+   <Grid.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+     <GradientStop Color="#0D1A25" Offset="0"/>
+     <GradientStop Color="#08121A" Offset="1"/>
+    </LinearGradientBrush>
+   </Grid.Background>
 
-  <Grid Grid.Row="2" Background="#12141C">
-   <Border Height="3" VerticalAlignment="Top" Background="#262A36"/><Grid Height="3" VerticalAlignment="Top"><Border x:Name="Barra" HorizontalAlignment="Left" Width="0" Background="#F5C451"/></Grid>
-   <Grid Margin="48,20,36,14"><Grid.ColumnDefinitions><ColumnDefinition Width="330"/><ColumnDefinition/><ColumnDefinition Width="290"/></Grid.ColumnDefinitions>
-    <DockPanel Margin="0,0,24,0"><StackPanel DockPanel.Dock="Top" Orientation="Horizontal"><TextBlock Style="{StaticResource Cab}" Text="Jogo"/><Ellipse x:Name="PtoJogo" Width="10" Height="10" Margin="10,3,0,0" Fill="#6B7284"/></StackPanel><TextBlock x:Name="TxtJogo" DockPanel.Dock="Top" TextWrapping="Wrap" Foreground="#D7DBE5" LineHeight="20" MaxHeight="80" Margin="0,3,0,0"/><DockPanel VerticalAlignment="Bottom"><Image x:Name="Bola" Width="22" Height="22" Margin="0,0,10,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.5,0.5"><Image.RenderTransform><RotateTransform/></Image.RenderTransform></Image><TextBlock x:Name="Status" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="13" Foreground="{StaticResource Fraco}" MaxHeight="54" TextTrimming="CharacterEllipsis"/></DockPanel></DockPanel>
-    <StackPanel Grid.Column="1" Margin="0,0,16,0"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Cab}" Text="Servidor"/><Ellipse x:Name="PtoSrv" Width="10" Height="10" Margin="10,3,0,0" Fill="#6B7284"/></StackPanel><TextBlock x:Name="TxtSrv" TextWrapping="Wrap" Foreground="#D7DBE5" LineHeight="20" MaxHeight="40" TextTrimming="CharacterEllipsis" Margin="0,3,0,8"/>
-     <WrapPanel><Button x:Name="DeNovo" Style="{StaticResource Chip}" Tag="&#xE72C;" Content="Conferir de novo" IsEnabled="False"/><Button x:Name="Trocar" Style="{StaticResource Chip}" Tag="&#xF12B;" Content="Trocar pasta do servidor" Visibility="Collapsed"/><Button x:Name="PastaJogo" Style="{StaticResource Chip}" Tag="&#xF12B;" Content="Pasta do jogo" Visibility="Collapsed"/><Button x:Name="Ram" Style="{StaticResource Chip}" Tag="&#xE950;" Content="Alocar RAM" Visibility="Collapsed"/><Button x:Name="Reinicia" Style="{StaticResource Chip}" Tag="&#xE777;" Content="Reiniciar servidor" Visibility="Collapsed"/></WrapPanel>
-     <StackPanel x:Name="Dados" Orientation="Horizontal" Visibility="Collapsed"><Border x:Name="CxRam" Style="{StaticResource Dado}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource DadoI}" Text="&#xE9D9;"/><TextBlock x:Name="DRam" FontSize="13"/></StackPanel></Border><Border Style="{StaticResource Dado}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource DadoI}" Text="&#xE716;"/><TextBlock x:Name="DJog" FontSize="13"/></StackPanel></Border><Border Style="{StaticResource Dado}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource DadoI}" Text="&#xE701;"/><TextBlock x:Name="DPing" FontSize="13"/></StackPanel></Border></StackPanel></StackPanel>
-    <StackPanel Grid.Column="2"><Button x:Name="Jogar" Style="{StaticResource Principal}" Height="78" FontSize="30" Content="JOGAR" IsEnabled="False"/><Button x:Name="Ligar" AutomationProperties.Name="{Binding Text, ElementName=TxtLigar}" Style="{StaticResource Segundo}" Height="50" FontSize="19" Margin="0,14,0,0" IsEnabled="False"><StackPanel Orientation="Horizontal"><Ellipse x:Name="PtoLigar" Width="10" Height="10" Fill="#4CC38A" Margin="0,2,10,0" Visibility="Collapsed"/><TextBlock x:Name="TxtLigar" Text="Ligar servidor"/></StackPanel></Button></StackPanel>
+   <!-- Barra de progresso segmentada no topo do rodape -->
+   <Border Height="6" VerticalAlignment="Top" Background="#060D14" BorderBrush="#172D3D" BorderThickness="0,0,0,1"/>
+   <Grid Height="5" VerticalAlignment="Top" ClipToBounds="True">
+    <Border x:Name="Barra" HorizontalAlignment="Left" Width="0" Background="{StaticResource FaixaLogo}">
+     <Border Background="{StaticResource BlocosBarra}"/>
+    </Border>
+   </Grid>
+
+   <!-- 3 blocos bem alinhados: Jogo | Servidor (HUD + acoes em 1 linha) | JOGAR -->
+   <Grid Margin="22,18,22,14">
+    <Grid.ColumnDefinitions>
+     <ColumnDefinition Width="290"/>
+     <ColumnDefinition Width="12"/>
+     <ColumnDefinition Width="*"/>
+     <ColumnDefinition Width="14"/>
+     <ColumnDefinition Width="256"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- CARD 0: JOGO -->
+    <Border Grid.Column="0" Background="#0B1823" BorderBrush="#1E3B4F" BorderThickness="1" CornerRadius="12" Padding="14,12">
+     <DockPanel>
+       <DockPanel DockPanel.Dock="Top">
+        <Border x:Name="BadgeJogo" DockPanel.Dock="Right" Background="#0D2922" BorderBrush="#267A52" BorderThickness="1" CornerRadius="6" Padding="7,2" VerticalAlignment="Center">
+         <StackPanel Orientation="Horizontal">
+          <Ellipse x:Name="PtoJogo" Width="7" Height="7" Fill="#6B7284" VerticalAlignment="Center" Margin="0,0,5,0"/>
+          <TextBlock x:Name="BadgeJogoT" Text="..." FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="9.5" Foreground="#C8E4F0" VerticalAlignment="Center"/>
+         </StackPanel>
+        </Border>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+         <Rectangle Width="5" Height="15" Fill="#F5C451" Margin="0,0,8,0"/>
+         <TextBlock Style="{StaticResource Cab}" FontSize="15.5" Text="JOGO"/>
+        </StackPanel>
+       </DockPanel>
+
+       <!-- Rodape interno: Bola giratoria + status geral -->
+       <Border DockPanel.Dock="Bottom" Background="#071018" BorderBrush="#173041" BorderThickness="1" CornerRadius="8" Padding="8,6" Margin="0,8,0,0">
+        <DockPanel>
+         <Border Width="28" Height="28" CornerRadius="14" Background="#0B2219" BorderBrush="#2E8A55" BorderThickness="1.5" Margin="0,0,9,0" VerticalAlignment="Center">
+          <Image x:Name="Bola" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.5,0.5">
+           <Image.RenderTransform><RotateTransform/></Image.RenderTransform>
+          </Image>
+         </Border>
+         <TextBlock x:Name="Status" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="10.5" Foreground="{StaticResource Fraco}" LineHeight="14" MaxHeight="30" TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+       </Border>
+
+       <!-- Meio: descricao + acoes do jogo lado a lado -->
+       <StackPanel VerticalAlignment="Center" Margin="0,8,0,0">
+        <TextBlock x:Name="TxtJogo" TextWrapping="Wrap" Foreground="#E6F4FA" FontSize="11" LineHeight="16" MaxHeight="36" TextTrimming="CharacterEllipsis" Margin="0,0,0,9"/>
+        <Grid x:Name="AcoesJogo">
+         <Grid.ColumnDefinitions>
+          <ColumnDefinition x:Name="ColPastaJogo" Width="*"/>
+          <ColumnDefinition Width="8"/>
+          <ColumnDefinition Width="*"/>
+         </Grid.ColumnDefinitions>
+         <Button x:Name="PastaJogo" Grid.Column="0" Style="{StaticResource Chip}" Tag="&#xF12B;" Content="Pasta" ToolTip="Abrir a pasta do jogo" AutomationProperties.Name="Pasta do jogo" Visibility="Collapsed"/>
+         <Button x:Name="DeNovo" Grid.Column="2" Style="{StaticResource Chip}" Tag="&#xE72C;" Content="Conferir" ToolTip="Conferir atualizações do jogo e do servidor" AutomationProperties.Name="Conferir de novo" IsEnabled="False"/>
+        </Grid>
+       </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- CARD 1: SERVIDOR (telemetria em 3 slots iguais + botoes em 1 unica linha) -->
+    <Border Grid.Column="2" Background="#0B1823" BorderBrush="#1E3B4F" BorderThickness="1" CornerRadius="12" Padding="14,12">
+     <DockPanel>
+       <!-- Cabecalho + status na mesma faixa -->
+       <DockPanel DockPanel.Dock="Top" Margin="0,0,0,9">
+        <Border x:Name="BadgeSrv" DockPanel.Dock="Right" Background="#0D2922" BorderBrush="#267A52" BorderThickness="1" CornerRadius="6" Padding="7,2" VerticalAlignment="Center">
+         <StackPanel Orientation="Horizontal">
+          <Ellipse x:Name="PtoSrv" Width="7" Height="7" Fill="#6B7284" VerticalAlignment="Center" Margin="0,0,5,0"/>
+          <TextBlock x:Name="BadgeSrvT" Text="..." FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="9.5" Foreground="#C8E4F0" VerticalAlignment="Center"/>
+         </StackPanel>
+        </Border>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+         <Rectangle Width="5" Height="15" Fill="#34D16A" Margin="0,0,8,0"/>
+         <TextBlock Style="{StaticResource Cab}" FontSize="15.5" Text="SERVIDOR"/>
+         <Rectangle Width="4" Height="4" Fill="#20D3B8" Margin="10,1,10,0" VerticalAlignment="Center"/>
+         <TextBlock x:Name="TxtSrv" Foreground="{StaticResource Fraco}" FontSize="11" Margin="0,1,12,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+       </DockPanel>
+
+       <!-- Linha de acoes simetrica na base do card (1 linha so!) -->
+       <Grid x:Name="AcoesSrv" DockPanel.Dock="Bottom" Margin="0,10,0,0">
+        <Grid.ColumnDefinitions>
+         <ColumnDefinition x:Name="ColTrocar" Width="*"/>
+         <ColumnDefinition x:Name="GapSrv1" Width="8"/>
+         <ColumnDefinition x:Name="ColRam" Width="*"/>
+         <ColumnDefinition x:Name="GapSrv2" Width="8"/>
+         <ColumnDefinition x:Name="ColReinicia" Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Button x:Name="Trocar" Grid.Column="0" Style="{StaticResource Chip}" Tag="&#xF12B;" Content="Trocar pasta" AutomationProperties.Name="Trocar pasta do servidor" Visibility="Collapsed"/>
+        <Button x:Name="Ram" Grid.Column="2" Style="{StaticResource Chip}" Tag="&#xE950;" Content="Alocar RAM" AutomationProperties.Name="Alocar RAM" Visibility="Collapsed"/>
+        <Button x:Name="Reinicia" Grid.Column="4" Style="{StaticResource ChipAviso}" Tag="&#xE777;" Content="Reiniciar" AutomationProperties.Name="Reiniciar servidor" Visibility="Collapsed"/>
+       </Grid>
+
+       <!-- Meio: HUD de telemetria em 3 slots iguais (agora ocupa 100% da largura!) -->
+       <Grid VerticalAlignment="Center">
+        <Grid x:Name="Dados" Visibility="Collapsed">
+         <Grid.ColumnDefinitions>
+          <ColumnDefinition x:Name="ColDadoRam" Width="*"/>
+          <ColumnDefinition x:Name="GapDado1" Width="8"/>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="8"/>
+          <ColumnDefinition Width="*"/>
+         </Grid.ColumnDefinitions>
+
+         <Border x:Name="CxRam" Grid.Column="0" Style="{StaticResource Dado}" BorderBrush="#1C4C5C">
+          <Grid>
+           <Border Height="3" CornerRadius="0,0,2,2" Margin="12,0,12,0" VerticalAlignment="Top" Background="#20D3B8"/>
+           <StackPanel Margin="12,11,12,10">
+            <StackPanel Orientation="Horizontal">
+             <TextBlock Text="&#xE9D9;" FontFamily="Segoe MDL2 Assets" FontSize="11.5" Foreground="#20D3B8" VerticalAlignment="Center" Margin="0,0,6,0"/>
+             <TextBlock Style="{StaticResource DadoRot}" Text="RAM"/>
+            </StackPanel>
+            <TextBlock x:Name="DRam" Style="{StaticResource DadoVal}" Foreground="#72F5E0" Text="-"/>
+           </StackPanel>
+          </Grid>
+         </Border>
+
+         <Border Grid.Column="2" Style="{StaticResource Dado}" BorderBrush="#1F4D37">
+          <Grid>
+           <Border Height="3" CornerRadius="0,0,2,2" Margin="12,0,12,0" VerticalAlignment="Top" Background="#34D16A"/>
+           <StackPanel Margin="12,11,12,10">
+            <StackPanel Orientation="Horizontal">
+             <TextBlock Text="&#xE716;" FontFamily="Segoe MDL2 Assets" FontSize="11.5" Foreground="#34D16A" VerticalAlignment="Center" Margin="0,0,6,0"/>
+             <TextBlock Style="{StaticResource DadoRot}" Text="JOGADORES"/>
+            </StackPanel>
+            <TextBlock x:Name="DJog" Style="{StaticResource DadoVal}" Foreground="#82F5A8" Text="-"/>
+           </StackPanel>
+          </Grid>
+         </Border>
+
+         <Border Grid.Column="4" Style="{StaticResource Dado}" BorderBrush="#4D421C">
+          <Grid>
+           <Border Height="3" CornerRadius="0,0,2,2" Margin="12,0,12,0" VerticalAlignment="Top" Background="#F5C451"/>
+           <StackPanel Margin="12,11,12,10">
+            <StackPanel Orientation="Horizontal">
+             <TextBlock Text="&#xE701;" FontFamily="Segoe MDL2 Assets" FontSize="11.5" Foreground="#F5C451" VerticalAlignment="Center" Margin="0,0,6,0"/>
+             <TextBlock Style="{StaticResource DadoRot}" Text="PING"/>
+            </StackPanel>
+            <TextBlock x:Name="DPing" Style="{StaticResource DadoVal}" Foreground="#FFE28A" Text="-"/>
+           </StackPanel>
+          </Grid>
+         </Border>
+        </Grid>
+
+        <!-- Mensagem discreta quando nao ha servidor ativo/dados -->
+        <Border x:Name="SemDados" Visibility="Collapsed" Background="#071018" BorderBrush="#183142" BorderThickness="1" CornerRadius="9" Padding="12,16">
+         <TextBlock x:Name="SemDadosT" Text="Aguardando dados do servidor..." Foreground="{StaticResource Apagado}" FontSize="11" HorizontalAlignment="Center"/>
+        </Border>
+       </Grid>
+      </DockPanel>
+    </Border>
+
+    <!-- COLUNA 2: BOTOES PRINCIPAIS -->
+    <StackPanel Grid.Column="4" VerticalAlignment="Center">
+     <Button x:Name="Jogar" Style="{StaticResource Principal}" Height="94" FontSize="27" Content="JOGAR" IsEnabled="False"/>
+     <Button x:Name="Ligar" AutomationProperties.Name="{Binding Text, ElementName=TxtLigar}" Style="{StaticResource Segundo}" Height="56" FontSize="13.5" Margin="0,12,0,0" IsEnabled="False">
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+       <Ellipse x:Name="PtoLigar" Width="8" Height="8" Fill="#4CE06F" Margin="0,1,9,0" Visibility="Collapsed"/>
+       <TextBlock x:Name="TxtLigar" Text="Ligar servidor" VerticalAlignment="Center"/>
+      </StackPanel>
+     </Button>
+    </StackPanel>
    </Grid>
   </Grid>
  </Grid>

@@ -39,7 +39,7 @@ json.dump(sorted(ant),open(f'{A}/antigos.json','w'),indent=1,ensure_ascii=False)
 b64=lambda f:base64.b64encode(open(f'{A}/{f}','rb').read()).decode()
 L=lambda f:open(f'{A}/{f}',encoding='utf-8').read()
 p=L('nucleo.ps1')+'\n'+L('janela.ps1').replace('@@XAML@@',L('janela.xaml').strip())
-for k,v in {'FUNDO':'fotos/casa-dos-gachas-frente.jpg','LETRAS':'logo.png','BOLA':'bola.png','ICONE':'icone.png','LETRA':'ChakraPetch-SemiBold.ttf'}.items(): p=p.replace(f'@@{k}@@',b64(v))
+for k,v in {'FUNDO':'fotos/casa-dos-gachas-frente.jpg','LETRAS':'logo.png','BOLA':'bola.png','ICONE':'icone.png','LETRA':'ChakraPetch-SemiBold.ttf','MONOCRAFT':'Monocraft.ttf','MONOCRAFT_BOLD':'Monocraft-SemiBold.ttf'}.items(): p=p.replace(f'@@{k}@@',b64(v))
 foto=lambda f:poe('foto-'+f,open(f'{A}/fotos/{f}','rb').read())
 # visual: as tres noticias mais novas (noticias.json, a primeira em cima) e as fotos do fundo (fotos.json)
 vis={'fotos':[{'lugar':x['lugar'],**foto(x['arquivo'])} for x in json.loads(L('fotos.json'))],

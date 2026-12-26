@@ -10,7 +10,8 @@ $FUNDO = '@@FUNDO@@'
 $LETRAS = '@@LETRAS@@'
 $BOLA = '@@BOLA@@'
 $ICONE = '@@ICONE@@'
-$LETRA = '@@LETRA@@'
+$MONOCRAFT = '@@MONOCRAFT@@'
+$MONOCRAFT_BOLD = '@@MONOCRAFT_BOLD@@'
 [xml]$x = @'
 @@XAML@@
 '@
@@ -19,8 +20,16 @@ try { Add-Type -Namespace CobbleSpin -Name Barra -MemberDefinition '[DllImport("
 $w = [Windows.Markup.XamlReader]::Load((New-Object Xml.XmlNodeReader $x))
 $ui = @{}; foreach ($n in $x.SelectNodes('//@*[local-name()="Name" and namespace-uri()="http://schemas.microsoft.com/winfx/2006/xaml"]')) { $e = $w.FindName($n.Value); if ($e) { $ui[$n.Value] = $e } }
 $ui.FundoA.Source = ImagemDe (DeBase64 $FUNDO); $ui.Letras.Source = ImagemDe (DeBase64 $LETRAS); $ui.Bola.Source = ImagemDe (DeBase64 $BOLA); $w.Icon = ImagemDe (DeBase64 $ICONE)
-try { $lf = Join-Path $Casa 'ChakraPetch-SemiBold.ttf'; if (-not (Test-Path -LiteralPath $lf)) { [IO.File]::WriteAllBytes($lf, (DeBase64 $LETRA)) }
-  $w.Resources['Titulo'] = [Windows.Media.FontFamily]::new([Uri]($Casa.TrimEnd('\') + '\'), './#Chakra Petch SemiBold') } catch { Anota "letra: $($_.Exception.Message)" }
+try {
+  $fd = Join-Path $Casa 'fontes'
+  New-Item -ItemType Directory -Force -Path $fd | Out-Null
+  $fReg = Join-Path $fd 'Monocraft.ttf'; if (-not (Test-Path -LiteralPath $fReg)) { [IO.File]::WriteAllBytes($fReg, (DeBase64 $MONOCRAFT)) }
+  $fBold = Join-Path $fd 'Monocraft-SemiBold.ttf'; if (-not (Test-Path -LiteralPath $fBold)) { [IO.File]::WriteAllBytes($fBold, (DeBase64 $MONOCRAFT_BOLD)) }
+  $famPixel = [Windows.Media.FontFamily]::new([Uri]($fd.TrimEnd('\') + '\'), './#Monocraft')
+  $w.Resources['Titulo'] = $famPixel
+  $w.Resources['Texto'] = $famPixel
+  $w.FontFamily = $famPixel
+} catch { Anota "letra: $($_.Exception.Message)" }
 $ui.Minimiza.Add_Click({ $w.WindowState = 'Minimized' }); $ui.Fecha.Add_Click({ $w.Close() })
 $ui.Maximiza.Add_Click({ $w.WindowState = $(if ($w.WindowState -eq 'Maximized') { 'Normal' } else { 'Maximized' }) })
 $w.Add_StateChanged({ $m = $w.WindowState -eq 'Maximized'; $ui.Tudo.Margin = $(if ($m) { '7' } else { '0' }); $ui.Maximiza.Content = [string][char]$(if ($m) { 0xE923 } else { 0xE922 }); $ui.Maximiza.ToolTip = $(if ($m) { 'Restaurar' } else { 'Maximizar' }) })
@@ -37,9 +46,25 @@ function Gira($liga) {
   $giro.BeginAnimation($p, $an)
 }
 
-# --- fotos do servidor no fundo
+# --- fotos do servidor no fundo + indicadores em pixel
 $script:foto = -1; $script:naB = $false
 function CaminhoFoto($f) { return (Join-Path $Casa ('fotos\' + $f.sha512.Substring(0, 24) + '.jpg')) }
+function PintaDotsFoto($total, $atual) {
+  $ui.DotsFoto.Children.Clear()
+  if ($total -le 1) { return }
+  $max = [math]::Min($total, 14)
+  for ($i = 0; $i -lt $max; $i++) {
+    $ativo = ($i -eq ($atual % $max))
+    $r = New-Object Windows.Shapes.Rectangle
+    $r.Height = 5
+    $r.Width = $(if ($ativo) { 18 } else { 6 })
+    $r.RadiusX = 1.5; $r.RadiusY = 1.5
+    $r.Margin = '0,0,5,0'
+    $r.Fill = Pincel $(if ($ativo) { '#FFDA5C' } else { '#66264C61' })
+    if ($ativo) { $r.Stroke = Pincel '#2B1902'; $r.StrokeThickness = 0.5 }
+    [void]$ui.DotsFoto.Children.Add($r)
+  }
+}
 function TrocaFoto {
   $l = @($S.visual.fotos | Where-Object { Test-Path -LiteralPath (CaminhoFoto $_) }); if (-not $l.Count) { return }
   $script:foto = ($script:foto + 1) % $l.Count; $f = $l[$script:foto]
@@ -47,31 +72,55 @@ function TrocaFoto {
   $t = [Windows.Duration][TimeSpan]::FromSeconds($(if ($anima) { 1.4 } else { 0 }))
   if ($script:naB) { $ui.FundoA.Source = $img; $para = 0.0 } else { $ui.FundoB.Source = $img; $para = 1.0 }
   $script:naB = -not $script:naB
-  $ui.FundoB.BeginAnimation([Windows.UIElement]::OpacityProperty, (New-Object Windows.Media.Animation.DoubleAnimation $para, $t)); $ui.Lugar.Text = $f.lugar
+  $ui.FundoB.BeginAnimation([Windows.UIElement]::OpacityProperty, (New-Object Windows.Media.Animation.DoubleAnimation $para, $t))
+  $ui.Lugar.Text = $f.lugar
+  PintaDotsFoto $l.Count $script:foto
 }
 $relFoto = New-Object Windows.Threading.DispatcherTimer; $relFoto.Interval = [TimeSpan]::FromSeconds(9)
 $relFoto.Add_Tick({ if ($w.WindowState -ne 'Minimized' -and $ui.AbaInicio.IsChecked) { TrocaFoto } })
 
-# --- noticias
+# --- noticias com acento colorido por categoria
 function Quando($d) { try { $n = ((Get-Date).Date - [datetime]::ParseExact($d, 'yyyy-MM-dd', $null)).Days } catch { return '' }; if ($n -le 0) { 'Hoje' } elseif ($n -eq 1) { 'Ontem' } elseif ($n -lt 30) { "$n dias atrás" } else { $d.Substring(8, 2) + '/' + $d.Substring(5, 2) + '/' + $d.Substring(0, 4) } }
-$CorTipo = @{ NOVIDADE = '#F5C451', '#3D3218'; EVENTO = '#D3A6FF', '#38244F'; CONSERTO = '#8CC8FF', '#19344D'; AVISO = '#FFB38A', '#4A2A1A' }
+$CorTipo = @{
+  NOVIDADE = '#FFDA63', '#2F250E', '#F5BA38'
+  EVENTO   = '#D8B0FF', '#2A1B3D', '#B675FF'
+  CONSERTO = '#63F2DF', '#0E2E30', '#20D3B8'
+  AVISO    = '#FFB099', '#3B1E18', '#FF785A'
+}
 function PintaNoticias {
   $ui.ListaNot.Children.Clear()
   foreach ($n in @($S.visual.noticias | Select-Object -First 3)) {
     $c = $CorTipo[[string]$n.tipo]; if (-not $c) { $c = $CorTipo.NOVIDADE }
-    $b = New-Object Windows.Controls.Border; $b.Background = Pincel '#B3262A36'; $b.CornerRadius = 7; $b.Padding = '10'; $b.Margin = '0,0,0,10'; $b.BorderBrush = Pincel '#40FFFFFF'; $b.BorderThickness = 1
+    $b = New-Object Windows.Controls.Border
+    $b.Background = Pincel '#D40E1E2B'
+    $b.CornerRadius = 9
+    $b.Margin = '0,0,0,8'
+    $b.BorderBrush = Pincel '#1E3E52'
+    $b.BorderThickness = 1
+    $g = New-Object Windows.Controls.Grid
+    $faixa = New-Object Windows.Controls.Border
+    $faixa.Width = 4; $faixa.CornerRadius = 2; $faixa.Margin = '0,8,0,8'; $faixa.HorizontalAlignment = 'Left'; $faixa.Background = Pincel $c[2]
+    [void]$g.Children.Add($faixa)
     $d = New-Object Windows.Controls.DockPanel
+    $d.Margin = '11,8,10,8'
     if ($n.imagem -and (Test-Path -LiteralPath (CaminhoFoto $n.imagem))) {
-      $q = New-Object Windows.Controls.Border; $q.Width = 56; $q.Height = 56; $q.CornerRadius = 5; $q.VerticalAlignment = 'Top'; $q.Margin = '0,2,12,0'
-      $ib = New-Object Windows.Media.ImageBrush (ImagemDe ([IO.File]::ReadAllBytes((CaminhoFoto $n.imagem)))); $ib.Stretch = 'UniformToFill'; $q.Background = $ib; [void]$d.Children.Add($q)
+      $qm = New-Object Windows.Controls.Border
+      $qm.Width = 52; $qm.Height = 52; $qm.CornerRadius = 6; $qm.VerticalAlignment = 'Center'; $qm.Margin = '0,0,11,0'
+      $qm.BorderBrush = Pincel '#284E63'; $qm.BorderThickness = 1; $qm.Background = Pincel '#071018'; $qm.ClipToBounds = $true
+      $ib = New-Object Windows.Media.ImageBrush (ImagemDe ([IO.File]::ReadAllBytes((CaminhoFoto $n.imagem)))); $ib.Stretch = 'UniformToFill'; $qm.Child = (New-Object Windows.Controls.Border); $qm.Child.Background = $ib
+      [void]$d.Children.Add($qm)
     }
-    $p = New-Object Windows.Controls.StackPanel
-    $e = New-Object Windows.Controls.Border; $e.Background = Pincel $c[1]; $e.CornerRadius = 4; $e.Padding = '7,1,7,2'; $e.HorizontalAlignment = 'Left'
-    $et = New-Object Windows.Controls.TextBlock; $et.Text = $n.tipo; $et.FontSize = 11.5; $et.FontWeight = 'SemiBold'; $et.Foreground = Pincel $c[0]; $e.Child = $et
-    $t = New-Object Windows.Controls.TextBlock; $t.Text = $n.texto; $t.TextWrapping = 'Wrap'; $t.FontSize = 13.5; $t.LineHeight = 18; $t.Margin = '0,4,0,2'
-    $h = New-Object Windows.Controls.TextBlock; $h.Text = Quando $n.data; $h.FontSize = 12; $h.Foreground = Pincel '#B4BAC8'
-    foreach ($i in $e, $t, $h) { [void]$p.Children.Add($i) }
-    [void]$d.Children.Add($p); $b.Child = $d; [void]$ui.ListaNot.Children.Add($b)
+    $p = New-Object Windows.Controls.StackPanel; $p.VerticalAlignment = 'Center'
+    $topo = New-Object Windows.Controls.DockPanel
+    $h = New-Object Windows.Controls.TextBlock; $h.Text = Quando $n.data; $h.FontSize = 10; $h.Foreground = Pincel '#7EA2B5'; $h.VerticalAlignment = 'Center'
+    [Windows.Controls.DockPanel]::SetDock($h, 'Right')
+    $e = New-Object Windows.Controls.Border; $e.Background = Pincel $c[1]; $e.BorderBrush = Pincel $c[2]; $e.BorderThickness = 1; $e.CornerRadius = 4; $e.Padding = '6,1,6,2'; $e.HorizontalAlignment = 'Left'
+    $et = New-Object Windows.Controls.TextBlock; $et.Text = $n.tipo; $et.FontSize = 9.5; $et.FontWeight = 'SemiBold'; $et.Foreground = Pincel $c[0]; $e.Child = $et
+    [void]$topo.Children.Add($h); [void]$topo.Children.Add($e)
+    $t = New-Object Windows.Controls.TextBlock; $t.Text = $n.texto; $t.TextWrapping = 'Wrap'; $t.FontSize = 11; $t.LineHeight = 15; $t.Foreground = Pincel '#EBF6FC'; $t.Margin = '0,5,0,0'
+    [void]$p.Children.Add($topo); [void]$p.Children.Add($t)
+    [void]$d.Children.Add($p); [void]$g.Children.Add($d); $b.Child = $g
+    [void]$ui.ListaNot.Children.Add($b)
   }
   if ($ui.ListaNot.Children.Count) { $ui.Noticias.Visibility = 'Visible' }
 }
@@ -79,10 +128,10 @@ function PintaNoticias {
 # --- quem esta jogando
 function PintaConta {
   $ui.Nome.Text = $S.conta.nome; $ui.Conta.Visibility = 'Visible'
-  if (-not $S.conta.pele) { $ui.Cara.Visibility = 'Collapsed'; return }
+  if (-not $S.conta.pele) { $ui.Cara.Visibility = 'Collapsed'; $ui.CaraIcone.Visibility = 'Visible'; return }
   try { $k = ImagemDe ([IO.File]::ReadAllBytes($S.conta.pele)); $e = [int]($k.PixelWidth / 64)
     $ui.CaraA.Source = New-Object Windows.Media.Imaging.CroppedBitmap $k, (New-Object Windows.Int32Rect (8 * $e), (8 * $e), (8 * $e), (8 * $e))
-    $ui.CaraB.Source = New-Object Windows.Media.Imaging.CroppedBitmap $k, (New-Object Windows.Int32Rect (40 * $e), (8 * $e), (8 * $e), (8 * $e)); $ui.Cara.Visibility = 'Visible' } catch { Anota "pele: $($_.Exception.Message)"; $ui.Cara.Visibility = 'Collapsed' }
+    $ui.CaraB.Source = New-Object Windows.Media.Imaging.CroppedBitmap $k, (New-Object Windows.Int32Rect (40 * $e), (8 * $e), (8 * $e), (8 * $e)); $ui.Cara.Visibility = 'Visible'; $ui.CaraIcone.Visibility = 'Collapsed' } catch { Anota "pele: $($_.Exception.Message)"; $ui.Cara.Visibility = 'Collapsed'; $ui.CaraIcone.Visibility = 'Visible' }
 }
 
 function CriaAtalho {
@@ -113,71 +162,174 @@ function Comeca($tarefa, $arg = '') {
   $S.fim = $false; $script:pintado = ''; $script:ps = NovoRunspace $tarefa $arg; Pinta
 }
 
+# --- auxiliares visuais de badges e grades
+function SetaBadge($borda, $texto, $ponto, $label, $corPto, $fundo, $bordaCor, $corTxt) {
+  $texto.Text = $label
+  $ponto.Fill = Pincel $corPto
+  $borda.Background = Pincel $fundo
+  $borda.BorderBrush = Pincel $bordaCor
+  $texto.Foreground = Pincel $corTxt
+}
+function AjustaColuna($col, $visivel) {
+  if ($visivel) { $col.Width = New-Object Windows.GridLength 1, 'Star' }
+  else { $col.Width = New-Object Windows.GridLength 0 }
+}
+function AjustaGap($col, $visivel, $px = 8) {
+  if ($visivel) { $col.Width = New-Object Windows.GridLength $px }
+  else { $col.Width = New-Object Windows.GridLength 0 }
+}
+
 # --- textos e botoes
-function Letreiro($b, $t) { $b.Content = $t; $b.FontSize = $(if ($t -eq 'JOGAR') { 30 } else { 21 }) }
+function Letreiro($b, $t) { $b.Content = $t; $b.FontSize = $(if ($t -eq 'JOGAR') { 27 } elseif ($t.Length -gt 14) { 14 } else { 17 }) }
 function Ponto($e, $cor) { $e.Fill = Pincel $cor }
 function Pinta {
   $j = $S.jogo; $v = $j.versao; $fim = $S.fim; $vi = $S.vivo; $pub = $S.publicada
-  $b = 'JOGAR'; $cor = '#6B7284'
+  $b = 'JOGAR'; $cor = '#6B8899'; $bj = 'CONFERINDO'; $bjF = '#10222E'; $bjB = '#284A5E'; $bjT = '#A7C7D8'
   switch ($j.estado) {
-    'conferindo' { $t = 'Conferindo.'; $ok = $false }
-    'pronto' { $t = "Versão $v, pronta para jogar."; $ok = $true; $cor = '#4CC38A' }
-    'maisnova' { $t = "Versão $v, mais nova que a publicada. Não mexi nela."; $ok = $true; $cor = '#4CC38A' }
-    'semrede' { $t = "Versão $v. Não consegui ver se saiu outra."; $ok = $true }
-    'aberto' { $t = "O jogo está aberto na $v. Feche o jogo e clique em Conferir de novo para receber a $pub."; $b = 'Jogo aberto'; $ok = $false; $cor = '#F5C451' }
-    'semmodrinth' { $t = 'Falta o Modrinth App neste PC. Instale, entre com a sua conta do Minecraft e volte aqui.'; $b = 'Baixar o Modrinth'; $ok = $true }
-    'reimportar' { $t = 'O CobbleSpin precisa ser instalado no Modrinth. É só desta vez.'; $b = 'Instalar o jogo'; $ok = [bool]$pub }
-    default { $t = "Não deu para atualizar. $($j.msg)"; $ok = [bool]$j.id; $cor = '#FF8A80' }
+    'conferindo' { $t = 'Conferindo versão...'; $ok = $false }
+    'pronto' { $t = "Versão $v pronta para jogar."; $ok = $true; $cor = '#4CE06F'; $bj = 'PRONTO'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
+    'maisnova' { $t = "Versão $v (mais nova). Não mexi."; $ok = $true; $cor = '#4CE06F'; $bj = 'ATUAL'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
+    'semrede' { $t = "Versão $v (sem conexão)."; $ok = $true; $bj = 'OFFLINE'; $bjF = '#21262E'; $bjB = '#4A5866'; $bjT = '#C4D2DC' }
+    'aberto' { $t = "Aberto na $v. Feche para receber a $pub."; $b = 'Jogo aberto'; $ok = $false; $cor = '#F5C451'; $bj = 'ABERTO'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
+    'semmodrinth' { $t = 'Falta o Modrinth App neste PC.'; $b = 'Baixar Modrinth'; $ok = $true; $bj = 'MODRINTH'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
+    'reimportar' { $t = 'Precisa instalar no Modrinth desta vez.'; $b = 'Instalar jogo'; $ok = [bool]$pub; $bj = 'INSTALAR'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
+    default { $t = "Falhou: $($j.msg)"; $ok = [bool]$j.id; $cor = '#FF8A80'; $bj = 'ERRO'; $bjF = '#36181A'; $bjB = '#9E3E44'; $bjT = '#FFB3AD' }
   }
-  if ($vi.jogo -and $j.estado -in 'pronto', 'maisnova', 'semrede') { $t = "Versão $v, aberto."; $b = 'Jogo aberto'; $ok = $false; $cor = '#4CC38A' }
-  $ui.TxtJogo.Text = $t; Letreiro $ui.Jogar $b; $ui.Jogar.IsEnabled = $ok -and $fim; Ponto $ui.PtoJogo $cor
-  if ($S.conta) { $ui.ContaT.Text = $(if ($vi.jogo) { 'jogando' } else { 'fora do jogo' }); Ponto $ui.ContaP $(if ($vi.jogo) { '#4CC38A' } else { '#8A91A3' }) }
+  if ($vi.jogo -and $j.estado -in 'pronto', 'maisnova', 'semrede') { $t = "Versão $v em execução."; $b = 'Jogo aberto'; $ok = $false; $cor = '#4CE06F'; $bj = 'JOGANDO'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
+  $ui.TxtJogo.Text = $t; $ui.TxtJogo.ToolTip = $t; Letreiro $ui.Jogar $b; $ui.Jogar.IsEnabled = $ok -and $fim
+  SetaBadge $ui.BadgeJogo $ui.BadgeJogoT $ui.PtoJogo $bj $cor $bjF $bjB $bjT
+  if ($S.conta) { $ui.ContaT.Text = $(if ($vi.jogo) { 'jogando' } else { 'fora do jogo' }); Ponto $ui.ContaP $(if ($vi.jogo) { '#4CE06F' } else { '#7EA2B5' }) }
 
-  $s2 = $S.srv; $v = $s2.versao; $b = 'Ligar servidor'; $cor = '#6B7284'; $lig = [bool]$vi.servidor
+  $s2 = $S.srv; $v = $s2.versao; $b = 'Ligar servidor'; $cor = '#6B8899'; $lig = [bool]$vi.servidor
+  $bs = 'CONFERINDO'; $bsF = '#10222E'; $bsB = '#284A5E'; $bsT = '#A7C7D8'
   switch ($s2.estado) {
-    'conferindo' { $t = 'Conferindo.'; $ok = $false }
-    'pronto' { $t = "Versão $v, desligado."; $ok = $true }
-    'maisnova' { $t = "Versão $v, mais nova que a publicada. Não mexi nela."; $ok = $true }
-    'semrede' { $t = "Versão $v. Não consegui ver se saiu outra."; $ok = $true }
-    'aberto' { $t = "Ligado na $v. Reinicie para receber a $pub."; $ok = $true; $cor = '#F5C451'; $b = 'Reiniciar e atualizar' }
-    'nenhum' { $t = $(if ($vi.responde) { 'Ligado.' } elseif ((LeConfig).endereco) { 'Não respondeu. Pode estar desligado.' } else { 'Nenhum servidor neste PC. Se você só joga, não precisa.' }); if ($vi.responde) { $cor = '#4CC38A' }; $b = 'Escolher a pasta'; $ok = $true }
-    'semeula' { $t = 'Falta aceitar os termos do Minecraft. O instalador vai perguntar.'; $b = 'Abrir o instalador'; $ok = $true }
-    default { $t = "Não deu para atualizar. $($s2.msg)"; $ok = $false; $cor = '#FF8A80' }
+    'conferindo' { $t = 'Conferindo...' ; $ok = $false }
+    'pronto' { $t = "Versão $v, desligado."; $ok = $true; $bs = 'DESLIGADO'; $bsF = '#14202B'; $bsB = '#2E485C'; $bsT = '#A7C7D8' }
+    'maisnova' { $t = "Versão $v (mais nova)."; $ok = $true; $bs = 'ATUAL'; $bsF = '#14202B'; $bsB = '#2E485C'; $bsT = '#A7C7D8' }
+    'semrede' { $t = "Versão $v (sem rede)."; $ok = $true; $bs = 'OFFLINE'; $bsF = '#1F242B'; $bsB = '#495561'; $bsT = '#C4D2DC' }
+    'aberto' { $t = "Na $v. Reinicie para $pub."; $ok = $true; $cor = '#F5C451'; $b = 'Reiniciar e atualizar'; $bs = 'ATUALIZAR'; $bsF = '#2C2310'; $bsB = '#8F6C1B'; $bsT = '#FFE28A' }
+    'nenhum' {
+      $t = $(if ($vi.responde) { 'Servidor remoto ligado.' } elseif ((LeConfig).endereco) { 'Sem resposta no endereço.' } else { 'Nenhum servidor neste PC.' })
+      if ($vi.responde) { $cor = '#4CE06F'; $bs = 'ONLINE'; $bsF = '#0D2922'; $bsB = '#267A52'; $bsT = '#8BF5B0' }
+      else { $bs = 'REMOTO'; $bsF = '#14202B'; $bsB = '#2E485C'; $bsT = '#A7C7D8' }
+      $b = 'Escolher pasta'; $ok = $true
+    }
+    'semeula' { $t = 'Falta aceitar os termos do Minecraft.'; $b = 'Abrir instalador'; $ok = $true; $bs = 'EULA'; $bsF = '#2C2310'; $bsB = '#8F6C1B'; $bsT = '#FFE28A' }
+    default { $t = "Falhou: $($s2.msg)"; $ok = $false; $cor = '#FF8A80'; $bs = 'ERRO'; $bsF = '#36181A'; $bsB = '#9E3E44'; $bsT = '#FFB3AD' }
   }
-  if ($lig -and $s2.estado -in 'pronto', 'maisnova', 'semrede') { $t = $(if ($vi.responde) { "Versão $v, ligado." } else { "Versão $v, ligando. Espere `"Tudo pronto! Pode entrar.`" na janela dele." }); $b = $(if ($vi.responde) { 'Servidor ligado' } else { 'Ligando' }); $ok = $false; $cor = $(if ($vi.responde) { '#4CC38A' } else { '#F5C451' }) }
-  if ($s2.estado -eq 'aberto' -and -not $lig -and $vi.hora) { $t = "Fechado na $v. Clique em Conferir de novo para receber a $pub."; $b = 'Ligar servidor'; $ok = $false }
-  $ui.TxtSrv.Text = $t; $ui.TxtSrv.ToolTip = $s2.pasta; $ui.TxtLigar.Text = $b; $ui.Ligar.IsEnabled = $ok -and $fim; Ponto $ui.PtoSrv $cor
+  if ($lig -and $s2.estado -in 'pronto', 'maisnova', 'semrede') {
+    if ($vi.responde) { $t = "Versão $v"; $b = 'Servidor ligado'; $ok = $false; $cor = '#4CE06F'; $bs = 'LIGADO'; $bsF = '#0D2922'; $bsB = '#267A52'; $bsT = '#8BF5B0' }
+    else { $t = "Ligando a $v..."; $b = 'Ligando...'; $ok = $false; $cor = '#F5C451'; $bs = 'LIGANDO'; $bsF = '#2C2310'; $bsB = '#8F6C1B'; $bsT = '#FFE28A' }
+  }
+  if ($s2.estado -eq 'aberto' -and -not $lig -and $vi.hora) { $t = "Fechado na $v. Clique em Conferir."; $b = 'Ligar servidor'; $ok = $false; $bs = 'FECHADO'; $bsF = '#2C2310'; $bsB = '#8F6C1B'; $bsT = '#FFE28A' }
+  $ui.TxtSrv.Text = $t; $ui.TxtSrv.ToolTip = $(if ($s2.pasta) { $s2.pasta } else { $t }); $ui.TxtLigar.Text = $b; $ui.Ligar.IsEnabled = $ok -and $fim
+  SetaBadge $ui.BadgeSrv $ui.BadgeSrvT $ui.PtoSrv $bs $cor $bsF $bsB $bsT
   $ui.PtoLigar.Visibility = $(if ($b -eq 'Servidor ligado') { 'Visible' } else { 'Collapsed' })
   $script:botaoSrv = $b
-  foreach ($k in 'Trocar', 'Ram') { $ui[$k].Visibility = $(if ($s2.pasta) { 'Visible' } else { 'Collapsed' }) }
-  $ui.Trocar.ToolTip = "Agora: $($s2.pasta)"; $ui.PastaJogo.Visibility = $(if ($j.pasta) { 'Visible' } else { 'Collapsed' })
-  $ui.Reinicia.Visibility = $(if ($lig) { 'Visible' } else { 'Collapsed' }); $ui.Reinicia.IsEnabled = $fim; $ui.DeNovo.IsEnabled = $fim; $ui.Trocar.IsEnabled = $fim
-  $ui.Dados.Visibility = $(if ($vi.responde -or ($lig -and $vi.ram)) { 'Visible' } else { 'Collapsed' })
-  $ui.CxRam.Visibility = $(if ($vi.ram) { 'Visible' } else { 'Collapsed' }); if ($vi.ram) { $ui.DRam.Text = 'RAM: {0:0.0} GB' -f $vi.ram; if ($vi.teto) { $ui.CxRam.ToolTip = "O Java usa um pouco além do limite de $($vi.teto) GB do servidor" } }
-  if ($vi.responde) { $ui.DJog.Text = "Jogadores: $($vi.agora)/$($vi.max)"; $ui.DPing.Text = "Ping: $($vi.ping) ms" } else { $ui.DJog.Text = 'Jogadores: ...'; $ui.DPing.Text = 'Ping: ...' }
+
+  # Visibilidade e alinhamento simetrico das acoes do Jogo
+  $temJogo = [bool]$j.pasta
+  $ui.PastaJogo.Visibility = $(if ($temJogo) { 'Visible' } else { 'Collapsed' })
+  if ($temJogo) { $ui.ColPastaJogo.Width = New-Object Windows.GridLength 1, 'Star'; $ui.AcoesJogo.ColumnDefinitions[1].Width = New-Object Windows.GridLength 8 }
+  else { $ui.ColPastaJogo.Width = New-Object Windows.GridLength 0; $ui.AcoesJogo.ColumnDefinitions[1].Width = New-Object Windows.GridLength 0 }
+
+  # Visibilidade e alinhamento simetrico das acoes do Servidor (1 linha sem buracos)
+  $temSrv = [bool]$s2.pasta
+  foreach ($k in 'Trocar', 'Ram') { $ui[$k].Visibility = $(if ($temSrv) { 'Visible' } else { 'Collapsed' }) }
+  $ui.Trocar.ToolTip = "Trocar pasta do servidor (agora: $($s2.pasta))"
+  $ui.Reinicia.Visibility = $(if ($lig) { 'Visible' } else { 'Collapsed' })
+  $ui.Reinicia.IsEnabled = $fim; $ui.DeNovo.IsEnabled = $fim; $ui.Trocar.IsEnabled = $fim
+  AjustaColuna $ui.ColTrocar $temSrv
+  AjustaGap $ui.GapSrv1 ($temSrv -and $temSrv)
+  AjustaColuna $ui.ColRam $temSrv
+  AjustaGap $ui.GapSrv2 ($temSrv -and $lig)
+  AjustaColuna $ui.ColReinicia $lig
+  $ui.AcoesSrv.Visibility = $(if ($temSrv -or $lig) { 'Visible' } else { 'Collapsed' })
+
+  # HUD de Telemetria
+  $temDados = [bool]($vi.responde -or ($lig -and $vi.ram))
+  $ui.Dados.Visibility = $(if ($temDados) { 'Visible' } else { 'Collapsed' })
+  $ui.SemDados.Visibility = $(if ($temDados) { 'Collapsed' } else { 'Visible' })
+  if (-not $temDados) {
+    $ui.SemDadosT.Text = $(if ($s2.estado -eq 'nenhum' -and -not (LeConfig).endereco) { 'Configure o endereço em Configurações para ver quem está online.' } elseif ($s2.estado -eq 'conferindo') { 'Aguardando verificação do servidor...' } else { 'Servidor desligado — ligue para ver RAM, jogadores e ping.' })
+  }
+  $temRam = [bool]$vi.ram
+  $ui.CxRam.Visibility = $(if ($temRam) { 'Visible' } else { 'Collapsed' })
+  AjustaColuna $ui.ColDadoRam $temRam
+  AjustaGap $ui.GapDado1 $temRam
+  if ($temRam) { $ui.DRam.Text = ([double]$vi.ram).ToString('0.0', [cultureinfo]::InvariantCulture).Replace('.', ',') + ' GB'; if ($vi.teto) { $ui.CxRam.ToolTip = "O Java usa um pouco além do limite de $($vi.teto) GB do servidor" } }
+  if ($vi.responde) { $ui.DJog.Text = "$($vi.agora) / $($vi.max)"; $ui.DPing.Text = "$($vi.ping) ms" } else { $ui.DJog.Text = '...'; $ui.DPing.Text = '...' }
+
+  if ($pub) { $ui.CfgVersao.Text = "v$pub" }
 
   if ($ui.AbaConsole.IsChecked) {
-    $ui.ConsoleT.Text = $(if (-not $s2.pasta) { 'Nenhum servidor neste PC' } elseif ($lig) { 'Ligado' } else { 'Desligado. Aqui está o registro da última vez.' }); $ui.EnviaCmd.IsEnabled = $lig -and $fim; $ui.Cmd.IsEnabled = $lig
+    if (-not $s2.pasta) {
+      $ui.ConsoleT.Text = 'Nenhum servidor neste PC'; $ui.PtoConsole.Fill = Pincel '#6F93A6'
+      $ui.BadgeConsole.Background = Pincel '#12202B'; $ui.BadgeConsole.BorderBrush = Pincel '#2C4A5E'; $ui.ConsoleT.Foreground = Pincel '#9ABCCD'
+    } elseif ($lig) {
+      $ui.ConsoleT.Text = 'Ligado'; $ui.PtoConsole.Fill = Pincel '#4CE06F'
+      $ui.BadgeConsole.Background = Pincel '#0D2922'; $ui.BadgeConsole.BorderBrush = Pincel '#267A52'; $ui.ConsoleT.Foreground = Pincel '#9BF5BC'
+    } else {
+      $ui.ConsoleT.Text = 'Desligado (última sessão)'; $ui.PtoConsole.Fill = Pincel '#F5C451'
+      $ui.BadgeConsole.Background = Pincel '#2B2310'; $ui.BadgeConsole.BorderBrush = Pincel '#7D601A'; $ui.ConsoleT.Foreground = Pincel '#FFE28A'
+    }
+    $ui.EnviaCmd.IsEnabled = $lig -and $fim; $ui.Cmd.IsEnabled = $lig
     if ($vi.log -ne $script:logVisto) { $script:logVisto = $vi.log; $fundo = ($ui.Log.VerticalOffset + $ui.Log.ViewportHeight) -ge ($ui.Log.ExtentHeight - 40); $ui.Log.Text = $vi.log; if ($fundo) { $ui.Log.ScrollToEnd() } }
   }
 }
 
 # --- abas
+$IconePac = @{ iris = [string][char]0xE706; texturas = [string][char]0xE790; jei = [string][char]0xE82D }
+$CorPac = @{ iris = '#F5C451'; texturas = '#34D16A'; jei = '#20D3B8' }
 function PintaMods {
-  $ui.ListaPac.Children.Clear(); $ui.ListaMods.Text = ''; $g = $S.jogo.pasta
+  $ui.ListaPac.Children.Clear(); $ui.ListaModsChips.Children.Clear(); $ui.ListaMods.Text = ''; $g = $S.jogo.pasta
   $ui.PastaMods.Visibility = $(if ($g) { 'Visible' } else { 'Collapsed' })
-  $ui.TitMods.Visibility = $(if ($g -and $S.m) { 'Visible' } else { 'Collapsed' })
+  $ui.CardMods.Visibility = $(if ($g -and $S.m) { 'Visible' } else { 'Collapsed' })
   if (-not $g -or -not $S.m) { $ui.ModsAviso.Text = 'Os pacotes aparecem aqui depois que o jogo estiver instalado e o launcher conseguir ver a versão publicada.'; return }
   $ui.ModsAviso.Text = $(if ($S.vivo.jogo) { 'Feche o jogo para mudar os pacotes.' } else { 'Desligar um pacote não apaga nada, e as atualizações respeitam a sua escolha.' })
   foreach ($k in $Pacotes) {
-    $c = New-Object Windows.Controls.CheckBox; $c.Style = $w.FindResource('Chave'); $c.Margin = '0,8,0,4'; $c.Tag = $k; $c.IsChecked = PacoteLigado $k $g; $c.IsEnabled = -not $S.vivo.jogo -and $S.fim
-    $p = New-Object Windows.Controls.StackPanel; $a = New-Object Windows.Controls.TextBlock; $a.Text = $k.nome; $a.FontWeight = 'SemiBold'; $a.FontSize = 15
-    $d = New-Object Windows.Controls.TextBlock; $d.Text = $k.texto; $d.TextWrapping = 'Wrap'; $d.Foreground = Pincel '#B4BAC8'; [void]$p.Children.Add($a); [void]$p.Children.Add($d); $c.Content = $p
+    $ligado = PacoteLigado $k $g
+    $cor = $(if ($CorPac[$k.id]) { $CorPac[$k.id] } else { '#20D3B8' })
+    $card = New-Object Windows.Controls.Border
+    $card.Background = Pincel '#0E1D2A'
+    $card.BorderBrush = Pincel $(if ($ligado) { '#2A634A' } else { '#1E3B4F' })
+    $card.BorderThickness = 1
+    $card.CornerRadius = 11
+    $card.Margin = '0,0,0,6'
+    $cg = New-Object Windows.Controls.Grid
+    $bar = New-Object Windows.Controls.Border; $bar.Width = 4; $bar.CornerRadius = 2; $bar.Margin = '0,7,0,7'; $bar.HorizontalAlignment = 'Left'; $bar.Background = Pincel $(if ($ligado) { '#34D16A' } else { '#254357' })
+    [void]$cg.Children.Add($bar)
+    $c = New-Object Windows.Controls.CheckBox; $c.Style = $w.FindResource('Chave'); $c.Margin = '14,8,14,8'; $c.Tag = $k; $c.IsChecked = $ligado; $c.IsEnabled = -not $S.vivo.jogo -and $S.fim
+    $dp = New-Object Windows.Controls.DockPanel
+    $ic = New-Object Windows.Controls.Border; $ic.Width = 38; $ic.Height = 38; $ic.CornerRadius = 9; $ic.Background = Pincel '#071018'; $ic.BorderBrush = Pincel $cor; $ic.BorderThickness = 1; $ic.Margin = '0,0,14,0'; $ic.VerticalAlignment = 'Center'
+    $it = New-Object Windows.Controls.TextBlock; $it.Text = $(if ($IconePac[$k.id]) { $IconePac[$k.id] } else { [string][char]0xE71D }); $it.FontFamily = New-Object Windows.Media.FontFamily 'Segoe MDL2 Assets'; $it.FontSize = 16; $it.Foreground = Pincel $cor; $it.HorizontalAlignment = 'Center'; $it.VerticalAlignment = 'Center'; $ic.Child = $it
+    $p = New-Object Windows.Controls.StackPanel; $p.VerticalAlignment = 'Center'
+    $a = New-Object Windows.Controls.TextBlock; $a.Text = $k.nome; $a.FontWeight = 'SemiBold'; $a.FontSize = 13.5; $a.Foreground = Pincel '#F2FAFF'
+    $d = New-Object Windows.Controls.TextBlock; $d.Text = $k.texto; $d.TextWrapping = 'Wrap'; $d.FontSize = 11; $d.Foreground = Pincel '#9ABCCD'; $d.Margin = '0,3,0,0'
+    [void]$p.Children.Add($a); [void]$p.Children.Add($d); [void]$dp.Children.Add($ic); [void]$dp.Children.Add($p); $c.Content = $dp
     [Windows.Automation.AutomationProperties]::SetName($c, $k.nome)
-    $c.Add_Click({ param($quem) try { LigaPacote $quem.Tag $S.jogo.pasta ([bool]$quem.IsChecked); $S.texto = "$($quem.Tag.nome): $(if ($quem.IsChecked) { 'ligado' } else { 'desligado' })"; if ($S.confere) { $S.confere = $false; Comeca 'Trabalha' } } catch { $S.texto = $_.Exception.Message; $quem.IsChecked = -not $quem.IsChecked } })
-    [void]$ui.ListaPac.Children.Add($c)
+    $c.Add_Click({ param($quem) try { LigaPacote $quem.Tag $S.jogo.pasta ([bool]$quem.IsChecked); $S.texto = "$($quem.Tag.nome): $(if ($quem.IsChecked) { 'ligado' } else { 'desligado' })"; if ($S.confere) { $S.confere = $false; Comeca 'Trabalha' }; PintaMods } catch { $S.texto = $_.Exception.Message; $quem.IsChecked = -not $quem.IsChecked } })
+    [void]$cg.Children.Add($c); $card.Child = $cg; [void]$ui.ListaPac.Children.Add($card)
   }
-  $ui.ListaMods.Text = (@($S.m.jogo.arquivos | Where-Object { -not $_.opcional -and $_.caminho -like 'mods/*' } | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($_.caminho) -replace '[-_](fabric|bundled|v?\d).*$', '' }) | Sort-Object) -join ', '
+  $nomesMods = @($S.m.jogo.arquivos | Where-Object { -not $_.opcional -and $_.caminho -like 'mods/*' } | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($_.caminho) -replace '[-_](fabric|bundled|v?\d).*$', '' } | Sort-Object)
+  $ui.QtdMods.Text = "$($nomesMods.Count) MODS"
+  $ui.ListaMods.Text = $nomesMods -join ', '
+  if ($nomesMods.Count) {
+    $ui.ListaMods.Visibility = 'Collapsed'
+    $ui.ListaModsChips.Visibility = 'Visible'
+    foreach ($nm in $nomesMods) {
+      $chip = New-Object Windows.Controls.Border
+      $chip.Background = Pincel '#071018'; $chip.BorderBrush = Pincel '#1E3E52'; $chip.BorderThickness = 1; $chip.CornerRadius = 6; $chip.Padding = '9,4'; $chip.Margin = '0,0,7,7'
+      $sp = New-Object Windows.Controls.StackPanel; $sp.Orientation = 'Horizontal'
+      $px = New-Object Windows.Shapes.Rectangle; $px.Width = 5; $px.Height = 5; $px.Fill = Pincel '#20D3B8'; $px.Margin = '0,0,7,0'; $px.VerticalAlignment = 'Center'
+      $tx = New-Object Windows.Controls.TextBlock; $tx.Text = $nm; $tx.FontSize = 11; $tx.Foreground = Pincel '#CBE8F5'
+      [void]$sp.Children.Add($px); [void]$sp.Children.Add($tx); $chip.Child = $sp
+      [void]$ui.ListaModsChips.Children.Add($chip)
+    }
+  } else {
+    $ui.ListaMods.Visibility = 'Visible'
+    $ui.ListaModsChips.Visibility = 'Collapsed'
+  }
 }
 function PintaConfig {
   $p = $S.srv.pasta; $c = LeConfig; $ui.CfgSrv.Visibility = $(if ($p) { 'Visible' } else { 'Collapsed' }); $ui.CfgEnd.Visibility = $(if ($p) { 'Collapsed' } else { 'Visible' })
@@ -187,14 +339,41 @@ function PintaConfig {
   $agora = LeMemoria $p; $ui.MemTxt.Text = "Este PC tem $tot GB. O jogo também precisa de memória, então deixe sobrar. Vale na próxima vez que o servidor ligar. A memória do jogo se muda no Modrinth."
   $ui.MemOp.Children.Clear()
   foreach ($g in @(0) + @(3, 4, 6, 8, 10, 12 | Where-Object { $_ -le $tot - 6 -or $_ -eq 3 })) {
-    $b = New-Object Windows.Controls.Button; $b.Style = $w.FindResource('Chip'); $b.Tag = [string][char]$(if ($g -eq $agora) { 0xE73E } else { 0xE950 }); $b.Content = $(if ($g) { "$g GB" } else { 'Automático' }); $b.DataContext = $g
-    if ($g -eq $agora) { $b.BorderBrush = Pincel '#F5C451'; $b.FontWeight = 'SemiBold' }
+    $ativo = ($g -eq $agora)
+    $b = New-Object Windows.Controls.Button
+    $b.Style = $w.FindResource($(if ($ativo) { 'ChipVerde' } else { 'Chip' }))
+    $b.Tag = [string][char]$(if ($ativo) { 0xE73E } else { 0xE950 })
+    $b.Content = $(if ($g) { "$g GB" } else { 'Automático' })
+    $b.DataContext = $g
+    $b.Margin = '0,0,7,7'
+    $b.Padding = '8,0'
+    if ($ativo) { $b.FontWeight = 'SemiBold' }
     $b.Add_Click({ param($quem) try { GravaMemoria $S.srv.pasta ([int]$quem.DataContext); $S.texto = $(if ($S.vivo.servidor) { 'Memória mudada. Reinicie o servidor para valer.' } else { 'Memória do servidor mudada.' }) } catch { $S.texto = "Não consegui mudar: $($_.Exception.Message)" }; PintaConfig })
     [void]$ui.MemOp.Children.Add($b)
   }
 }
 function MostraAba($a) {
-  foreach ($p in 'Inicio', 'Mods', 'Config', 'Console') { $ui["Pag$p"].Visibility = $(if ($p -eq $a) { 'Visible' } else { 'Collapsed' }) }
+  foreach ($p in 'Inicio', 'Mods', 'Config', 'Console') {
+    $el = $ui["Pag$p"]
+    if ($p -eq $a) {
+      $el.Visibility = 'Visible'
+      if ($anima) {
+        $fo = New-Object Windows.Media.Animation.DoubleAnimation 0, 1, ([Windows.Duration][TimeSpan]::FromMilliseconds(180))
+        $el.BeginAnimation([Windows.UIElement]::OpacityProperty, $fo)
+        $tr = $el.RenderTransform
+        if ($tr -is [Windows.Media.TranslateTransform]) {
+          $so = New-Object Windows.Media.Animation.DoubleAnimation 10, 0, ([Windows.Duration][TimeSpan]::FromMilliseconds(200))
+          $so.EasingFunction = New-Object Windows.Media.Animation.CubicEase
+          $tr.BeginAnimation([Windows.Media.TranslateTransform]::YProperty, $so)
+        }
+      } else {
+        $el.Opacity = 1
+        if ($el.RenderTransform -is [Windows.Media.TranslateTransform]) { $el.RenderTransform.Y = 0 }
+      }
+    } else {
+      $el.Visibility = 'Collapsed'
+    }
+  }
   if ($a -eq 'Mods') { PintaMods } elseif ($a -eq 'Config') { PintaConfig } elseif ($a -eq 'Console') { $script:logVisto = $null; Pinta; $ui.Log.UpdateLayout(); $ui.Log.ScrollToEnd() }
 }
 $ui.AbaInicio.Add_Checked({ MostraAba 'Inicio' }); $ui.AbaMods.Add_Checked({ MostraAba 'Mods' }); $ui.AbaConfig.Add_Checked({ MostraAba 'Config' }); $ui.AbaConsole.Add_Checked({ MostraAba 'Console' })
@@ -256,6 +435,9 @@ $rel.Add_Tick({
 $w.Add_Closing({ param($quem, $e) if (-not $S.fim -and -not $S.reinicia -and -not $Retrato -and -not (Pergunta 'Ainda estou trabalhando. Fechar mesmo assim?')) { $e.Cancel = $true } })
 $w.Add_ContentRendered({
     if ($Retrato) {
+      $w.UpdateLayout(); $w.Dispatcher.Invoke([Action] { }, 'ApplicationIdle')
+      $ui.Barra.Width = $ui.Tudo.ActualWidth
+      if ($Aba -eq 'Console') { $ui.Log.ScrollToEnd() }
       $w.UpdateLayout(); $w.Dispatcher.Invoke([Action] { }, 'ApplicationIdle')
       $g = $w.Content; $r = New-Object Windows.Media.Imaging.RenderTargetBitmap ([int]$g.ActualWidth), ([int]$g.ActualHeight), 96, 96, ([Windows.Media.PixelFormats]::Pbgra32); $r.Render($g)
       $e = New-Object Windows.Media.Imaging.PngBitmapEncoder; $e.Frames.Add([Windows.Media.Imaging.BitmapFrame]::Create($r)); $f = [IO.File]::Create($Retrato); $e.Save($f); $f.Close(); $w.Close(); return
