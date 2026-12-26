@@ -410,6 +410,7 @@ function AbreServidor($p) { Start-Process -FilePath (Join-Path $p '2 - Abrir ser
 function ReiniciaServidor {
   try {
     $p = $S.srv.pasta; FechaServidor
+    $v = @{}; foreach ($k in @($S.vivo.Keys)) { $v[$k] = $S.vivo[$k] }; $v.servidor = $false; $v.responde = $false; $S.vivo = $v  # a ultima olhada ainda via o servidor antigo
     Trabalha; $S.fim = $false
     if ($S.srv.estado -notin 'pronto', 'maisnova', 'semrede') { return }
     AbreServidor $p; Diz 'Servidor ligando de novo. Espere o selo LIGADO.' 100
