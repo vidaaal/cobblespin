@@ -1,6 +1,30 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Mochilas: a sua vem no kit do inicial, abre no K, e tem maiores no Tonho.",
+  "data": "2026-12-26",
+  "imagem": "n-mochila.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "Mundo de Exploração: entre pelo portal novo do spawn e ache biomas e vilas.",
+  "data": "2026-12-26",
+  "imagem": "n-exploracao.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "Raids com entrada nova e chefes Tera, Mega e Gigantamax.",
+  "data": "2026-12-26",
+  "imagem": "n-raids.jpg"
+ },
+ {
+  "tipo": "CONSERTO",
+  "texto": "Lago das Cerejeiras arrumado, com ponte nova e caminho até o museu.",
+  "data": "2026-12-26",
+  "imagem": "n-lago.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Inventário de skins: digite /skins, escolha o pokémon e vista.",
   "data": "2026-12-26",
   "imagem": "n-skins.jpg"
