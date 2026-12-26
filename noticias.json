@@ -1,6 +1,12 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Star Platinum refeito do zero: relógio, punhos fantasmas e ORA ORA!",
+  "data": "2026-12-26",
+  "imagem": "n-starplatinum.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Kits e 8 classes: digite /kits, escolha a sua e pegue seu kit.",
   "data": "2026-12-26",
   "imagem": "n-kits.jpg"
