@@ -218,7 +218,7 @@ function Pinta {
     default { $t = 'Não deu para atualizar.'; $ok = $false; $cor = '#FF8A80'; $bs = 'ERRO'; $bsF = '#36181A'; $bsB = '#9E3E44'; $bsT = '#FFB3AD' }
   }
   if ($lig -and $s2.estado -in 'pronto', 'maisnova', 'semrede') {
-    if ($vi.responde) { $t = "Versão $v"; $b = 'Servidor ligado'; $ok = $false; $cor = '#4CE06F'; $bs = 'LIGADO'; $bsF = '#0D2922'; $bsB = '#267A52'; $bsT = '#8BF5B0' }
+    if ($vi.responde) { if ($S.texto -like '*Espere o selo LIGADO.') { $S.texto = 'Servidor ligado.' }; $t = "Versão $v"; $b = 'Servidor ligado'; $ok = $false; $cor = '#4CE06F'; $bs = 'LIGADO'; $bsF = '#0D2922'; $bsB = '#267A52'; $bsT = '#8BF5B0' }
     else { $t = "Ligando a $v..."; $b = 'Ligando...'; $ok = $false; $cor = '#F5C451'; $bs = 'LIGANDO'; $bsF = '#2C2310'; $bsB = '#8F6C1B'; $bsT = '#FFE28A' }
   }
   if ($s2.estado -eq 'aberto' -and -not $lig -and $vi.hora) { $t = "Fechado na $v. Clique em Conferir."; $b = 'Ligar servidor'; $ok = $false; $bs = 'FECHADO'; $bsF = '#2C2310'; $bsB = '#8F6C1B'; $bsT = '#FFE28A' }
@@ -282,10 +282,10 @@ function Pinta {
 $IconePac = @{ iris = [string][char]0xE706; texturas = [string][char]0xE790; jei = [string][char]0xE82D }
 $CorPac = @{ iris = '#F5C451'; texturas = '#34D16A'; jei = '#20D3B8' }
 function PintaMods {
-  $ui.ListaPac.Children.Clear(); $ui.ListaModsChips.Children.Clear(); $ui.ListaMods.Text = ''; $g = $S.jogo.pasta
+  $ui.ListaPac.IsEnabled = $true; $ui.ListaPac.Children.Clear(); $ui.ListaModsChips.Children.Clear(); $ui.ListaMods.Text = ''; $g = $S.jogo.pasta
   $ui.PastaMods.Visibility = $(if ($g) { 'Visible' } else { 'Collapsed' })
   $ui.CardMods.Visibility = $(if ($g -and $S.m) { 'Visible' } else { 'Collapsed' })
-  if (-not $g -or -not $S.m) { $ui.ModsAviso.Text = 'Os pacotes aparecem aqui depois que o jogo estiver instalado e o launcher conseguir ver a versão publicada.'; return }
+  if (-not $g -or -not $S.m) { $ui.ModsAviso.Text = $(if ($S.jogo.estado -eq 'conferindo') { 'Conferindo...' } else { 'Os pacotes aparecem aqui depois que o jogo estiver instalado e o launcher conseguir ver a versão publicada.' }); return }
   $ui.ModsAviso.Text = $(if ($S.vivo.jogo) { 'Feche o jogo para mudar os pacotes.' } else { 'Desligar um pacote não apaga nada, e as atualizações respeitam a sua escolha.' })
   foreach ($k in $Pacotes) {
     $ligado = PacoteLigado $k $g
@@ -432,7 +432,7 @@ $rel.Add_Tick({
       if ($k -ne $script:pintado) { $script:pintado = $k; Pinta }
       # a aba Mods acompanha o fim da conferencia e o jogo abrindo ou fechando
       $km = "$($S.fim)|$($S.jogo.estado)|$($S.jogo.pasta)|$($S.publicada)|$([bool]$S.vivo.jogo)"
-      if ($km -ne $script:modsVisto) { $script:modsVisto = $km; if ($ui.AbaMods.IsChecked) { PintaMods } }
+      if ($km -ne $script:modsVisto) { $script:modsVisto = $km; if (-not $ui.AbaMods.IsChecked) { } elseif ($S.jogo.estado -eq 'conferindo') { $ui.ListaPac.IsEnabled = $false } else { PintaMods } }
     } catch { Anota "janela: $($_.Exception.Message) linha $($_.InvocationInfo.ScriptLineNumber)" }
   })
 $w.Add_Closing({ param($quem, $e) if (-not $S.fim -and -not $S.reinicia -and -not $Retrato -and -not (Pergunta 'Ainda estou trabalhando. Fechar mesmo assim?')) { $e.Cancel = $true } })
