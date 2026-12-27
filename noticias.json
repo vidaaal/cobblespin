@@ -1,6 +1,12 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Litematica: tecla F7 mostra uma construção em holograma pra você montar.",
+  "data": "2026-12-27",
+  "imagem": "n-litematica.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Arena com 7 ranks e emblemas. Só o top 3 vira Campeão, com aura e nome dourado.",
   "data": "2026-12-26",
   "imagem": "n-ranks.jpg"
