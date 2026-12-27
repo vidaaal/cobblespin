@@ -1,6 +1,24 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Kits diário, semanal e mensal no /kits: um pra todo mundo e um maior pra cada VIP.",
+  "data": "2026-12-27",
+  "imagem": "n-kits-vip.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "Gachas de pokémon normal, shiny e lendário, e o Cofre Lendário, em que você escolhe.",
+  "data": "2026-12-27",
+  "imagem": "n-cofre.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "Placas novas no chat e uma bússola que mostra o próximo passo da jornada.",
+  "data": "2026-12-27",
+  "imagem": "n-placas.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Litematica: tecla F7 mostra uma construção em holograma pra você montar.",
   "data": "2026-12-27",
   "imagem": "n-litematica.jpg"
