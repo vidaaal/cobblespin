@@ -1,6 +1,12 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Arena com 7 ranks e emblemas. Só o top 3 vira Campeão, com aura e nome dourado.",
+  "data": "2026-12-26",
+  "imagem": "n-ranks.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Pátio dos Portais novo: Exploração, Boss da Vez e Liga dos Animes.",
   "data": "2026-12-26",
   "imagem": "n-patio.jpg"
