@@ -1,14 +1,13 @@
 {
  "formato": 1,
- "versao": "1.16.0",
+ "versao": "1.17.0",
  "notas": [
-  "Liga dos Animes: 10 líderes, insígnias e limite de nível",
-  "Raids, Colosso e batalhas em dupla (/dupla)",
-  "Animes de volta no gacha e Cofre Lendário com três prateleiras",
-  "Praça nova no spawn"
+  "Ilha do Anzol: a fase 1 da Liga dos Animes agora é uma ilha própria",
+  "Cartão de jogador no /cartao e no celular",
+  "Tela do jogo nova, quadrada e mais limpa"
  ],
  "programa": {
-  "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/atualizador.ps1",
+  "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/atualizador.ps1",
   "sha512": "728e1cd42cc687ed45b4d7da4c77e4a0fe4fe574493782765ff1d9506c45392fbedc5d6adf20f58657719f55b93751954a3dd90486124193da458b0c5f354ff6",
   "tamanho": 1526035
  },
@@ -16,73 +15,73 @@
   "fotos": [
    {
     "lugar": "Sala de JoJo, na Casa dos Gachas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/foto-sala-jojo.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/foto-sala-jojo.jpg",
     "sha512": "231ac6fff32cbc36e0e49f6de545ffc95cd80b81e148085881305eeb52054939f1427355041cfa1836048312084ae06c4d3ad97924941dbdd11ff520c7eba3e1",
     "tamanho": 275230
    },
    {
     "lugar": "Feira dos Mundos, na Casa dos Gachas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/foto-sala-temas.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/foto-sala-temas.jpg",
     "sha512": "5ee79f01f9339b5d96038d7b6cd48669d93ffef461c271d35cc2254c89d12f230c92e300f08696b03900f4d5f48ba7a4e68e41a3a56df9b57424b4819fcdf93b",
     "tamanho": 331869
    },
    {
     "lugar": "Mirante das pokébolas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/foto-mirante-pokebolas.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/foto-mirante-pokebolas.jpg",
     "sha512": "68861c1a1464b552474d152b36b140644490fe2969d90df6ec52dc746186dbf2736ac15ed898f3b08c832e5bbbc24e2a93fdb5275ad18fc597f38172ca0de794",
     "tamanho": 299829
    },
    {
     "lugar": "Cachoeira do sul, no spawn",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/foto-cachoeira-do-sul.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/foto-cachoeira-do-sul.jpg",
     "sha512": "b9022910ea8d4ec200264d16a20ec13981fc9359cd937add771e86dbfe6c916e80fe9dd75c6fa10378e2bb09294165bce534fbab5cfa0070b7941b4bba0870b9",
     "tamanho": 267010
    },
    {
     "lugar": "Casa dos Gachas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/foto-casa-dos-gachas-frente.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/foto-casa-dos-gachas-frente.jpg",
     "sha512": "d3c635cd0e86c4fb353990c09ea944d67eeeba7de443142ecde4e4c7a770237f798c6417827a2fbfb939ed5c1b5279bbae6c9286a498848b12c8b240674e6b63",
     "tamanho": 231134
    },
    {
     "lugar": "Cidade Neon, na Alameda das Lendas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/foto-alameda-cidade-neon.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/foto-alameda-cidade-neon.jpg",
     "sha512": "e3577ff17aaaf39a98035b589ce828131e937eb780fb5340faad22dea41e1b816cf079612915c931826021fb69cc29ca9beee00dfd4de0a2bc44a8f2a1219a2b",
     "tamanho": 181830
    },
    {
     "lugar": "Praça do spawn",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/foto-spawn-de-cima.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/foto-spawn-de-cima.jpg",
     "sha512": "47603121a6ba5bdf97a28c8d2c7c8726a7bfe2a0283070d74f77e3e00016f19d414759786a899f0f146ca3bb137e4616c8a88dc3dfd031f839006a565df3bac2",
     "tamanho": 303796
    },
    {
     "lugar": "Por dentro da Casa dos Gachas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/foto-casa-dos-gachas-dentro.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/foto-casa-dos-gachas-dentro.jpg",
     "sha512": "448943d170c9c961b1b331654cfd34d91fe5c2f7ff02cfe41f796c9e908953bd4bd927af8fb45390e222436e3905070aa4c9731b1a38e52cec98b2f500515106",
     "tamanho": 397981
    },
    {
     "lugar": "Alameda das Lendas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/foto-alameda-rua.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/foto-alameda-rua.jpg",
     "sha512": "a7d59e99fac94645f1a81051a5f9788406dc8322ab12f367dae1394f03eec93ad93304b9df606864c1a7a3d2c27939157b30427932a21b47cdfe2222750d97b0",
     "tamanho": 264010
    },
    {
     "lugar": "Museu das Skins",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/foto-museu-frente.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/foto-museu-frente.jpg",
     "sha512": "a91325bebfe1c548ced573bac5b8002788ca990271d4cf307482658a30711a31af6771ce73b4dc7440d1bc0df4b7d042d6ff8455681fe2394784e0ad2ce2c2a9",
     "tamanho": 256914
    },
    {
     "lugar": "Confeitaria, na Alameda das Lendas",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/foto-alameda-confeitaria.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/foto-alameda-confeitaria.jpg",
     "sha512": "67fe97c8d473d1d17880cfb12c427149d37c6bfc64e99b4698fd571c18568be7c0670ebde572a398ea5ac5d4285f2521e3e31d85c81d80ec930cb8b1d906ccc5",
     "tamanho": 165867
    },
    {
     "lugar": "Vila do spawn",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/foto-spawn-vila.jpg",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/foto-spawn-vila.jpg",
     "sha512": "5886a0de09432fe08616d2fcb18631ac0fbc6aa0cc4499ac8eb9fe6284921cfdad6ef5c9958e128196cee240f9b02e52e2408d8f8db95a926a76f5f8a0b78cff",
     "tamanho": 276736
    }
@@ -90,32 +89,32 @@
   "noticias": [
    {
     "tipo": "NOVIDADE",
-    "texto": "Liga dos Animes: 10 líderes, 20 capangas, insígnias no cartão e no celular. Vencer sobe o limite de nível.",
+    "texto": "Ilha do Anzol: a primeira fase da Liga dos Animes agora é uma ilha só dela. Fale com a Marola na Liga pra embarcar.",
     "data": "2026-12-30",
     "imagem": {
-     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/foto-n-liga.jpg",
-     "sha512": "03c0abe6708951b4b23c7c51c6e2726dc8978adda55a8e7921fabe49103ac9cee7eff2ff7bfb3cbfa179acbe7cbea824f922f4d2abd14d4b2c2177252c24e6e7",
-     "tamanho": 15849
+     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/foto-n-ilha-tico.jpg",
+     "sha512": "396e950714a6dfa523e95f365aa0d95a3729a7283c371f7e8221af07123afb9bf117efbb8cbbb52013b26666e15072e46d61d329ade45a3583a2ccb570619c95",
+     "tamanho": 12067
     }
    },
    {
     "tipo": "NOVIDADE",
-    "texto": "Raids e Colosso em dupla: entre na luta do amigo. E batalhas 2 contra 2 no coliseu com /dupla.",
+    "texto": "Cartão de jogador: insígnias, conquistas, skins, dano e KD. Abre com /cartao ou no celular.",
     "data": "2026-12-30",
     "imagem": {
-     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/foto-n-dupla.jpg",
-     "sha512": "22188e46186a2964df62587f3239a7a896b35931b4e5135bce80446b5136e9fe81fa3f35c7ca9b24fe20af1d84d917c82bb3e2a1de886938372c829bab80541c",
-     "tamanho": 8811
+     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/foto-n-cartao.jpg",
+     "sha512": "b551dfeabd8579d181dcfa1835b401d8d41d3d9411a2d02629e2b0c7cbb32c4f14a1c1899152c74fbee5d91c361c29e477d73d1f7123d6be4051b74ec03d78fe",
+     "tamanho": 11990
     }
    },
    {
     "tipo": "NOVIDADE",
-    "texto": "One Piece, Naruto, Dragon Ball, Demon Slayer, Shrek e Star Wars voltaram pro gacha, na mesma sala de JoJo.",
+    "texto": "Tela do jogo nova, quadrada e mais limpa. O time de pokémon voltou ao visual do Cobblemon.",
     "data": "2026-12-30",
     "imagem": {
-     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/foto-n-gachas.jpg",
-     "sha512": "fd4406d2ac840732766d5b9c03a2585e2f592cf445b69c80d266fedb7e5b971e21a6d4983a3e5f940c8d9037525ab51594e06229f918cc0867f8730ffc4366e5",
-     "tamanho": 17434
+     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/foto-n-hud.jpg",
+     "sha512": "d31418c39c5a63ee9cedcb2dfcb97c293f93174c199cdc9c4290773806905150aebedad9485512d37ce9fd9f30ff635a7b4bef0ac0979042d312f5d243ee0b29",
+     "tamanho": 13441
     }
    }
   ]
@@ -124,9 +123,9 @@
   "loader": "0.20.1+1.21.1",
   "loader_antigo": "0.20.1+1.21.1",
   "mrpack": {
-   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/CobbleSpin.mrpack",
-   "sha512": "5fc7a9d31bd5c89c73617676d16c8a9f3ce1f0525f10247c5f97eba4d77f33aa88a93b1b9d9c6e66f2b2d470b5f2d85e4c4f2d0ee47584421a22c8b3cb42deb5",
-   "tamanho": 35567426
+   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/CobbleSpin.mrpack",
+   "sha512": "d5e69e36f372ee971671ca31491e636e12c01694971955f2961d4ac64b851c5ad037397d4b986d9c999e5867f9d8d60d9cfb76d2254e94c2a61995e71d1fd0b3",
+   "tamanho": 37725136
   },
   "arquivos": [
    {
@@ -538,16 +537,16 @@
     "modo": "sempre"
    },
    {
-    "caminho": "mods/jojo-cobblemon-1.16.0.jar",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/jojo-cobblemon-1.16.0.jar",
-    "sha512": "865d11321a94194f585e99652c6f780ccd24894abe6f585f29b54f40722f6ecbb214e08ddae21e1df53f2c92ac99f399e8d6a471e00c33bfdb8177c96749d8f4",
-    "tamanho": 36377279,
+    "caminho": "mods/jojo-cobblemon-1.17.0.jar",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/jojo-cobblemon-1.17.0.jar",
+    "sha512": "e8c6f1e2294df616416c2c55db4f34bcd1c54efb2d50801ba23baa2f623440e4aff0a9acb2dde9a88e167ce7df9236dc293147e5d3ddd9046e46ee808b7e0195",
+    "tamanho": 38569981,
     "opcional": false,
     "modo": "sempre"
    },
    {
     "caminho": "config/daycareplus/server-config.json",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/cfg-config-daycareplus-server-config.json",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/cfg-config-daycareplus-server-config.json",
     "sha512": "25a11a174d7dbde3be432bf65934eb6c2857a0f45b6e3c2f7b7c2e58912444517d8ac5587050731a5b84ce9f00c81a6ffc2bf4422044eded6473d08a1a5447b7",
     "tamanho": 995,
     "opcional": false,
@@ -555,7 +554,7 @@
    },
    {
     "caminho": "config/cobbledollars/common.json",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/cfg-config-cobbledollars-common.json",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/cfg-config-cobbledollars-common.json",
     "sha512": "233e8a01a781ee3d0e3ec5234daa6de15bf48cee22e02bfac4b04a393039fd7668c1f48e6a460fedf20da005c337442ef247e4f7b596824b86f54032d75a177a",
     "tamanho": 199,
     "opcional": false,
@@ -563,7 +562,7 @@
    },
    {
     "caminho": "config/cobbledollars/default_bank.json",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/cfg-config-cobbledollars-default_bank.json",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/cfg-config-cobbledollars-default_bank.json",
     "sha512": "e8317e1c7b2be386d4a915936922c121227bc4ad45f87975472af739c3a0a73e3e552082806f667f0802e2d69489b8eaf8d9863ba8e2fcac83153c8b596ed788",
     "tamanho": 63,
     "opcional": false,
@@ -571,7 +570,7 @@
    },
    {
     "caminho": "config/xaerohud.txt",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/cfg-config-xaerohud.txt",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/cfg-config-xaerohud.txt",
     "sha512": "873f24219c2c99bec2fbfb077cdb6f69c7812ae85aeccb139a001bd92d6a132ef4563b3d6fb767186f644449172fc8e0a7bbbf2f377a51301923c825c92b5bca",
     "tamanho": 121,
     "opcional": false,
@@ -579,7 +578,7 @@
    },
    {
     "caminho": "config/xaero/minimap/default_radar_categories_client.json",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/cfg-config-xaero-minimap-default_radar_categories_client.json",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/cfg-config-xaero-minimap-default_radar_categories_client.json",
     "sha512": "30bc6df438a4522e6e45ded4061c0c517c1e38a0f58a2625fc0cf9a5df10657b8e92d3a5b0b3965028e30a824fc8a923ff8e71b29f6c6a42afd6fca08ea49a70",
     "tamanho": 5559,
     "opcional": false,
@@ -587,7 +586,7 @@
    },
    {
     "caminho": "config/travelersbackpack.json5",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/cfg-config-travelersbackpack.json5",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/cfg-config-travelersbackpack.json5",
     "sha512": "ff68f1819b31a4625d427eda7228cf1e2c99b0312682a4e39ef2415fbdb0e30987310a3db637d612e45a7dde7e1fccb08d5c33bf6f00652f47f8ad10a5fac41b",
     "tamanho": 12548,
     "opcional": false,
@@ -595,7 +594,7 @@
    },
    {
     "caminho": "config/malilib.json",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/cfg-config-malilib.json",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/cfg-config-malilib.json",
     "sha512": "f129104ee92ab487e616597a906c1ee9049c526243a87e04ab223a1a44d50e9068ef14cd2e97e48551dc55f8cc3a9ada62203250d42d24a202fd393a9bb1f090",
     "tamanho": 69,
     "opcional": false,
@@ -603,7 +602,7 @@
    },
    {
     "caminho": "config/litematica.json",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/cfg-config-litematica.json",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/cfg-config-litematica.json",
     "sha512": "c90b86d8dadc4714e70968c3693818c130a086386e786b797b0613fc02a1a0b2be15aa74ce3a3aa37965767221e2fcffb89796340bc14516bfc7461dcef0df74",
     "tamanho": 953,
     "opcional": false,
@@ -614,15 +613,15 @@
  "servidor": {
   "kit": {
    "caminho": "servidor-kit.zip",
-   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/servidor-kit.zip",
-   "sha512": "72c8f9278efa58189e93ae042b3763b40da4fed027d0d1fffbf7838ca9893a57595540cc136e25dfb2b9a589852b510354554b77009ef5c879bbdfc151d139d0",
+   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/servidor-kit.zip",
+   "sha512": "d9e21d0d14e6cdd2630e2dd8b75980361acbdcfb8437a2d80c279faf40f34ea654cd49adccaeb7404dfa063d2ffdced9ba7232ffdec0c427d01d86a1b868c1b6",
    "tamanho": 40239
   },
   "mod": {
-   "caminho": "mods/jojo-cobblemon-1.16.0.jar",
-   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.16.0/jojo-cobblemon-1.16.0.jar",
-   "sha512": "865d11321a94194f585e99652c6f780ccd24894abe6f585f29b54f40722f6ecbb214e08ddae21e1df53f2c92ac99f399e8d6a471e00c33bfdb8177c96749d8f4",
-   "tamanho": 36377279
+   "caminho": "mods/jojo-cobblemon-1.17.0.jar",
+   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/v1.17.0/jojo-cobblemon-1.17.0.jar",
+   "sha512": "e8c6f1e2294df616416c2c55db4f34bcd1c54efb2d50801ba23baa2f623440e4aff0a9acb2dde9a88e167ce7df9236dc293147e5d3ddd9046e46ee808b7e0195",
+   "tamanho": 38569981
   }
  },
  "antigos": [
@@ -675,6 +674,7 @@
   "mods/jojo-cobblemon-1.14.1.jar",
   "mods/jojo-cobblemon-1.15.0.jar",
   "mods/jojo-cobblemon-1.16.0.jar",
+  "mods/jojo-cobblemon-1.17.0.jar",
   "mods/jojo-cobblemon-1.2.0.jar",
   "mods/jojo-cobblemon-1.3.0.jar",
   "mods/jojo-cobblemon-1.3.1.jar",
