@@ -1,6 +1,24 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Ilha do Anzol: a primeira fase da Liga dos Animes agora é uma ilha só dela. Fale com a Marola na Liga pra embarcar.",
+  "data": "2026-12-30",
+  "imagem": "n-ilha-tico.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "Cartão de jogador: insígnias, conquistas, skins, dano e KD. Abre com /cartao ou no celular.",
+  "data": "2026-12-30",
+  "imagem": "n-cartao.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "Tela do jogo nova, quadrada e mais limpa. O time de pokémon voltou ao visual do Cobblemon.",
+  "data": "2026-12-30",
+  "imagem": "n-hud.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Liga dos Animes: 10 líderes, 20 capangas, insígnias no cartão e no celular. Vencer sobe o limite de nível.",
   "data": "2026-12-30",
   "imagem": "n-liga.jpg"
