@@ -1,6 +1,30 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Liga dos Animes: 10 líderes, 20 capangas, insígnias no cartão e no celular. Vencer sobe o limite de nível.",
+  "data": "2026-12-30",
+  "imagem": "n-liga.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "Raids e Colosso em dupla: entre na luta do amigo. E batalhas 2 contra 2 no coliseu com /dupla.",
+  "data": "2026-12-30",
+  "imagem": "n-dupla.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "One Piece, Naruto, Dragon Ball, Demon Slayer, Shrek e Star Wars voltaram pro gacha, na mesma sala de JoJo.",
+  "data": "2026-12-30",
+  "imagem": "n-gachas.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "Cofre Lendário com três prateleiras: Bronze, Prata e Ouro. Você escolhe o lendário, a natureza e o IV que vem 31.",
+  "data": "2026-12-30",
+  "imagem": "n-cofre-prateleiras.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Kits diário, semanal e mensal no /kits: um pra todo mundo e um maior pra cada VIP.",
   "data": "2026-12-27",
   "imagem": "n-kits-vip.jpg"
