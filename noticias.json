@@ -1,6 +1,24 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "CobbleSpin 2.0! Jujutsu Kaisen chegou: 10 personagens feitos do zero, e a skin acompanha o pokémon quando ele evolui.",
+  "data": "2026-12-31",
+  "imagem": "n-jujutsu.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "Yokai Samurai e Mecha: 20 skins novas, de espíritos de armadura a robôs gigantes, cada coleção com o seu gacha.",
+  "data": "2026-12-31",
+  "imagem": "n-yokai-mecha.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "Os sete Pecados Capitais: Soberba, Ira, Ganância, Luxúria, Inveja, Gula e Preguiça, com as evoluções de cada um.",
+  "data": "2026-12-31",
+  "imagem": "n-pecados.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Cinco ginásios espalhados pelo Mundo de Exploração. Ache, vença o treinador e o ginásio é seu, com o seu time defendendo.",
   "data": "2026-12-31",
   "imagem": "n-ginasios.jpg"
