@@ -1,6 +1,18 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Cinco ginásios espalhados pelo Mundo de Exploração. Ache, vença o treinador e o ginásio é seu, com o seu time defendendo.",
+  "data": "2026-12-31",
+  "imagem": "n-ginasios.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "O Colosso agora aparece no Mundo de Exploração. O mundo normal fechou: a aventura é toda lá.",
+  "data": "2026-12-31",
+  "imagem": "n-exploracao.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "A Liga dos Animes inteira agora tem ilha própria: mais nove, do Monte das Glicínias até o Torneio dos Céus.",
   "data": "2026-12-30",
   "imagem": "n-ilhas-liga.jpg"
