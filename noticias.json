@@ -1,6 +1,24 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "A Liga dos Animes inteira agora tem ilha própria: mais nove, do Monte das Glicínias até o Torneio dos Céus.",
+  "data": "2026-12-30",
+  "imagem": "n-ilhas-liga.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "36 moradores novos com história, dica e skin própria. No Cairo e na Masmorra das Sombras é sempre noite.",
+  "data": "2026-12-30",
+  "imagem": "n-moradores.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "Portão fechado? A tela diz o nome de quem falta ouvir e quantas missões faltam.",
+  "data": "2026-12-30",
+  "imagem": "n-portao.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Ilha do Anzol: a primeira fase da Liga dos Animes agora é uma ilha só dela. Fale com a Marola na Liga pra embarcar.",
   "data": "2026-12-30",
   "imagem": "n-ilha-tico.jpg"
