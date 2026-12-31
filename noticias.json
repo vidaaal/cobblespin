@@ -1,6 +1,12 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "A entrada dos cinco ginásios ficou triunfal: portal aceso, holograma gigante do pokémon de quem manda e um painel com o ganhador atual, o recorde de tempo invicto e as últimas lutas.",
+  "data": "2026-12-31",
+  "imagem": "n-ginasios-entrada.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "CobbleSpin 2.0! Jujutsu Kaisen chegou: 10 personagens feitos do zero, e a skin acompanha o pokémon quando ele evolui.",
   "data": "2026-12-31",
   "imagem": "n-jujutsu.jpg"
