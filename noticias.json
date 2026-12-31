@@ -1,6 +1,24 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Clãs chegaram! Chame até 12 amigos, junte dinheiro no cofre e monte a logo do time, que vira a plaquinha do clã no chat. Criar custa $10.000: use /cla ou o app Clã no celular.",
+  "data": "2026-12-31",
+  "imagem": "n-clas.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "Registro de Treinador: uma abertura nova, a sua ficha com nome, aparência, vocação e primeiro parceiro, e a licença numerada. Quem já joga passa uma vez e não perde nada.",
+  "data": "2026-12-31",
+  "imagem": "n-entrada-treinador.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
+  "texto": "A lista de jogadores do TAB ficou menor e mais limpa, com as plaquinhas de cargo, VIP e clã no lugar dos textos.",
+  "data": "2026-12-31",
+  "imagem": "n-tab-limpo.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "A entrada dos cinco ginásios ficou triunfal: portal aceso, holograma gigante do pokémon de quem manda e um painel com o ganhador atual, o recorde de tempo invicto e as últimas lutas.",
   "data": "2026-12-31",
   "imagem": "n-ginasios-entrada.jpg"
