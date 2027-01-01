@@ -184,7 +184,7 @@ function PoePerfil($of, $versaoId) {
     if ($aberto) {
       # com ele aberto, o que eu gravasse seria desfeito quando ele fechasse
       if ($certo -or $n -ne $of.perfis) { continue }
-      throw 'Feche o launcher do Minecraft e clique em JOGAR de novo, para ele ver o CobbleSpin.'
+      throw 'Feche o launcher do Minecraft e clique em JOGAR.'
     }
     $agora = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
     if (-not $p) { $p = [pscustomobject]@{ name = 'CobbleSpin'; type = 'custom'; created = $agora; icon = $(if (Test-Path -LiteralPath (Join-Path $Casa 'icone.png')) { 'data:image/png;base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $Casa 'icone.png'))) } else { 'Grass' }) } }
@@ -193,6 +193,13 @@ function PoePerfil($of, $versaoId) {
     if ($tem -and -not (Test-Path -LiteralPath "$f.antes-do-cobblespin")) { Copy-Item -LiteralPath $f -Destination "$f.antes-do-cobblespin" }
     [IO.File]::WriteAllText("$f.novo", ($o | ConvertTo-Json -Depth 30), (New-Object Text.UTF8Encoding $false)); Move-Item -Force -LiteralPath "$f.novo" -Destination $f
   }
+}
+# quem abre o launcher por conta propria, sem o JOGAR, tambem recebe a memoria e a versao certas
+function AcertaPerfil {
+  if ((Direto) -or $S.jogo.modrinth) { return }
+  $e = LeJson (Join-Path (PastaJogo) 'cobblespin.json'); if (-not $e -or -not $e.perfil) { return }
+  $n = @('launcher_profiles.json', 'launcher_profiles_microsoft_store.json' | Where-Object { Test-Path -LiteralPath (Join-Path (PastaMinecraft) $_) })[0]
+  try { PoePerfil @{ perfis = $(if ($n) { $n } else { 'launcher_profiles.json' }) } $e.perfil } catch { Anota "perfil: $($_.Exception.Message)" }
 }
 # o programa que a pessoa escolheu em Configuracoes, "Abrir o jogo com"; vazio e o padrao
 function AbreCom { $p = [string](LeConfig).abrecom; if ($p -and (Test-Path -LiteralPath $p -PathType Leaf)) { return $p }; return '' }
@@ -216,7 +223,7 @@ function AbreJogo {
     } else {
       PoePerfil $of $e.perfil
       Start-Process $of.abre
-      Diz 'No launcher do Minecraft, com o CobbleSpin escolhido, clique em JOGAR' 100
+      Diz 'Escolha o CobbleSpin no launcher do Minecraft' 100
     }
   } catch { Anota "jogar: $($_ | Out-String)"; Diz $_.Exception.Message 0 } finally { $S.fim = $true }
 }
@@ -551,7 +558,7 @@ function Trabalha {
         $r.pasta = $p
         if (Direto) { if ($m -and $r.estado -ne 'aberto') { PoeMinecraft $m }; if ($r.estado -in 'pronto', 'maisnova', 'semrede' -and -not (AbreCom) -and -not (TemConta)) { $r.estado = 'entrar' } }
         elseif ($r.estado -ne 'aberto' -and -not (AbreCom) -and -not (AchaOficial)) { $r.estado = 'semlauncher' }
-        $S.jogo = $r
+        $S.jogo = $r; if ($r.estado -ne 'aberto') { AcertaPerfil }
       }
     } catch { Anota "ERRO jogo: $($_ | Out-String)"; $S.jogo = @{ estado = 'erro'; msg = $_.Exception.Message; id = $i.id; modrinth = [bool]$i; pasta = $(if ($i) { $i.pasta } elseif (JogoInstalado) { PastaJogo }) } }
     # servidor
@@ -567,7 +574,7 @@ function Trabalha {
     if (-not $m) { Diz 'Sem conexão. Dá para jogar com a versão que você tem.' 0 }
     elseif ($S.jogo.estado -eq 'erro' -or $S.srv.estado -eq 'erro') { Diz 'Algo falhou. Clique em Conferir de novo.' 0 }
     elseif ($S.jogo.mudou -or $S.srv.mudou) { Diz "Atualizado para a $($m.versao)" 100 }
-    elseif ($S.jogo.estado -eq 'semlauncher') { Diz 'Tudo pronto! Abra o seu launcher do Minecraft e escolha o perfil CobbleSpin.' 100 }
+    elseif ($S.jogo.estado -eq 'semlauncher') { Diz 'Tudo pronto! O perfil CobbleSpin já está criado.' 100 }
     elseif ($S.jogo.estado -eq 'pronto' -and $S.srv.estado -in 'pronto', 'nenhum') { Diz 'Tudo na versão mais nova' 100 }
     else { Diz 'Falta um passo seu' 100 }
   } catch { Anota "ERRO: $($_ | Out-String)"; Diz "Algo falhou: $($_.Exception.Message)" 0 } finally { $S.fim = $true }
@@ -587,7 +594,7 @@ function Instala {
       try { PoePerfil $(if ($of) { $of } else { @{ perfis = 'launcher_profiles.json' } }) $m.jogo.fabric.id } catch { Anota "perfil: $($_.Exception.Message)" }  # o JOGAR tenta de novo
     }
     Remove-Item -Recurse -Force -LiteralPath $Baixando -ErrorAction SilentlyContinue
-    $c = LeConfig; $c.semmodrinth = $true; GravaConfig $c; $S.jogo = $r; Diz $(if ($r.estado -eq 'entrar') { 'Tudo instalado. Entre com a sua conta.' } elseif ($r.estado -eq 'semlauncher') { 'Tudo pronto! Abra o seu launcher do Minecraft e escolha o perfil CobbleSpin.' } else { 'Tudo instalado. Clique em JOGAR.' }) 100
+    $c = LeConfig; $c.semmodrinth = $true; GravaConfig $c; $S.jogo = $r; Diz $(if ($r.estado -eq 'entrar') { 'Tudo instalado. Entre com a sua conta.' } elseif ($r.estado -eq 'semlauncher') { 'Tudo pronto! O perfil CobbleSpin já está criado.' } else { 'Tudo instalado. Clique em JOGAR.' }) 100
   } catch { Anota "ERRO instalar: $($_ | Out-String)"; Diz "$($_.Exception.Message)" 0 } finally { $S.fim = $true }
 }
 
@@ -595,7 +602,7 @@ function Instala {
 function PoeOficial {
   try {
     if (InstalaOficial) { $S.jogo.estado = 'pronto'; Diz 'Launcher do Minecraft instalado. Clique em JOGAR.' 100 }
-    else { Diz 'Abri a página do launcher do Minecraft. Instale e clique em Conferir.' 100 }
+    else { Diz 'Instale pela página que abriu e clique em Conferir.' 100 }
   } catch { Anota "oficial: $($_.Exception.Message)"; Diz $_.Exception.Message 0 } finally { $S.fim = $true }
 }
 
@@ -656,6 +663,13 @@ namespace CobbleSpin { public static class Rede {
 '@
 }
 function Endereco($t) { $h = "$t".Trim(); $p = 25565; if ($h -match '^(.+):(\d+)$') { $h = $Matches[1]; $p = [int]$Matches[2] }; return @{ host = $h; porta = $p } }
+# endereco sem porta pode apontar para outra maquina e porta (registro SRV), como o jogo faz; guarda a resposta por 10 minutos
+function AchaPorta($t) {
+  $o = Endereco $t; if ("$t" -match ':\d+\s*$' -or $o.host -notmatch '\.[a-zA-Z][a-zA-Z0-9-]*$') { return $o }
+  if ($script:Srv -and $script:Srv.nome -eq $o.host -and ((Get-Date) - $script:Srv.hora).TotalMinutes -lt 10) { return $script:Srv.onde }
+  try { $r = @(Resolve-DnsName -Name "_minecraft._tcp.$($o.host)" -Type SRV -DnsOnly -QuickTimeout -ErrorAction Stop | Where-Object { $_.NameTarget -and $_.Port })[0]; if ($r) { $o = @{ host = $r.NameTarget; porta = [int]$r.Port } } } catch { }
+  $script:Srv = @{ nome = (Endereco $t).host; hora = Get-Date; onde = $o }; return $o
+}
 function PortaLocal($pasta) { $f = Join-Path $pasta 'servidor/server.properties'; if (Test-Path -LiteralPath $f) { foreach ($l in [IO.File]::ReadAllLines($f)) { if ($l -match '^server-port=(\d+)') { return [int]$Matches[1] } } }; return 25565 }
 function ProcessoServidor($pasta) {
   $r = (Join-Path $pasta 'servidor') + [IO.Path]::DirectorySeparatorChar
@@ -674,7 +688,7 @@ function Olha {
     $v.servidor = ServidorLigado $p; $onde = @{ host = '127.0.0.1'; porta = (PortaLocal $p) }
     if ($v.servidor) { try { $x = ProcessoServidor $p; if ($x) { $v.pid = [int]$x.ProcessId; $v.ram = [double]$x.WorkingSetSize / 1GB; if ($x.CommandLine -match '-Xmx(\d+)G') { $v.teto = [int]$Matches[1] } } } catch { } }
     $v.log = LeFim (Join-Path $p 'servidor/logs/latest.log') 40000
-  } elseif ($c.endereco) { $onde = Endereco $c.endereco }
+  } elseif ($c.endereco) { $onde = AchaPorta $c.endereco }
   if ($onde -and ($v.servidor -or -not $p)) {
     try { PreparaRede; $e = [CobbleSpin.Rede]::Estado($onde.host, $onde.porta, 2500); $j = $e[0] | ConvertFrom-Json; $v.responde = $true; $v.agora = $j.players.online; $v.max = $j.players.max; $v.ping = $e[1] } catch { $v.responde = $false }
   }
@@ -1323,7 +1337,7 @@ $MONOCRAFT_BOLD = 'AAEAAAASAQAABAAgRkZUTaqLBR0AAAEsAAAAHEdERUYG2AuPAAABSAAAACRHU
     <Setter.Value>
      <ControlTemplate TargetType="TextBox">
       <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
-       <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+       <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
       </Border>
       <ControlTemplate.Triggers>
        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="BorderBrush" Value="#2F627D"/></Trigger>
@@ -1604,7 +1618,7 @@ $MONOCRAFT_BOLD = 'AAEAAAASAQAABAAgRkZUTaqLBR0AAAEsAAAAHEdERUYG2AuPAAABSAAAACRHU
          <TextBlock Text="Para quem só joga: com o endereço, o launcher mostra quem está online e o menu do jogo já sabe pra onde ir." TextWrapping="Wrap" Foreground="{StaticResource Fraco}" FontSize="11" LineHeight="17" Margin="0,4,0,8"/>
          <DockPanel>
           <Button x:Name="SalvaEnd" DockPanel.Dock="Right" Style="{StaticResource ChipVerde}" Height="37" VerticalAlignment="Center" Tag="&#xE74E;" Content="Salvar" Margin="8,1,0,0"/>
-          <TextBox x:Name="End" Style="{StaticResource Campo}" Height="36" VerticalContentAlignment="Center" VerticalAlignment="Center" AutomationProperties.Name="Endereço do servidor"/>
+          <TextBox x:Name="End" Style="{StaticResource Campo}" Padding="10,0" Height="36" VerticalContentAlignment="Center" VerticalAlignment="Center" AutomationProperties.Name="Endereço do servidor"/>
          </DockPanel>
         </StackPanel>
 
@@ -1717,12 +1731,12 @@ $MONOCRAFT_BOLD = 'AAEAAAASAQAABAAgRkZUTaqLBR0AAAEsAAAAHEdERUYG2AuPAAABSAAAACRHU
         <Border Width="26" DockPanel.Dock="Left" VerticalAlignment="Center">
          <TextBlock Text="&gt;" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="15" Foreground="#4CE06F" HorizontalAlignment="Center"/>
         </Border>
-        <TextBox x:Name="Cmd" Style="{StaticResource Campo}" Height="36" VerticalContentAlignment="Center" VerticalAlignment="Center" BorderBrush="#1E3D50" FontSize="12" AutomationProperties.Name="Comando do servidor"/>
+        <TextBox x:Name="Cmd" Style="{StaticResource Campo}" Padding="10,0" Height="36" VerticalContentAlignment="Center" VerticalAlignment="Center" BorderBrush="#1E3D50" FontSize="12" AutomationProperties.Name="Comando do servidor"/>
        </DockPanel>
       </Border>
 
       <!-- Area do log -->
-      <TextBox x:Name="Log" Style="{StaticResource Campo}" Background="#050C12" Foreground="#CBEFE0" BorderThickness="0" IsReadOnly="True" FontSize="11.5" TextBlock.LineHeight="15" Padding="12,8,12,12" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"/>
+      <TextBox x:Name="Log" Style="{StaticResource Campo}" VerticalContentAlignment="Stretch" Background="#050C12" Foreground="#CBEFE0" BorderThickness="0" IsReadOnly="True" FontSize="11.5" TextBlock.LineHeight="15" Padding="12,8,12,12" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"/>
      </DockPanel>
     </Border>
    </DockPanel>
@@ -2085,7 +2099,7 @@ function Pinta {
     'aberto' { $t = "Aberto na $v. Feche para receber a $pub."; $b = 'Jogo aberto'; $ok = $false; $cor = '#F5C451'; $bj = 'ABERTO'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
     'instalar' { $t = $(if ($j.traz) { 'Um clique instala e traz tudo o que você tinha no Modrinth.' } else { 'Um clique instala tudo: jogo, mods e configurações.' }); $b = 'Instalar jogo'; $ok = [bool]$pub; $bj = 'INSTALAR'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
     'entrar' { $t = 'Entre uma vez com a conta Microsoft que tem o Minecraft Java.'; $b = 'Entrar na conta'; $ok = $true; $bj = 'ENTRAR'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
-    'semlauncher' { $t = "Versão $v instalada. Não tem o launcher do Minecraft? O botão ao lado instala o oficial."; $b = 'Instalar Minecraft'; $ok = $true; $cor = '#4CE06F'; $bj = 'PRONTO'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
+    'semlauncher' { $t = 'Abra o seu launcher do Minecraft e escolha o perfil CobbleSpin.'; $b = 'Instalar Minecraft'; $ok = $true; $cor = '#4CE06F'; $bj = 'PRONTO'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
     default { $t = "Falhou: $($j.msg)"; $ok = [bool]$j.pasta; $cor = '#FF8A80'; $bj = 'ERRO'; $bjF = '#36181A'; $bjB = '#9E3E44'; $bjT = '#FFB3AD' }
   }
   if ($vi.jogo -and $j.estado -in 'pronto', 'maisnova', 'semrede') { $t = "Versão $v em execução."; $b = 'Jogo aberto'; $ok = $false; $cor = '#4CE06F'; $bj = 'JOGANDO'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
@@ -2146,7 +2160,7 @@ function Pinta {
   $ui.Dados.Visibility = $(if ($temDados) { 'Visible' } else { 'Collapsed' })
   $ui.SemDados.Visibility = $(if ($temDados) { 'Collapsed' } else { 'Visible' })
   if (-not $temDados) {
-    $ui.SemDadosT.Text = $(if ($s2.estado -eq 'nenhum' -and -not (LeConfig).endereco) { 'Configure o endereço em Configurações para ver quem está online.' } elseif ($s2.estado -eq 'semeula') { 'Clique em Abrir instalador e aceite os termos do Minecraft.' } elseif ($s2.estado -notin 'pronto', 'maisnova', 'semrede', 'aberto', 'nenhum', 'conferindo') { "$($s2.msg)" } elseif ($s2.estado -eq 'conferindo') { 'Aguardando verificação do servidor...' } else { 'Servidor desligado. Ligue para ver RAM, jogadores e ping.' })
+    $ui.SemDadosT.Text = $(if ($s2.estado -eq 'nenhum' -and -not (LeConfig).endereco) { 'Configure o endereço em Configurações para ver quem está online.' } elseif ($s2.estado -eq 'semeula') { 'Clique em Abrir instalador e aceite os termos do Minecraft.' } elseif ($s2.estado -notin 'pronto', 'maisnova', 'semrede', 'aberto', 'nenhum', 'conferindo') { "$($s2.msg)" } elseif ($s2.estado -eq 'conferindo') { 'Aguardando verificação do servidor...' } elseif (-not $temSrv) { 'Sem resposta no endereço. O servidor pode estar desligado.' } else { 'Servidor desligado. Ligue para ver RAM, jogadores e ping.' })
   }
   $temRam = [bool]$vi.ram
   $ui.CxRam.Visibility = $(if ($temRam) { 'Visible' } else { 'Collapsed' })
@@ -2250,7 +2264,7 @@ function PintaConfig {
   $tot = TotalRam
   $ui.MemJogoTxt.Text = "Este PC tem $tot GB. No automático, o jogo usa até $(MemoriaAuto $tot) GB. Vale na próxima vez que você clicar em JOGAR, $(if (-not (Direto)) { 'com o launcher do Minecraft fechado' })".TrimEnd(', ') + '.'
   $ui.MemJogo.IsEnabled = -not $S.jogo.modrinth; if ($S.jogo.modrinth) { $ui.MemJogoTxt.Text = "Este PC tem $tot GB. Como você joga pelo Modrinth, a memória do jogo se muda lá." }
-  PintaMemoria $ui.MemJogo ([int]$c.memoriajogo) @(3, 4, 6, 8, 10, 12 | Where-Object { $_ -le $tot - 3 -or $_ -eq 3 }) 'Automático' { param($quem) $c = LeConfig; $c.memoriajogo = [int]$quem.DataContext; GravaConfig $c; $S.texto = 'Memória do jogo mudada.'; PintaConfig }
+  PintaMemoria $ui.MemJogo ([int]$c.memoriajogo) @(3, 4, 6, 8, 10, 12 | Where-Object { $_ -le $tot - 3 -or $_ -eq 3 }) 'Automático' { param($quem) $c = LeConfig; $c.memoriajogo = [int]$quem.DataContext; GravaConfig $c; AcertaPerfil; $S.texto = 'Memória do jogo mudada.'; PintaConfig }
   if (-not $p) { return }
   $ui.MemTxt.Text = "Este PC tem $tot GB. O jogo também precisa de memória, então deixe sobrar. Vale na próxima vez que o servidor ligar."
   PintaMemoria $ui.MemOp (LeMemoria $p) @(3, 4, 6, 8, 10, 12 | Where-Object { $_ -le $tot - 6 -or $_ -eq 3 }) 'Automático' { param($quem) try { GravaMemoria $S.srv.pasta ([int]$quem.DataContext); $S.texto = $(if ($S.vivo.servidor) { 'Memória mudada. Reinicie o servidor para valer.' } else { 'Memória do servidor mudada.' }) } catch { $S.texto = "Não consegui mudar: $($_.Exception.Message)" }; PintaConfig }
