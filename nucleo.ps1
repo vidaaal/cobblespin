@@ -200,6 +200,19 @@ function AcertaPerfil {
   $e = LeJson (Join-Path (PastaJogo) 'cobblespin.json'); if (-not $e -or -not $e.perfil) { return }
   $n = @('launcher_profiles.json', 'launcher_profiles_microsoft_store.json' | Where-Object { Test-Path -LiteralPath (Join-Path (PastaMinecraft) $_) })[0]
   try { PoePerfil @{ perfis = $(if ($n) { $n } else { 'launcher_profiles.json' }) } $e.perfil } catch { Anota "perfil: $($_.Exception.Message)" }
+  try { TiraAntiga $S.m.jogo.fabric } catch { Anota "versao antiga: $($_.Exception.Message)" }
+}
+# tira a versao que nos pusemos com o nome do Fabric. So se o arquivo e o nosso, igualzinho, e nenhum perfil da pessoa usa ela
+function TiraAntiga($v) {
+  if (-not $v -or -not $v.antiga -or $v.antiga.id -eq $v.id -or (OficialAberto)) { return }
+  $mc = PastaMinecraft; $d = Join-Path $mc "versions/$($v.antiga.id)"; $j = Join-Path $d "$($v.antiga.id).json"
+  if (-not (Test-Path -LiteralPath $j) -or (Hash512 $j) -ne $v.antiga.sha512 -or -not (Test-Path -LiteralPath (Join-Path $mc "versions/$($v.id)/$($v.id).json"))) { return }
+  foreach ($n in 'launcher_profiles.json', 'launcher_profiles_microsoft_store.json') {
+    $f = Join-Path $mc $n; if (-not (Test-Path -LiteralPath $f)) { continue }; $o = LeJson $f; if (-not $o) { return }
+    if ($o.profiles) { foreach ($p in $o.profiles.PSObject.Properties) { if ($p.Value.lastVersionId -eq $v.antiga.id) { return } } }
+  }
+  if (@(Get-ChildItem -Force -LiteralPath $d | Where-Object { $_.PSIsContainer -or $_.Name -notin "$($v.antiga.id).json", "$($v.antiga.id).jar" }).Count) { return }
+  Remove-Item -Recurse -Force -LiteralPath $d; Anota "versao com o nome antigo tirada: $d"
 }
 # o programa que a pessoa escolheu em Configuracoes, "Abrir o jogo com"; vazio e o padrao
 function AbreCom { $p = [string](LeConfig).abrecom; if ($p -and (Test-Path -LiteralPath $p -PathType Leaf)) { return $p }; return '' }
