@@ -196,6 +196,15 @@ function PoePerfil($of, $versaoId) {
 }
 # o programa que a pessoa escolheu em Configuracoes, "Abrir o jogo com"; vazio e o padrao
 function AbreCom { $p = [string](LeConfig).abrecom; if ($p -and (Test-Path -LiteralPath $p -PathType Leaf)) { return $p }; return '' }
+# quem ja joga pelo Modrinth continua por la, onde o JOGAR cai direto no jogo, ate escolher outro jeito nas Configuracoes
+function UsaModrinth { $c = LeConfig; $i = AchaInstancia (AchaModrinth); $S.temModrinth = [bool]$i; if ($c.semmodrinth -or (AbreCom)) { return $null }; return $i }
+function AbreModrinth {
+  try {
+    if (-not $S.jogo.id) { throw 'Não achei o jogo no Modrinth. Clique em Conferir.' }
+    $u = 'modrinth://launch/instance/' + [Uri]::EscapeDataString($S.jogo.id); $onde = OndeJogar; if ($onde) { $u += '?server=' + [Uri]::EscapeDataString($onde) }
+    Start-Process $u; Diz $(if ($onde) { 'Abrindo o jogo. No menu, clique em JOGAR' } else { 'Abrindo o jogo' }) 100
+  } catch { Anota "modrinth: $($_.Exception.Message)"; Diz "Não consegui abrir o jogo: $($_.Exception.Message)" 0 } finally { $S.fim = $true }
+}
 function AbreJogo {
   try {
     $meu = AbreCom; $of = $(if ($meu) { @{ abre = $meu; perfis = 'launcher_profiles.json' } } else { AchaOficial }); if (-not $of) { throw 'Não achei o launcher do Minecraft. Clique em Conferir.' }
@@ -416,12 +425,13 @@ function TemEspaco($p, $tam) {
 function JogoInstalado { $p = PastaJogo; return [bool]((Test-Path -LiteralPath (Join-Path $p 'cobblespin.json')) -and (JarJojo (Join-Path $p 'mods'))) }
 
 # --- jogo: deixa a instancia igual a versao publicada, sem tocar em mundo, opcoes ou mod que a pessoa colocou
-function AtualizaJogo($pasta, $m) {
+function AtualizaJogo($pasta, $m, $noModrinth = $false) {
   $nova = [version]$m.versao; $jar = JarJojo (Join-Path $pasta 'mods')
   if ($jar -and $jar.versao -gt $nova) { return @{ estado = 'maisnova'; versao = "$($jar.versao)" } }
   $fe = Join-Path $pasta 'cobblespin.json'; $est = LeJson $fe
   New-Item -ItemType Directory -Force -Path (Join-Path $pasta 'mods') | Out-Null
-  PoeVersao $m
+  if ($noModrinth) { if ($(if ($est) { $est.loader } else { $m.jogo.loader_antigo }) -ne $m.jogo.loader) { return @{ estado = 'instalar'; versao = "$($jar.versao)"; traz = $true } } }  # la quem troca o Fabric e o Modrinth
+  else { PoeVersao $m }
   $tinha = @{}; if ($est) { foreach ($p in $est.arquivos.PSObject.Properties) { $tinha[$p.Name] = $p.Value } }
   $atual = @{}; $falta = @()
   foreach ($a in $m.jogo.arquivos) {
@@ -530,8 +540,12 @@ function Trabalha {
     }
     # jogo
     try {
-      $p = PastaJogo
-      if (-not (JogoInstalado)) { $S.jogo = @{ estado = 'instalar'; modrinth = [bool]((-not (Test-Path -LiteralPath $p)) -and (AchaInstancia (AchaModrinth))) } }
+      $p = PastaJogo; $i = $null; $i = UsaModrinth
+      if ($i) {
+        $r = $(if ($m) { AtualizaJogo $i.pasta $m $true } else { @{ estado = 'semrede'; versao = "$($i.versao)" } })
+        $r.id = $i.id; $r.modrinth = $true; if ($r.estado -ne 'instalar') { $r.pasta = $i.pasta }; $S.jogo = $r
+      }
+      elseif (-not (JogoInstalado)) { $S.jogo = @{ estado = 'instalar'; traz = (-not (Test-Path -LiteralPath $p)) -and $S.temModrinth } }
       else {
         $r = $(if ($m) { AtualizaJogo $p $m } else { @{ estado = 'semrede'; versao = "$((JarJojo (Join-Path $p 'mods')).versao)" } })
         $r.pasta = $p
@@ -539,7 +553,7 @@ function Trabalha {
         elseif ($r.estado -ne 'aberto' -and -not (AbreCom) -and -not (AchaOficial)) { $r.estado = 'semlauncher' }
         $S.jogo = $r
       }
-    } catch { Anota "ERRO jogo: $($_ | Out-String)"; $S.jogo = @{ estado = 'erro'; msg = $_.Exception.Message; pasta = $(if (JogoInstalado) { PastaJogo }) } }
+    } catch { Anota "ERRO jogo: $($_ | Out-String)"; $S.jogo = @{ estado = 'erro'; msg = $_.Exception.Message; id = $i.id; modrinth = [bool]$i; pasta = $(if ($i) { $i.pasta } elseif (JogoInstalado) { PastaJogo }) } }
     # servidor
     try {
       $p = AchaServidor $c
@@ -573,7 +587,7 @@ function Instala {
       try { PoePerfil $(if ($of) { $of } else { @{ perfis = 'launcher_profiles.json' } }) $m.jogo.fabric.id } catch { Anota "perfil: $($_.Exception.Message)" }  # o JOGAR tenta de novo
     }
     Remove-Item -Recurse -Force -LiteralPath $Baixando -ErrorAction SilentlyContinue
-    $S.jogo = $r; Diz $(if ($r.estado -eq 'entrar') { 'Tudo instalado. Entre com a sua conta.' } elseif ($r.estado -eq 'semlauncher') { 'Tudo pronto! Abra o seu launcher do Minecraft e escolha o perfil CobbleSpin.' } else { 'Tudo instalado. Clique em JOGAR.' }) 100
+    $c = LeConfig; $c.semmodrinth = $true; GravaConfig $c; $S.jogo = $r; Diz $(if ($r.estado -eq 'entrar') { 'Tudo instalado. Entre com a sua conta.' } elseif ($r.estado -eq 'semlauncher') { 'Tudo pronto! Abra o seu launcher do Minecraft e escolha o perfil CobbleSpin.' } else { 'Tudo instalado. Clique em JOGAR.' }) 100
   } catch { Anota "ERRO instalar: $($_ | Out-String)"; Diz "$($_.Exception.Message)" 0 } finally { $S.fim = $true }
 }
 
