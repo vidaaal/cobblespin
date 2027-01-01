@@ -1,6 +1,12 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Seu clã agora tem terreno no Mundo de Exploração, com nome e cor no mapa: só o clã entra e mexe. Jogando junto o clã sobe de nível, cumpre missões da semana e libera prêmios. Veja no /cla.",
+  "data": "2027-01-01",
+  "imagem": "n-cla-terreno.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Liga dos Animes mais leve: quase todas as fases agora pedem só vencer a anterior. Quatro ilhas ganharam um enigma de telinha no lugar das missões, e fase bloqueada mostra na hora o que falta.",
   "data": "2026-12-31",
   "imagem": "n-enigmas.jpg"
