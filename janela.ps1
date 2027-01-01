@@ -2,7 +2,7 @@
 $trava = New-Object Threading.Mutex $false, ('CobbleSpinAtualizador' + $(if ($Casa -ne (Join-Path $env:LOCALAPPDATA 'CobbleSpin')) { '-' + ($Casa -replace '\W', '_') }))  # uma janela por pasta
 $minha = $false; try { $minha = $trava.WaitOne(4000) } catch [Threading.AbandonedMutexException] { $minha = $true }
 if (-not $minha -and -not $Retrato) { exit }
-Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, System.Windows.Forms
+Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, System.Windows.Forms, System.Drawing
 function DeBase64($t) { return , [Convert]::FromBase64String(($t -replace '\s', '')) }
 function ImagemDe($bytes) { $b = New-Object Windows.Media.Imaging.BitmapImage; $b.BeginInit(); $b.CacheOption = 'OnLoad'; $b.StreamSource = New-Object IO.MemoryStream (, $bytes); $b.EndInit(); $b.Freeze(); return $b }
 function Pincel($c) { return [Windows.Media.BrushConverter]::new().ConvertFromString($c) }
@@ -188,13 +188,13 @@ function Pinta {
   $b = 'JOGAR'; $cor = '#6B8899'; $bj = 'CONFERINDO'; $bjF = '#10222E'; $bjB = '#284A5E'; $bjT = '#A7C7D8'
   switch ($j.estado) {
     'conferindo' { $t = 'Conferindo versão...'; $ok = $false }
-    'pronto' { $t = "Versão $v pronta para jogar."; $ok = $true; $cor = '#4CE06F'; $bj = 'PRONTO'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
+    'pronto' { $t = "Versão $v"; $ok = $true; $cor = '#4CE06F'; $bj = 'PRONTO'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
     'maisnova' { $t = "Versão $v (mais nova). Não mexi."; $ok = $true; $cor = '#4CE06F'; $bj = 'ATUAL'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
     'semrede' { $t = "Versão $v (sem conexão)."; $ok = $true; $bj = 'OFFLINE'; $bjF = '#21262E'; $bjB = '#4A5866'; $bjT = '#C4D2DC' }
     'aberto' { $t = "Aberto na $v. Feche para receber a $pub."; $b = 'Jogo aberto'; $ok = $false; $cor = '#F5C451'; $bj = 'ABERTO'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
-    'instalar' { $t = $(if ($j.traz) { 'Um clique instala e traz tudo o que você tinha no Modrinth.' } else { 'Um clique instala tudo: jogo, mods e configurações.' }); $b = 'Instalar jogo'; $ok = [bool]$pub; $bj = 'INSTALAR'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
+    'instalar' { $t = $(if ($j.traz) { 'Suas configurações vêm junto.' } elseif ($S.via.id -eq 'modrinth') { 'Confirme na janela que vai abrir.' } else { 'Jogo e mods, num clique só.' }); $b = 'Instalar jogo'; $ok = [bool]$pub; $bj = 'INSTALAR'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
     'entrar' { $t = 'Entre uma vez com a conta Microsoft que tem o Minecraft Java.'; $b = 'Entrar na conta'; $ok = $true; $bj = 'ENTRAR'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
-    'semlauncher' { $t = 'Abra o seu launcher do Minecraft e escolha o perfil CobbleSpin.'; $b = 'Instalar Minecraft'; $ok = $true; $cor = '#4CE06F'; $bj = 'PRONTO'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
+    'semlauncher' { $t = "Versão $v instalada."; $b = 'JOGAR'; $ok = $true; $cor = '#4CE06F'; $bj = 'PRONTO'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
     default { $t = "Falhou: $($j.msg)"; $ok = [bool]$j.pasta; $cor = '#FF8A80'; $bj = 'ERRO'; $bjF = '#36181A'; $bjB = '#9E3E44'; $bjT = '#FFB3AD' }
   }
   if ($vi.jogo -and $j.estado -in 'pronto', 'maisnova', 'semrede') { $t = "Versão $v em execução."; $b = 'Jogo aberto'; $ok = $false; $cor = '#4CE06F'; $bj = 'JOGANDO'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
@@ -255,7 +255,7 @@ function Pinta {
   $ui.Dados.Visibility = $(if ($temDados) { 'Visible' } else { 'Collapsed' })
   $ui.SemDados.Visibility = $(if ($temDados) { 'Collapsed' } else { 'Visible' })
   if (-not $temDados) {
-    $ui.SemDadosT.Text = $(if ($s2.estado -eq 'nenhum' -and -not (LeConfig).endereco) { 'Configure o endereço em Configurações para ver quem está online.' } elseif ($s2.estado -eq 'semeula') { 'Clique em Abrir instalador e aceite os termos do Minecraft.' } elseif ($s2.estado -notin 'pronto', 'maisnova', 'semrede', 'aberto', 'nenhum', 'conferindo') { "$($s2.msg)" } elseif ($s2.estado -eq 'conferindo') { 'Aguardando verificação do servidor...' } elseif (-not $temSrv) { 'Sem resposta no endereço. O servidor pode estar desligado.' } else { 'Servidor desligado. Ligue para ver RAM, jogadores e ping.' })
+    $ui.SemDadosT.Text = $(if ($s2.estado -eq 'nenhum' -and -not (LeConfig).endereco) { 'Ponha o endereço em Configurações.' } elseif ($s2.estado -eq 'semeula') { 'Abra o instalador e aceite os termos.' } elseif ($s2.estado -notin 'pronto', 'maisnova', 'semrede', 'aberto', 'nenhum', 'conferindo') { "$($s2.msg)" } elseif ($s2.estado -eq 'conferindo') { 'Conferindo...' } elseif (-not $temSrv) { 'Desligado, ou o endereço está errado.' } else { 'Servidor desligado.' })
   }
   $temRam = [bool]$vi.ram
   $ui.CxRam.Visibility = $(if ($temRam) { 'Visible' } else { 'Collapsed' })
@@ -289,8 +289,8 @@ function PintaMods {
   $ui.ListaPac.IsEnabled = $true; $ui.ListaPac.Children.Clear(); $ui.ListaModsChips.Children.Clear(); $ui.ListaMods.Text = ''; $g = $S.jogo.pasta
   $ui.PastaMods.Visibility = $(if ($g) { 'Visible' } else { 'Collapsed' })
   $ui.CardMods.Visibility = $(if ($g -and $S.m) { 'Visible' } else { 'Collapsed' })
-  if (-not $g -or -not $S.m) { $ui.ModsAviso.Text = $(if ($S.jogo.estado -eq 'conferindo') { 'Conferindo...' } else { 'Os pacotes aparecem aqui depois que o jogo estiver instalado e o launcher conseguir ver a versão publicada.' }); return }
-  $ui.ModsAviso.Text = $(if ($S.vivo.jogo) { 'Feche o jogo para mudar os pacotes.' } else { 'Desligar um pacote não apaga nada, e as atualizações respeitam a sua escolha.' })
+  if (-not $g -or -not $S.m) { $ui.ModsAviso.Text = $(if ($S.jogo.estado -eq 'conferindo') { 'Conferindo...' } else { 'Instale o jogo para ver os pacotes.' }); return }
+  $ui.ModsAviso.Text = $(if ($S.vivo.jogo) { 'Feche o jogo para mudar os pacotes.' } else { 'Desligar não apaga nada.' })
   foreach ($k in $Pacotes) {
     $ligado = PacoteLigado $k $g
     $cor = $(if ($CorPac[$k.id]) { $CorPac[$k.id] } else { '#20D3B8' })
@@ -354,18 +354,16 @@ function PintaMemoria($grade, $agora, $opcoes, $autoTxt, $muda) {
 function PintaConfig {
   $p = $S.srv.pasta; $c = LeConfig; $ui.CfgSrv.Visibility = $(if ($p) { 'Visible' } else { 'Collapsed' }); $ui.CfgEnd.Visibility = $(if ($p) { 'Collapsed' } else { 'Visible' })
   $ui.SrvPasta.Text = $(if ($p) { $p } else { 'Nenhum servidor neste PC.' }); $ui.AbrirSrv.IsEnabled = [bool]$p; $ui.End.Text = "$($c.endereco)"; $ui.Trocando.IsChecked = -not $c.fotoparada
-  $meu = AbreCom; $of = $S.oficial; $sabe = $S.Contains('oficial')
-  $oficial = $(if (-not $sabe) { 'Procurando o launcher oficial do Minecraft...' } elseif ($of.exe) { "Launcher oficial do Minecraft:`n$($of.exe)" } elseif ($of) { 'Launcher oficial do Minecraft, versão da Microsoft Store.' } else { '' })
-  $ui.AbreComTxt.Text = $(if ($meu) { $meu } elseif ($S.jogo.modrinth) { 'Modrinth, direto no jogo.' } elseif (Direto) { 'Entra direto no jogo.' } elseif ($oficial) { $oficial } else { 'Não achei o launcher do Minecraft neste PC. Instale o oficial ou escolha o programa que você usa.' })
-  $ui.AbreComPadrao.Visibility = $(if ($meu) { 'Visible' } else { 'Collapsed' }); $ui.AbreComPadrao.IsEnabled = $S.fim; $ui.AbreComEscolhe.IsEnabled = $S.fim
-  $ui.AbreComInstala.Visibility = $(if ($sabe -and -not $of -and -not $meu -and -not $S.jogo.modrinth -and -not (Direto)) { 'Visible' } else { 'Collapsed' }); $ui.AbreComInstala.IsEnabled = $S.fim
-  $ui.TrocaModo.Visibility = $(if ($S.temModrinth -and -not $meu) { 'Visible' } else { 'Collapsed' }); $ui.TrocaModo.Content = $(if ($c.semmodrinth) { 'Voltar ao Modrinth' } else { 'Usar sem o Modrinth' }); $ui.TrocaModo.IsEnabled = $S.fim
+  $v = $S.via; $muda = [bool](AbreCom) -or [bool]$c.jeito
+  $ui.AbreComTxt.Text = $(if (-not $v) { 'Procurando...' } elseif (AbreCom) { [IO.Path]::GetFileNameWithoutExtension((AbreCom)) } elseif ($c.jeito -eq 'oficial') { 'Minecraft' } elseif ($v.id -eq 'nenhum') { 'Não achei o Minecraft neste PC.' } else { 'Automático' }); $ui.AbreComTxt.ToolTip = $v.exe
+  $ui.AbreComPadrao.Visibility = $(if ($muda) { 'Visible' } else { 'Collapsed' }); $ui.AbreComPadrao.IsEnabled = $S.fim; $ui.AbreComEscolhe.IsEnabled = $S.fim
+  $ui.AbreComInstala.Visibility = $(if ($v.id -eq 'nenhum') { 'Visible' } else { 'Collapsed' }); $ui.AbreComInstala.IsEnabled = $S.fim
   $tot = TotalRam
-  $ui.MemJogoTxt.Text = "Este PC tem $tot GB. No automático, o jogo usa até $(MemoriaAuto $tot) GB. Vale na próxima vez que você abrir o jogo, $(if (-not (Direto)) { 'com o launcher do Minecraft fechado' })".TrimEnd(', ') + '.'
-  $ui.MemJogo.IsEnabled = -not $S.jogo.modrinth; if ($S.jogo.modrinth) { $ui.MemJogoTxt.Text = "Este PC tem $tot GB. Como você joga pelo Modrinth, a memória do jogo se muda lá." }
+  $ui.MemJogoTxt.Text = "Este PC tem $tot GB. Vale na próxima vez que o jogo abrir."
+  $ui.MemJogo.IsEnabled = -not $S.jogo.modrinth; if ($S.jogo.modrinth) { $ui.MemJogoTxt.Text = "Mude a memória no seu launcher." }
   PintaMemoria $ui.MemJogo ([int]$c.memoriajogo) @(3, 4, 6, 8, 10, 12 | Where-Object { $_ -le $tot - 3 -or $_ -eq 3 }) 'Automático' { param($quem) $c = LeConfig; $c.memoriajogo = [int]$quem.DataContext; GravaConfig $c; AcertaPerfil; $S.texto = 'Memória do jogo mudada.'; PintaConfig }
   if (-not $p) { return }
-  $ui.MemTxt.Text = "Este PC tem $tot GB. O jogo também precisa de memória, então deixe sobrar. Vale na próxima vez que o servidor ligar."
+  $ui.MemTxt.Text = "Deixe memória sobrando para o jogo. Vale na próxima vez que o servidor ligar."
   PintaMemoria $ui.MemOp (LeMemoria $p) @(3, 4, 6, 8, 10, 12 | Where-Object { $_ -le $tot - 6 -or $_ -eq 3 }) 'Automático' { param($quem) try { GravaMemoria $S.srv.pasta ([int]$quem.DataContext); $S.texto = $(if ($S.vivo.servidor) { 'Memória mudada. Reinicie o servidor para valer.' } else { 'Memória do servidor mudada.' }) } catch { $S.texto = "Não consegui mudar: $($_.Exception.Message)" }; PintaConfig }
 }
 function MostraAba($a) {
@@ -406,18 +404,42 @@ function EscolhePasta {
   if (PastaServidor $d.SelectedPath) { $c = LeConfig; $c.servidor = $d.SelectedPath; GravaConfig $c; $S.srv = @{ estado = 'conferindo' }; Comeca 'Trabalha' }
   else { $S.texto = 'Essa pasta não tem um servidor instalado. Escolha a que tem "1 - Instalar" dentro.' }
 }
+# lista dos programas do PC, com nome e icone, como o "Abrir com" do Windows
+function MostraProgramas($depois = 'Trabalha') {
+  $script:depoisDeEscolher = $depois; $ui.Programas.Visibility = 'Visible'; $ui.ProgBusca.Text = ''; $ui.ProgLista.Items.Clear(); $script:semIcone = New-Object Collections.Queue
+  foreach ($p in @($S.programas | Where-Object { $_ })) {
+    $i = New-Object Windows.Controls.ListBoxItem; $i.DataContext = $p; $i.ToolTip = $p.alvo; [Windows.Automation.AutomationProperties]::SetName($i, $p.nome); $i.Cursor = 'Hand'; $i.Padding = '8,6,8,6'
+    $s1 = New-Object Windows.Controls.StackPanel; $s1.Orientation = 'Horizontal'; $im = New-Object Windows.Controls.Image; $im.Width = 24; $im.Height = 24; $im.Margin = '0,0,10,0'
+    $tx = New-Object Windows.Controls.TextBlock; $tx.Text = $p.nome; $tx.VerticalAlignment = 'Center'; $tx.Foreground = Pincel '#E6F4FA'; $tx.FontSize = 13
+    [void]$s1.Children.Add($im); [void]$s1.Children.Add($tx); $i.Content = $s1; [void]$ui.ProgLista.Items.Add($i); $script:semIcone.Enqueue(@($im, $p.alvo))
+  }
+  $ui.ProgVazio.Visibility = $(if ($ui.ProgLista.Items.Count) { 'Collapsed' } else { 'Visible' }); $relIcone.Start(); [void]$ui.ProgBusca.Focus()
+}
+# os icones entram aos poucos, para a lista abrir na hora
+$relIcone = New-Object Windows.Threading.DispatcherTimer; $relIcone.Interval = [TimeSpan]::FromMilliseconds(30)
+$relIcone.Add_Tick({
+    foreach ($k in 1..6) {
+      if (-not $script:semIcone.Count -or $ui.Programas.Visibility -ne 'Visible') { $relIcone.Stop(); return }
+      $x = $script:semIcone.Dequeue()
+      try { $ic = [Drawing.Icon]::ExtractAssociatedIcon($x[1]); $x[0].Source = [Windows.Interop.Imaging]::CreateBitmapSourceFromHIcon($ic.Handle, [Windows.Int32Rect]::Empty, [Windows.Media.Imaging.BitmapSizeOptions]::FromEmptyOptions()); $ic.Dispose() } catch { }
+    }
+  })
+function FiltraProgramas { $q = $ui.ProgBusca.Text.Trim(); $n = 0; foreach ($i in $ui.ProgLista.Items) { $ve = -not $q -or $i.DataContext.nome.IndexOf($q, [StringComparison]::CurrentCultureIgnoreCase) -ge 0; $i.Visibility = $(if ($ve) { $n++; 'Visible' } else { 'Collapsed' }) }; $ui.ProgVazio.Visibility = $(if ($n) { 'Collapsed' } else { 'Visible' }) }
+function GuardaPrograma($abre, $nome) {
+  $ui.Programas.Visibility = 'Collapsed'
+  if ($abre -match '\\(CurseForge|ATLauncher|GDLauncher)\.exe$') { $S.texto = 'Esse não abre o CobbleSpin. Escolha outro.'; return }
+  $c = LeConfig; $c.abrecom = $(if ($abre -eq 'oficial') { '' } else { $abre }); $c.jeito = $(if ($abre -eq 'oficial') { 'oficial' } else { '' }); GravaConfig $c; $S.texto = "O JOGAR abre: $nome"; PintaConfig; Comeca $script:depoisDeEscolher
+}
 function EscolheLauncher {
   # comeca onde esta o launcher de agora; sem nenhum, na Area de Trabalho, porque o atalho tambem serve
   $d = New-Object Windows.Forms.OpenFileDialog; $d.Title = 'Escolha o programa em que você clica para abrir o Minecraft'; $d.Filter = 'Programas e atalhos|*.exe;*.lnk'
   $x = $(if (AbreCom) { AbreCom } else { $S.oficial.exe }); $d.InitialDirectory = $(if ($x) { Split-Path $x -Parent } else { [Environment]::GetFolderPath('Desktop') }); if ($x) { $d.FileName = Split-Path $x -Leaf }
   if ($d.ShowDialog() -ne 'OK') { return }
   if ($d.FileName -notlike '*.exe') { $S.texto = 'Esse atalho não leva a um programa. Escolha o .exe.'; return }
-  if ($d.FileName -eq $S.oficial.exe) { $c = LeConfig; $c.abrecom = ''; GravaConfig $c; $S.texto = 'O JOGAR abre o launcher oficial.'; PintaConfig; Comeca 'Trabalha'; return }
-  $c = LeConfig; $c.abrecom = $d.FileName; GravaConfig $c; $S.texto = "O JOGAR agora abre: $([IO.Path]::GetFileName($d.FileName))"; PintaConfig; Comeca 'Trabalha'
+  GuardaPrograma $d.FileName ([IO.Path]::GetFileNameWithoutExtension($d.FileName))
 }
-$ui.TrocaModo.Add_Click({ $c = LeConfig; $c.semmodrinth = -not $c.semmodrinth; GravaConfig $c; $S.texto = 'Mudando o jeito de abrir o jogo'; $S.jogo = @{ estado = 'conferindo' }; Comeca 'Trabalha' })
-$ui.AbreComEscolhe.Add_Click({ EscolheLauncher }); $ui.AbreComInstala.Add_Click({ Comeca 'PoeOficial' })
-$ui.AbreComPadrao.Add_Click({ $c = LeConfig; $c.abrecom = ''; GravaConfig $c; $S.texto = 'O JOGAR voltou ao padrão.'; PintaConfig; Comeca 'Trabalha' })
+$ui.AbreComEscolhe.Add_Click({ MostraProgramas }); $ui.AbreComInstala.Add_Click({ Comeca 'PoeOficial' })
+$ui.AbreComPadrao.Add_Click({ $c = LeConfig; $c.abrecom = ''; $c.jeito = ''; GravaConfig $c; $S.texto = 'Automático de novo.'; PintaConfig; Comeca 'Trabalha' })
 function Abre($p) { if ($p -and (Test-Path -LiteralPath $p)) { Start-Process -FilePath 'explorer.exe' -ArgumentList ('"' + $p + '"') } else { $S.texto = 'Essa pasta não existe mais.' } }
 $ui.Trocar.Add_Click({ EscolhePasta }); $ui.Trocar2.Add_Click({ EscolhePasta }); $ui.AbrirSrv.Add_Click({ Abre $S.srv.pasta }); $ui.PastaJogo.Add_Click({ Abre $S.jogo.pasta }); $ui.PastaMods.Add_Click({ Abre (Join-Path $S.jogo.pasta 'mods') })
 $ui.Ram.Add_Click({ $ui.AbaConfig.IsChecked = $true }); $ui.Reinicia.Add_Click({ Reiniciar }); $ui.Registro.Add_Click({ Start-Process notepad.exe ('"' + (Join-Path $Casa 'registro.txt') + '"') })
@@ -427,8 +449,14 @@ function EnviaDoConsole { $t = $ui.Cmd.Text.Trim() -replace '^/', ''; if (-not $
 $ui.EnviaCmd.Add_Click({ EnviaDoConsole }); $ui.Cmd.Add_KeyDown({ param($quem, $e) if ($e.Key -eq 'Return') { EnviaDoConsole } })
 $ui.Jogar.Add_Click({
     if ($S.entrando) { $S.cancela = $true; return }
-    Comeca $(if ($S.jogo.estado -eq 'instalar') { 'Instala' } elseif ($S.jogo.estado -eq 'semlauncher') { 'PoeOficial' } elseif ($S.jogo.modrinth) { 'AbreModrinth' } elseif ((AbreCom) -or -not (Direto)) { 'AbreJogo' } elseif ($S.jogo.estado -eq 'entrar') { 'Entra' } else { 'AbreDireto' })
+    if ($S.via.id -eq 'nenhum' -and $S.jogo.estado -in 'instalar', 'semlauncher') { $ui.Pergunta.Visibility = 'Visible'; return }
+    Comeca $(if ($S.jogo.estado -eq 'instalar') { 'Instala' } elseif ($S.jogo.multi) { 'AbreMulti' } elseif ($S.jogo.modrinth) { 'AbreModrinth' } elseif ((AbreCom) -or -not (Direto)) { 'AbreJogo' } elseif ($S.jogo.estado -eq 'entrar') { 'Entra' } else { 'AbreDireto' })
   })
+$ui.PergOficial.Add_Click({ $ui.Pergunta.Visibility = 'Collapsed'; Comeca $(if ($S.jogo.estado -eq 'instalar') { 'Instala; if ($S.jogo.estado -eq "semlauncher") { $S.fim = $false; PoeOficial }' } else { 'PoeOficial' }) })
+$ui.PergOutro.Add_Click({ $ui.Pergunta.Visibility = 'Collapsed'; MostraProgramas $(if ($S.jogo.estado -eq 'instalar') { 'Instala' } else { 'Trabalha' }) })
+$ui.ProgBusca.Add_TextChanged({ FiltraProgramas }); $ui.ProgFecha.Add_Click({ $ui.Programas.Visibility = 'Collapsed' }); $ui.ProgArquivo.Add_Click({ EscolheLauncher })
+$ui.ProgLista.Add_SelectionChanged({ $i = $ui.ProgLista.SelectedItem; if ($i) { GuardaPrograma $i.DataContext.abre $i.DataContext.nome } })
+$ui.PergFecha.Add_Click({ $ui.Pergunta.Visibility = 'Collapsed' })
 $ui.SaiConta.Add_Click({ if (Pergunta 'Sair da sua conta neste launcher? Para jogar de novo, é só entrar outra vez.') { SaiDaConta; $ui.Conta.Visibility = 'Collapsed'; $script:contaVista = ''; $S.texto = 'Você saiu da conta.'; Pinta } })
 $ui.Ligar.Add_Click({
     try {
@@ -473,8 +501,8 @@ if ($Retrato) {
   $S.m = BuscaManifesto; $S.publicada = $S.m.versao; $ex = $S.m.versao; BaixaVisual; $anima = $false
   $S.jogo = @{ estado = 'pronto'; versao = $ex; pasta = 'C:\Exemplo\jogo' }; $S.srv = @{ estado = 'pronto'; versao = $ex; pasta = 'C:\Exemplo\Servidor-JoJo' }
   $S.vivo = @{ hora = Get-Date; servidor = $true; responde = $true; agora = 2; max = 6; ping = 1; ram = 3.1; teto = 4; log = "[12:00:00] [Server thread/INFO]: Exemplo de linha do servidor`n" * 30 }
-  $S.oficial = AchaOficial; $S.temModrinth = $true; $S.conta = @{ nome = 'Exemplo' }; $S.fim = $true; $S.texto = 'Tudo na versão mais nova'; $ui.Barra.Width = 1200; $ui.Status.Text = $S.texto
-  PintaConta; Pinta; PintaNoticias; TrocaFoto; if ($Aba -ne 'Inicio') { $ui["Aba$Aba"].IsChecked = $true }
+  [void](EscolheVia); $S.conta = @{ nome = 'Exemplo' }; $S.fim = $true; $S.texto = 'Tudo atualizado'; $ui.Barra.Width = 1200; $ui.Status.Text = $S.texto
+  PintaConta; Pinta; PintaNoticias; TrocaFoto; if ($Aba -eq 'Pergunta') { $ui.Pergunta.Visibility = 'Visible' } elseif ($Aba -eq 'Programas') { MostraProgramas; while ($script:semIcone.Count) { $w.Dispatcher.Invoke([Action] { }, 'ApplicationIdle'); Start-Sleep -Milliseconds 30 } } elseif ($Aba -ne 'Inicio') { $ui["Aba$Aba"].IsChecked = $true }
 }
 [void]$w.ShowDialog()
 $S.para = $true

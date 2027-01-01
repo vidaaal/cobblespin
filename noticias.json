@@ -1,25 +1,25 @@
 [
  {
   "tipo": "NOVIDADE",
-  "texto": "Quem não tem conta original também entra no servidor: é só criar uma senha na primeira vez. Conta original continua entrando direto, e ninguém usa o nick dela. Dá pra ligar o Authenticator em /senha.",
+  "texto": "Sem conta original? Crie uma senha e entre. Authenticator em /senha.",
   "data": "2027-01-01",
   "imagem": "n-login.jpg"
  },
  {
   "tipo": "NOVIDADE",
-  "texto": "Quem chega agora não precisa mais do Modrinth: é só clicar em Instalar jogo que o launcher prepara tudo. Já joga pelo Modrinth? Continua igual, e dá pra trocar em Configurações.",
+  "texto": "Instalar ficou fácil: um clique e é só jogar.",
   "data": "2027-01-01",
   "imagem": "n-menu.jpg"
  },
  {
   "tipo": "NOVIDADE",
-  "texto": "Skin sem disco! Ganhou, já fica na sua conta: abra /skins e vista em quantos pokémon quiser. Skins antigas que tinham sumido voltaram, e dá pra vender ou leiloar direto pela Coleção.",
+  "texto": "Ganhou skin, é sua: sem disco. Vista em /skins.",
   "data": "2027-01-01",
   "imagem": "n-skins-conta.jpg"
  },
  {
   "tipo": "NOVIDADE",
-  "texto": "Seu clã agora tem terreno no Mundo de Exploração, com nome e cor no mapa: só o clã entra e mexe. Jogando junto o clã sobe de nível, cumpre missões da semana e libera prêmios. Veja no /cla.",
+  "texto": "Terreno de clã no Mundo de Exploração. Veja em /cla.",
   "data": "2027-01-01",
   "imagem": "n-cla-terreno.jpg"
  },
