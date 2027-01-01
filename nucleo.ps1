@@ -525,10 +525,22 @@ function AtualizaServidor($p, $m) {
   return @{ estado = 'pronto'; versao = $m.versao; mudou = $true }
 }
 
+$ChavePublica = '@@CHAVE@@'
+# devolve os bytes da lista se a assinatura confere com a chave publica; senao, nada
+function Confere($a) {
+  try {
+    $b = [Convert]::FromBase64String([string]$a.manifesto); $k = New-Object Security.Cryptography.RSACryptoServiceProvider; $k.PersistKeyInCsp = $false; $k.FromXmlString($ChavePublica)
+    if ($b.Length -and $k.VerifyData($b, 'SHA256', [Convert]::FromBase64String([string]$a.assinatura))) { return , $b }
+  } catch { Anota "assinatura: $($_.Exception.Message)" }
+  return $null
+}
 function BuscaManifesto {
-  $f = Join-Path $Casa 'manifesto.json'
-  Baixa "$Fonte/manifesto.json" $f '' 0 0 0
-  $m = LeJson $f
+  # so vale a lista assinada com a chave do Rafael; ela traz o SHA-512 de todo o resto, inclusive deste programa
+  $S.semassina = $false; $f = Join-Path $Casa 'manifesto.json'; $fa = Join-Path $Casa 'manifesto.assinado.json'
+  Baixa "$Fonte/manifesto.assinado.json" $fa '' 0 0 0
+  $b = Confere (LeJson $fa)
+  if (-not $b) { $S.semassina = $true; throw 'A versão publicada não tem a assinatura certa. Não instalei nada dela.' }
+  [IO.File]::WriteAllBytes($f, $b); $m = LeJson $f
   if (-not $m -or $m.formato -ne 1) { throw 'A lista de versões veio em um formato que eu não conheço.' }
   return $m
 }
@@ -571,7 +583,8 @@ function Trabalha {
       }
     } catch { Anota "ERRO servidor: $($_ | Out-String)"; $S.srv = @{ estado = 'erro'; msg = $_.Exception.Message; pasta = $p } }
     if ($S.jogo.estado -ne 'erro' -and $S.srv.estado -ne 'erro') { Remove-Item -Recurse -Force -LiteralPath $Baixando -ErrorAction SilentlyContinue }
-    if (-not $m) { Diz 'Sem conexão. Dá para jogar com a versão que você tem.' 0 }
+    if ($S.semassina) { Diz 'Versão nova sem assinatura certa: não instalei.' 0 }
+    elseif (-not $m) { Diz 'Sem conexão. Dá para jogar com a versão que você tem.' 0 }
     elseif ($S.jogo.estado -eq 'erro' -or $S.srv.estado -eq 'erro') { Diz 'Algo falhou. Clique em Conferir de novo.' 0 }
     elseif ($S.jogo.mudou -or $S.srv.mudou) { Diz "Atualizado para a $($m.versao)" 100 }
     elseif ($S.jogo.estado -eq 'semlauncher') { Diz 'Tudo pronto! O perfil CobbleSpin já está criado.' 100 }
