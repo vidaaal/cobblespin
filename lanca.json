@@ -1,0 +1,432 @@
+{
+ "versao": "fabric-loader-0.20.1-1.21.1",
+ "principal": "net.fabricmc.loader.impl.launch.knot.KnotClient",
+ "cliente": {
+  "caminho": "versions/1.21.1/1.21.1.jar",
+  "url": "https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar",
+  "sha1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "tamanho": 26836906
+ },
+ "libs": [
+  {
+   "caminho": "libraries/org/ow2/asm/asm/9.10.1/asm-9.10.1.jar",
+   "url": "https://maven.fabricmc.net/org/ow2/asm/asm/9.10.1/asm-9.10.1.jar",
+   "sha1": "ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236",
+   "tamanho": 126151
+  },
+  {
+   "caminho": "libraries/org/ow2/asm/asm-analysis/9.10.1/asm-analysis-9.10.1.jar",
+   "url": "https://maven.fabricmc.net/org/ow2/asm/asm-analysis/9.10.1/asm-analysis-9.10.1.jar",
+   "sha1": "8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b",
+   "tamanho": 35140
+  },
+  {
+   "caminho": "libraries/org/ow2/asm/asm-commons/9.10.1/asm-commons-9.10.1.jar",
+   "url": "https://maven.fabricmc.net/org/ow2/asm/asm-commons/9.10.1/asm-commons-9.10.1.jar",
+   "sha1": "4229e4c55fd8e01c23f9fe9884075cc628aacc50",
+   "tamanho": 74840
+  },
+  {
+   "caminho": "libraries/org/ow2/asm/asm-tree/9.10.1/asm-tree-9.10.1.jar",
+   "url": "https://maven.fabricmc.net/org/ow2/asm/asm-tree/9.10.1/asm-tree-9.10.1.jar",
+   "sha1": "e244332a17564c1d1572449399a842de35881be2",
+   "tamanho": 51958
+  },
+  {
+   "caminho": "libraries/org/ow2/asm/asm-util/9.10.1/asm-util-9.10.1.jar",
+   "url": "https://maven.fabricmc.net/org/ow2/asm/asm-util/9.10.1/asm-util-9.10.1.jar",
+   "sha1": "7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15",
+   "tamanho": 95628
+  },
+  {
+   "caminho": "libraries/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar",
+   "url": "https://maven.fabricmc.net/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar",
+   "sha1": "0cef8519a91129d0c21fa03bb9378f0e8ca810e5",
+   "tamanho": 1551593
+  },
+  {
+   "caminho": "libraries/net/fabricmc/intermediary/1.21.1/intermediary-1.21.1.jar",
+   "url": "https://maven.fabricmc.net/net/fabricmc/intermediary/1.21.1/intermediary-1.21.1.jar",
+   "sha1": "4b96f58657aa282efa6bb8ae9369c2d42cf96e8c",
+   "tamanho": 657725
+  },
+  {
+   "caminho": "libraries/net/fabricmc/fabric-loader/0.20.1/fabric-loader-0.20.1.jar",
+   "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.20.1/fabric-loader-0.20.1.jar",
+   "sha1": "7c7f9831e9f27b303d5d08decb5f4258a9f03296",
+   "tamanho": 1988880
+  },
+  {
+   "caminho": "libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar",
+   "url": "https://libraries.minecraft.net/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar",
+   "sha1": "b1d8ab82d11d92fd639b56d639f8f46f739dd5fa",
+   "tamanho": 979212
+  },
+  {
+   "caminho": "libraries/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar",
+   "url": "https://libraries.minecraft.net/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar",
+   "sha1": "b3add478d4382b78ea20b1671390a858002feb6c",
+   "tamanho": 283367
+  },
+  {
+   "caminho": "libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar",
+   "url": "https://libraries.minecraft.net/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar",
+   "sha1": "1dcf1de382a0bf95a3d8b0849546c88bac1292c9",
+   "tamanho": 4617
+  },
+  {
+   "caminho": "libraries/com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar",
+   "url": "https://libraries.minecraft.net/com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar",
+   "sha1": "5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318",
+   "tamanho": 3041591
+  },
+  {
+   "caminho": "libraries/com/ibm/icu/icu4j/73.2/icu4j-73.2.jar",
+   "url": "https://libraries.minecraft.net/com/ibm/icu/icu4j/73.2/icu4j-73.2.jar",
+   "sha1": "61ad4ef7f9131fcf6d25c34b817f90d6da06c9e9",
+   "tamanho": 14567819
+  },
+  {
+   "caminho": "libraries/com/mojang/authlib/6.0.54/authlib-6.0.54.jar",
+   "url": "https://libraries.minecraft.net/com/mojang/authlib/6.0.54/authlib-6.0.54.jar",
+   "sha1": "de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7",
+   "tamanho": 115242
+  },
+  {
+   "caminho": "libraries/com/mojang/blocklist/1.0.10/blocklist-1.0.10.jar",
+   "url": "https://libraries.minecraft.net/com/mojang/blocklist/1.0.10/blocklist-1.0.10.jar",
+   "sha1": "5c685c5ffa94c4cd39496c7184c1d122e515ecef",
+   "tamanho": 964
+  },
+  {
+   "caminho": "libraries/com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar",
+   "url": "https://libraries.minecraft.net/com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar",
+   "sha1": "d15b53a14cf20fdcaa98f731af5dda654452c010",
+   "tamanho": 80082
+  },
+  {
+   "caminho": "libraries/com/mojang/datafixerupper/8.0.16/datafixerupper-8.0.16.jar",
+   "url": "https://libraries.minecraft.net/com/mojang/datafixerupper/8.0.16/datafixerupper-8.0.16.jar",
+   "sha1": "67d4de6d7f95d89bcf5862995fb854ebaec02a34",
+   "tamanho": 724313
+  },
+  {
+   "caminho": "libraries/com/mojang/logging/1.2.7/logging-1.2.7.jar",
+   "url": "https://libraries.minecraft.net/com/mojang/logging/1.2.7/logging-1.2.7.jar",
+   "sha1": "24cb95ffb0e3433fd6e844c04e68009e504ca1c0",
+   "tamanho": 15343
+  },
+  {
+   "caminho": "libraries/com/mojang/patchy/2.2.10/patchy-2.2.10.jar",
+   "url": "https://libraries.minecraft.net/com/mojang/patchy/2.2.10/patchy-2.2.10.jar",
+   "sha1": "da05971b07cbb379d002cf7eaec6a2048211fefc",
+   "tamanho": 4439
+  },
+  {
+   "caminho": "libraries/com/mojang/text2speech/1.17.9/text2speech-1.17.9.jar",
+   "url": "https://libraries.minecraft.net/com/mojang/text2speech/1.17.9/text2speech-1.17.9.jar",
+   "sha1": "3cad216e3a7f0c19b4b394388bc9ffc446f13b14",
+   "tamanho": 12243
+  },
+  {
+   "caminho": "libraries/commons-codec/commons-codec/1.16.0/commons-codec-1.16.0.jar",
+   "url": "https://libraries.minecraft.net/commons-codec/commons-codec/1.16.0/commons-codec-1.16.0.jar",
+   "sha1": "4e3eb3d79888d76b54e28b350915b5dc3919c9de",
+   "tamanho": 360738
+  },
+  {
+   "caminho": "libraries/commons-io/commons-io/2.15.1/commons-io-2.15.1.jar",
+   "url": "https://libraries.minecraft.net/commons-io/commons-io/2.15.1/commons-io-2.15.1.jar",
+   "sha1": "f11560da189ab563a5c8e351941415430e9304ea",
+   "tamanho": 501218
+  },
+  {
+   "caminho": "libraries/commons-logging/commons-logging/1.2/commons-logging-1.2.jar",
+   "url": "https://libraries.minecraft.net/commons-logging/commons-logging/1.2/commons-logging-1.2.jar",
+   "sha1": "4bfc12adfe4842bf07b657f0369c4cb522955686",
+   "tamanho": 61829
+  },
+  {
+   "caminho": "libraries/io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar",
+   "url": "https://libraries.minecraft.net/io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar",
+   "sha1": "f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f",
+   "tamanho": 306590
+  },
+  {
+   "caminho": "libraries/io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar",
+   "url": "https://libraries.minecraft.net/io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar",
+   "sha1": "384ba4d75670befbedb45c4d3b497a93639c206d",
+   "tamanho": 345274
+  },
+  {
+   "caminho": "libraries/io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar",
+   "url": "https://libraries.minecraft.net/io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar",
+   "sha1": "7cceacaf11df8dc63f23d0fb58e9d4640fc88404",
+   "tamanho": 659930
+  },
+  {
+   "caminho": "libraries/io/netty/netty-handler/4.1.97.Final/netty-handler-4.1.97.Final.jar",
+   "url": "https://libraries.minecraft.net/io/netty/netty-handler/4.1.97.Final/netty-handler-4.1.97.Final.jar",
+   "sha1": "abb86c6906bf512bf2b797a41cd7d2e8d3cd7c36",
+   "tamanho": 560040
+  },
+  {
+   "caminho": "libraries/io/netty/netty-resolver/4.1.97.Final/netty-resolver-4.1.97.Final.jar",
+   "url": "https://libraries.minecraft.net/io/netty/netty-resolver/4.1.97.Final/netty-resolver-4.1.97.Final.jar",
+   "sha1": "cec8348108dc76c47cf87c669d514be52c922144",
+   "tamanho": 37792
+  },
+  {
+   "caminho": "libraries/io/netty/netty-transport-classes-epoll/4.1.97.Final/netty-transport-classes-epoll-4.1.97.Final.jar",
+   "url": "https://libraries.minecraft.net/io/netty/netty-transport-classes-epoll/4.1.97.Final/netty-transport-classes-epoll-4.1.97.Final.jar",
+   "sha1": "795da37ded759e862457a82d9d92c4d39ce8ecee",
+   "tamanho": 147139
+  },
+  {
+   "caminho": "libraries/io/netty/netty-transport-native-unix-common/4.1.97.Final/netty-transport-native-unix-common-4.1.97.Final.jar",
+   "url": "https://libraries.minecraft.net/io/netty/netty-transport-native-unix-common/4.1.97.Final/netty-transport-native-unix-common-4.1.97.Final.jar",
+   "sha1": "d469d84265ab70095b01b40886cabdd433b6e664",
+   "tamanho": 43897
+  },
+  {
+   "caminho": "libraries/io/netty/netty-transport/4.1.97.Final/netty-transport-4.1.97.Final.jar",
+   "url": "https://libraries.minecraft.net/io/netty/netty-transport/4.1.97.Final/netty-transport-4.1.97.Final.jar",
+   "sha1": "f37380d23c9bb079bc702910833b2fd532c9abd0",
+   "tamanho": 489624
+  },
+  {
+   "caminho": "libraries/it/unimi/dsi/fastutil/8.5.12/fastutil-8.5.12.jar",
+   "url": "https://libraries.minecraft.net/it/unimi/dsi/fastutil/8.5.12/fastutil-8.5.12.jar",
+   "sha1": "c24946d46824bd528054bface3231d2ecb7e95e8",
+   "tamanho": 23326598
+  },
+  {
+   "caminho": "libraries/net/java/dev/jna/jna-platform/5.14.0/jna-platform-5.14.0.jar",
+   "url": "https://libraries.minecraft.net/net/java/dev/jna/jna-platform/5.14.0/jna-platform-5.14.0.jar",
+   "sha1": "28934d48aed814f11e4c584da55c49fa7032b31b",
+   "tamanho": 1369287
+  },
+  {
+   "caminho": "libraries/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar",
+   "url": "https://libraries.minecraft.net/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar",
+   "sha1": "67bf3eaea4f0718cb376a181a629e5f88fa1c9dd",
+   "tamanho": 1878533
+  },
+  {
+   "caminho": "libraries/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar",
+   "url": "https://libraries.minecraft.net/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar",
+   "sha1": "4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c",
+   "tamanho": 78146
+  },
+  {
+   "caminho": "libraries/org/apache/commons/commons-compress/1.26.0/commons-compress-1.26.0.jar",
+   "url": "https://libraries.minecraft.net/org/apache/commons/commons-compress/1.26.0/commons-compress-1.26.0.jar",
+   "sha1": "659feffdd12280201c8aacb8f7be94f9a883c824",
+   "tamanho": 1078328
+  },
+  {
+   "caminho": "libraries/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar",
+   "url": "https://libraries.minecraft.net/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar",
+   "sha1": "1ed471194b02f2c6cb734a0cd6f6f107c673afae",
+   "tamanho": 657952
+  },
+  {
+   "caminho": "libraries/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar",
+   "url": "https://libraries.minecraft.net/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar",
+   "sha1": "e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada",
+   "tamanho": 780321
+  },
+  {
+   "caminho": "libraries/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.jar",
+   "url": "https://libraries.minecraft.net/org/apache/httpcomponents/httpcore/4.4.16/httpcore-4.4.16.jar",
+   "sha1": "51cf043c87253c9f58b539c9f7e44c8894223850",
+   "tamanho": 327891
+  },
+  {
+   "caminho": "libraries/org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar",
+   "url": "https://libraries.minecraft.net/org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar",
+   "sha1": "bea6fede6328fabafd7e68363161a7ea6605abd1",
+   "tamanho": 335001
+  },
+  {
+   "caminho": "libraries/org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar",
+   "url": "https://libraries.minecraft.net/org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar",
+   "sha1": "7183a25510a02ad00cc6a95d3b3d2a7d3c5a8dc4",
+   "tamanho": 1900022
+  },
+  {
+   "caminho": "libraries/org/apache/logging/log4j/log4j-slf4j2-impl/2.22.1/log4j-slf4j2-impl-2.22.1.jar",
+   "url": "https://libraries.minecraft.net/org/apache/logging/log4j/log4j-slf4j2-impl/2.22.1/log4j-slf4j2-impl-2.22.1.jar",
+   "sha1": "d7e6693c2606cb7e7335047d7bb96dec52db5665",
+   "tamanho": 27364
+  },
+  {
+   "caminho": "libraries/org/jcraft/jorbis/0.0.17/jorbis-0.0.17.jar",
+   "url": "https://libraries.minecraft.net/org/jcraft/jorbis/0.0.17/jorbis-0.0.17.jar",
+   "sha1": "8872d22b293e8f5d7d56ff92be966e6dc28ebdc6",
+   "tamanho": 99701
+  },
+  {
+   "caminho": "libraries/org/joml/joml/1.10.5/joml-1.10.5.jar",
+   "url": "https://libraries.minecraft.net/org/joml/joml/1.10.5/joml-1.10.5.jar",
+   "sha1": "22566d58af70ad3d72308bab63b8339906deb649",
+   "tamanho": 712082
+  },
+  {
+   "caminho": "libraries/org/lwjgl/lwjgl-freetype/3.3.3/lwjgl-freetype-3.3.3.jar",
+   "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.3.3/lwjgl-freetype-3.3.3.jar",
+   "sha1": "a0db6c84a8becc8ca05f9dbfa985edc348a824c7",
+   "tamanho": 450896
+  },
+  {
+   "caminho": "libraries/org/lwjgl/lwjgl-freetype/3.3.3/lwjgl-freetype-3.3.3-natives-windows.jar",
+   "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.3.3/lwjgl-freetype-3.3.3-natives-windows.jar",
+   "sha1": "81091b006dbb43fab04c8c638e9ac87c51b4096d",
+   "tamanho": 1035586
+  },
+  {
+   "caminho": "libraries/org/lwjgl/lwjgl-glfw/3.3.3/lwjgl-glfw-3.3.3.jar",
+   "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-glfw/3.3.3/lwjgl-glfw-3.3.3.jar",
+   "sha1": "efa1eb78c5ccd840e9f329717109b5e892d72f8e",
+   "tamanho": 135546
+  },
+  {
+   "caminho": "libraries/org/lwjgl/lwjgl-glfw/3.3.3/lwjgl-glfw-3.3.3-natives-windows.jar",
+   "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-glfw/3.3.3/lwjgl-glfw-3.3.3-natives-windows.jar",
+   "sha1": "e449e28b4891fc423c54c85fbc5bb0b9efece67a",
+   "tamanho": 166368
+  },
+  {
+   "caminho": "libraries/org/lwjgl/lwjgl-jemalloc/3.3.3/lwjgl-jemalloc-3.3.3.jar",
+   "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.3.3/lwjgl-jemalloc-3.3.3.jar",
+   "sha1": "b543467b7ff3c6920539a88ee602d34098628be5",
+   "tamanho": 43896
+  },
+  {
+   "caminho": "libraries/org/lwjgl/lwjgl-jemalloc/3.3.3/lwjgl-jemalloc-3.3.3-natives-windows.jar",
+   "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.3.3/lwjgl-jemalloc-3.3.3-natives-windows.jar",
+   "sha1": "426222fc027602a5f21b9c0fe79cde6a4c7a011f",
+   "tamanho": 180344
+  },
+  {
+   "caminho": "libraries/org/lwjgl/lwjgl-openal/3.3.3/lwjgl-openal-3.3.3.jar",
+   "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.3.3/lwjgl-openal-3.3.3.jar",
+   "sha1": "daada81ceb5fc0c291fbfdd4433cb8d9423577f2",
+   "tamanho": 110586
+  },
+  {
+   "caminho": "libraries/org/lwjgl/lwjgl-openal/3.3.3/lwjgl-openal-3.3.3-natives-windows.jar",
+   "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.3.3/lwjgl-openal-3.3.3-natives-windows.jar",
+   "sha1": "cf83862ae95d98496b26915024c7e666d8ab1c8f",
+   "tamanho": 698720
+  },
+  {
+   "caminho": "libraries/org/lwjgl/lwjgl-opengl/3.3.3/lwjgl-opengl-3.3.3.jar",
+   "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.3.3/lwjgl-opengl-3.3.3.jar",
+   "sha1": "02f6b0147078396a58979125a4c947664e98293a",
+   "tamanho": 929192
+  },
+  {
+   "caminho": "libraries/org/lwjgl/lwjgl-opengl/3.3.3/lwjgl-opengl-3.3.3-natives-windows.jar",
+   "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.3.3/lwjgl-opengl-3.3.3-natives-windows.jar",
+   "sha1": "e6c1eec8be8a71951b830a4d69efc01c6531900c",
+   "tamanho": 101535
+  },
+  {
+   "caminho": "libraries/org/lwjgl/lwjgl-stb/3.3.3/lwjgl-stb-3.3.3.jar",
+   "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.3.3/lwjgl-stb-3.3.3.jar",
+   "sha1": "25dd6161988d7e65f71d5065c99902402ee32746",
+   "tamanho": 120283
+  },
+  {
+   "caminho": "libraries/org/lwjgl/lwjgl-stb/3.3.3/lwjgl-stb-3.3.3-natives-windows.jar",
+   "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.3.3/lwjgl-stb-3.3.3-natives-windows.jar",
+   "sha1": "1d9facdf6541de114b0f963be33505b7679c78cb",
+   "tamanho": 261297
+  },
+  {
+   "caminho": "libraries/org/lwjgl/lwjgl-tinyfd/3.3.3/lwjgl-tinyfd-3.3.3.jar",
+   "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-tinyfd/3.3.3/lwjgl-tinyfd-3.3.3.jar",
+   "sha1": "82d755ca94b102e9ca77283b9e2dc46d1b15fbe5",
+   "tamanho": 13400
+  },
+  {
+   "caminho": "libraries/org/lwjgl/lwjgl-tinyfd/3.3.3/lwjgl-tinyfd-3.3.3-natives-windows.jar",
+   "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-tinyfd/3.3.3/lwjgl-tinyfd-3.3.3-natives-windows.jar",
+   "sha1": "a6697981b0449a5087c1d546fc08b4f73e8f98c9",
+   "tamanho": 130253
+  },
+  {
+   "caminho": "libraries/org/lwjgl/lwjgl/3.3.3/lwjgl-3.3.3.jar",
+   "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.3.3/lwjgl-3.3.3.jar",
+   "sha1": "29589b5f87ed335a6c7e7ee6a5775f81f97ecb84",
+   "tamanho": 785029
+  },
+  {
+   "caminho": "libraries/org/lwjgl/lwjgl/3.3.3/lwjgl-3.3.3-natives-windows.jar",
+   "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.3.3/lwjgl-3.3.3-natives-windows.jar",
+   "sha1": "a5ed18a2b82fc91b81f40d717cb1f64c9dcb0540",
+   "tamanho": 165442
+  },
+  {
+   "caminho": "libraries/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar",
+   "url": "https://libraries.minecraft.net/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar",
+   "sha1": "4b986a99445e49ea5fbf5d149c4b63f6ed6c6780",
+   "tamanho": 682804
+  },
+  {
+   "caminho": "libraries/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar",
+   "url": "https://libraries.minecraft.net/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar",
+   "sha1": "7cf2726fdcfbc8610f9a71fb3ed639871f315340",
+   "tamanho": 64579
+  }
+ ],
+ "assets": {
+  "id": "17",
+  "url": "https://piston-meta.mojang.com/v1/packages/d58c0e6c86f5a4303bf7b25844021c5c8daf00be/17.json",
+  "sha1": "d58c0e6c86f5a4303bf7b25844021c5c8daf00be"
+ },
+ "java": {
+  "versao": "21.0.13.1-1",
+  "url": "https://piston-meta.mojang.com/v1/packages/24da0f69072f1c2a97918923d89e78ff75e0d6d6/manifest.json",
+  "sha1": "24da0f69072f1c2a97918923d89e78ff75e0d6d6"
+ },
+ "jvm": [
+  "-Djava.library.path=${natives_directory}",
+  "-Djna.tmpdir=${natives_directory}",
+  "-Dorg.lwjgl.system.SharedLibraryExtractPath=${natives_directory}",
+  "-Dio.netty.native.workdir=${natives_directory}",
+  "-Dminecraft.launcher.brand=${launcher_name}",
+  "-Dminecraft.launcher.version=${launcher_version}",
+  "-cp",
+  "${classpath}",
+  "-XX:HeapDumpPath=MojangTricksIntelDriversForPerformance_javaw.exe_minecraft.exe.heapdump",
+  "-XX:+UnlockDiagnosticVMOptions",
+  "-XX:-UseBASE64Intrinsics",
+  "-DFabricMcEmu= net.minecraft.client.main.Main "
+ ],
+ "jogo": [
+  "--username",
+  "${auth_player_name}",
+  "--version",
+  "${version_name}",
+  "--gameDir",
+  "${game_directory}",
+  "--assetsDir",
+  "${assets_root}",
+  "--assetIndex",
+  "${assets_index_name}",
+  "--uuid",
+  "${auth_uuid}",
+  "--accessToken",
+  "${auth_access_token}",
+  "--clientId",
+  "${clientid}",
+  "--xuid",
+  "${auth_xuid}",
+  "--userType",
+  "${user_type}",
+  "--versionType",
+  "${version_type}"
+ ]
+}
