@@ -215,7 +215,8 @@ function TrazDoModrinth($de, $para) {
       if ($x.PSIsContainer) { $pend.Enqueue($x.FullName); $pastas += $x.FullName } else { $arqs += $x }
     }
   }
-  $tam = 0L; foreach ($a in $arqs) { if ($a.Name -notmatch '\.(jar|zip)(\.disabled)?$') { $tam += $a.Length } }
+  $outro = [IO.Path]::GetPathRoot($de) -ne [IO.Path]::GetPathRoot($para)  # em outro disco nao da para fazer link, tudo e copiado
+  $tam = 0L; foreach ($a in $arqs) { if ($outro -or $a.Name -notmatch '\.(jar|zip)(\.disabled)?$') { $tam += $a.Length } }
   TemEspaco $para $tam
   $tmp = "$para-montando"; if (Test-Path -LiteralPath $tmp) { Remove-Item -Recurse -Force -LiteralPath $tmp }
   New-Item -ItemType Directory -Force -Path $tmp | Out-Null
@@ -223,7 +224,7 @@ function TrazDoModrinth($de, $para) {
   $i = 0
   foreach ($a in $arqs) {
     $i++; $S.pct = 100 * $i / $arqs.Count; $d = Join-Path $tmp $a.FullName.Substring($de.Length + 1); $feito = $false
-    if ($a.Name -match '\.(jar|zip)(\.disabled)?$') { try { New-Item -ItemType HardLink -Path $d -Target $a.FullName -ErrorAction Stop | Out-Null; $feito = $true } catch { } }
+    if ($a.Name -match '\.(jar|zip)(\.disabled)?$') { try { New-Item -ItemType HardLink -Path $d -Target $(if ($PSVersionTable.PSVersion.Major -lt 6) { [Management.Automation.WildcardPattern]::Escape($a.FullName) } else { $a.FullName }) -ErrorAction Stop | Out-Null; $feito = $true } catch { } }
     if (-not $feito) { Copy-Item -Force -LiteralPath $a.FullName -Destination $d }
   }
   Move-Item -LiteralPath $tmp -Destination $para

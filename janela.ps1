@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------- janela
 $trava = New-Object Threading.Mutex $false, 'CobbleSpinAtualizador'
 $minha = $false; try { $minha = $trava.WaitOne(4000) } catch [Threading.AbandonedMutexException] { $minha = $true }
-if (-not $minha) { exit }
+if (-not $minha -and -not $Retrato) { exit }
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, System.Windows.Forms
 function DeBase64($t) { return , [Convert]::FromBase64String(($t -replace '\s', '')) }
 function ImagemDe($bytes) { $b = New-Object Windows.Media.Imaging.BitmapImage; $b.BeginInit(); $b.CacheOption = 'OnLoad'; $b.StreamSource = New-Object IO.MemoryStream (, $bytes); $b.EndInit(); $b.Freeze(); return $b }
