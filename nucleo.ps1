@@ -656,6 +656,13 @@ namespace CobbleSpin { public static class Rede {
 '@
 }
 function Endereco($t) { $h = "$t".Trim(); $p = 25565; if ($h -match '^(.+):(\d+)$') { $h = $Matches[1]; $p = [int]$Matches[2] }; return @{ host = $h; porta = $p } }
+# endereco sem porta pode apontar para outra maquina e porta (registro SRV), como o jogo faz; guarda a resposta por 10 minutos
+function AchaPorta($t) {
+  $o = Endereco $t; if ("$t" -match ':\d+\s*$' -or $o.host -notmatch '\.[a-zA-Z][a-zA-Z0-9-]*$') { return $o }
+  if ($script:Srv -and $script:Srv.nome -eq $o.host -and ((Get-Date) - $script:Srv.hora).TotalMinutes -lt 10) { return $script:Srv.onde }
+  try { $r = @(Resolve-DnsName -Name "_minecraft._tcp.$($o.host)" -Type SRV -DnsOnly -QuickTimeout -ErrorAction Stop | Where-Object { $_.NameTarget -and $_.Port })[0]; if ($r) { $o = @{ host = $r.NameTarget; porta = [int]$r.Port } } } catch { }
+  $script:Srv = @{ nome = (Endereco $t).host; hora = Get-Date; onde = $o }; return $o
+}
 function PortaLocal($pasta) { $f = Join-Path $pasta 'servidor/server.properties'; if (Test-Path -LiteralPath $f) { foreach ($l in [IO.File]::ReadAllLines($f)) { if ($l -match '^server-port=(\d+)') { return [int]$Matches[1] } } }; return 25565 }
 function ProcessoServidor($pasta) {
   $r = (Join-Path $pasta 'servidor') + [IO.Path]::DirectorySeparatorChar
@@ -674,7 +681,7 @@ function Olha {
     $v.servidor = ServidorLigado $p; $onde = @{ host = '127.0.0.1'; porta = (PortaLocal $p) }
     if ($v.servidor) { try { $x = ProcessoServidor $p; if ($x) { $v.pid = [int]$x.ProcessId; $v.ram = [double]$x.WorkingSetSize / 1GB; if ($x.CommandLine -match '-Xmx(\d+)G') { $v.teto = [int]$Matches[1] } } } catch { } }
     $v.log = LeFim (Join-Path $p 'servidor/logs/latest.log') 40000
-  } elseif ($c.endereco) { $onde = Endereco $c.endereco }
+  } elseif ($c.endereco) { $onde = AchaPorta $c.endereco }
   if ($onde -and ($v.servidor -or -not $p)) {
     try { PreparaRede; $e = [CobbleSpin.Rede]::Estado($onde.host, $onde.porta, 2500); $j = $e[0] | ConvertFrom-Json; $v.responde = $true; $v.agora = $j.players.online; $v.max = $j.players.max; $v.ping = $e[1] } catch { $v.responde = $false }
   }
