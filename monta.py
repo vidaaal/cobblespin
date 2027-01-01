@@ -14,6 +14,20 @@ arq=[{'caminho':f['path'],'sha512':f['hashes']['sha512'],'tamanho':f['fileSize']
 mc,fl=I['dependencies']['minecraft'],I['dependencies']['fabric-loader']
 pf=json.load(urllib.request.urlopen(f'https://meta.fabricmc.net/v2/versions/loader/{mc}/{fl}/profile/json')); pf['time']=pf['releaseTime']='2026-01-01T00:00:00+0000'
 assert pf['inheritsFrom']==mc; fabric={'id':pf['id'],**poe('fabric.json',json.dumps(pf,indent=1).encode())}
+# tudo que o nosso launcher precisa para abrir o jogo direto no Windows: arquivos da Mojang e do Fabric, com o SHA-1 de cada um
+def pega(u): return urllib.request.urlopen(u).read()
+pj=json.loads(pega(next(v['url'] for v in json.loads(pega('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json'))['versions'] if v['id']==mc)))
+def maven(nome): g,a,v,*c=nome.split(':'); return f"{g.replace('.','/')}/{a}/{v}/{a}-{v}{'-'+c[0] if c else ''}.jar"
+def vale(l): return all(r['action']=='allow' and r.get('os',{}).get('name','windows')=='windows' for r in l.get('rules',[])) and not l['name'].endswith(('-arm64','-x86'))
+libs=[{'caminho':'libraries/'+maven(l['name']),'url':l['url']+maven(l['name']),'sha1':l.get('sha1') or pega(l['url']+maven(l['name'])+'.sha1').decode().split()[0],'tamanho':l.get('size') or len(pega(l['url']+maven(l['name'])))} for l in pf['libraries']]
+chave=lambda p:p.rsplit('/',2)[0]; jatem={chave(l['caminho']) for l in libs}
+libs+=[{'caminho':'libraries/'+a['path'],'url':a['url'],'sha1':a['sha1'],'tamanho':a['size']} for l in pj['libraries'] if vale(l) for a in [l['downloads']['artifact']] if chave('libraries/'+a['path']) not in jatem]
+jr=json.loads(pega('https://piston-meta.mojang.com/v1/products/java-runtime/2ec0cc96c44e5a76b9c8b7c39df7210883d12871/all.json'))['windows-x64'][pj['javaVersion']['component']][0]
+c=pj['downloads']['client']
+lanca={'versao':pf['id'],'principal':pf['mainClass'],'cliente':{'caminho':f'versions/{mc}/{mc}.jar','url':c['url'],'sha1':c['sha1'],'tamanho':c['size']},'libs':libs,
+ 'assets':{k:pj['assetIndex'][k] for k in ('id','url','sha1')},'java':{'versao':jr['version']['name'],'url':jr['manifest']['url'],'sha1':jr['manifest']['sha1']},
+ 'jvm':[a for a in pj['arguments']['jvm'] if isinstance(a,str)]+['-XX:HeapDumpPath=MojangTricksIntelDriversForPerformance_javaw.exe_minecraft.exe.heapdump']+pf['arguments']['jvm'],'jogo':[a for a in pj['arguments']['game'] if isinstance(a,str)]}
+lanca=poe('lanca.json',json.dumps(lanca,indent=1).encode())
 jar=None
 for n in Z.namelist():
     if not n.startswith('overrides/') or n.endswith('/'): continue
@@ -51,6 +65,6 @@ vis={'fotos':[{'lugar':x['lugar'],**foto(x['arquivo'])} for x in json.loads(L('f
 prog=poe('atualizador.ps1',b'\xef\xbb\xbf'+p.replace('\r\n','\n').replace('\n','\r\n').encode())
 poe('Instalar CobbleSpin.bat'.replace(' ','-'),open(f'{A}/Instalar CobbleSpin.bat').read().replace('\n','\r\n').encode())
 m={'formato':1,'versao':V,'notas':notas,'programa':prog,'visual':vis,
- 'jogo':{'loader':I['dependencies']['fabric-loader']+'+'+I['dependencies']['minecraft'],'loader_antigo':'0.20.1+1.21.1','fabric':fabric,'mrpack':poe('CobbleSpin.mrpack',open(mr,'rb').read()),'arquivos':arq},
+ 'jogo':{'loader':I['dependencies']['fabric-loader']+'+'+I['dependencies']['minecraft'],'loader_antigo':'0.20.1+1.21.1','fabric':fabric,'lanca':lanca,'mrpack':poe('CobbleSpin.mrpack',open(mr,'rb').read()),'arquivos':arq},
  'servidor':{'kit':{'caminho':'servidor-kit.zip',**kit},'mod':jar},'antigos':sorted(ant)}
 poe('manifesto.json',json.dumps(m,indent=1,ensure_ascii=False).encode()); print(V,os.listdir(out))

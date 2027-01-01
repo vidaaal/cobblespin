@@ -866,6 +866,7 @@
           </StackPanel>
           <TextBlock Text="Se algo falhar ao atualizar ou abrir o servidor, confira o registro de eventos." TextWrapping="Wrap" Foreground="{StaticResource Fraco}" FontSize="11" LineHeight="17" Margin="0,0,0,12"/>
           <Button x:Name="Registro" Style="{StaticResource Chip}" Tag="&#xE8A5;" Content="Abrir registro do launcher" HorizontalAlignment="Left"/>
+          <Button x:Name="SaiConta" Style="{StaticResource Chip}" Tag="&#xE77B;" Content="Sair da conta" HorizontalAlignment="Left" Margin="0,8,0,0" Visibility="Collapsed"/>
          </StackPanel>
          <StackPanel DockPanel.Dock="Bottom">
           <Border Height="1" Background="#1A3548" Margin="0,0,0,10"/>

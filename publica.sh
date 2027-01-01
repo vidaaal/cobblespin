@@ -18,7 +18,7 @@ git -C "$W" add -A; git -C "$W" commit -qm "CobbleSpin $B"; git -C "$W" push -q 
 # confere no ar, byte por byte, antes de anunciar
 python3 - "$O/manifesto.json" <<'PY'
 import json,sys,hashlib,urllib.request as U
-m=json.load(open(sys.argv[1]));L=[m['programa'],m['jogo']['mrpack'],m['jogo']['fabric'],m['servidor']['kit'],*m['jogo']['arquivos']]
+m=json.load(open(sys.argv[1]));L=[m['programa'],m['jogo']['mrpack'],m['jogo']['fabric'],m['jogo']['lanca'],m['servidor']['kit'],*m['jogo']['arquivos']]
 for a in L:
     if 'raw.githubusercontent' in a['url'] and hashlib.sha512(U.urlopen(a['url']).read()).hexdigest()!=a['sha512']: sys.exit('diferente no ar: '+a['url'])
 print('arquivos conferidos no ar')

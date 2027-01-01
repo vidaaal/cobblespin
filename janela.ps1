@@ -193,11 +193,14 @@ function Pinta {
     'semrede' { $t = "Versão $v (sem conexão)."; $ok = $true; $bj = 'OFFLINE'; $bjF = '#21262E'; $bjB = '#4A5866'; $bjT = '#C4D2DC' }
     'aberto' { $t = "Aberto na $v. Feche para receber a $pub."; $b = 'Jogo aberto'; $ok = $false; $cor = '#F5C451'; $bj = 'ABERTO'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
     'instalar' { $t = $(if ($j.modrinth) { 'Um clique instala e traz tudo o que você tinha no Modrinth.' } else { 'Um clique instala tudo: jogo, mods e configurações.' }); $b = 'Instalar jogo'; $ok = [bool]$pub; $bj = 'INSTALAR'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
-    'semlauncher' { $t = 'Falta só o launcher do Minecraft, para entrar com a sua conta.'; $b = 'Instalar Minecraft'; $ok = [bool]$pub; $bj = 'FALTA 1'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
+    'entrar' { $t = 'Entre uma vez com a conta Microsoft que tem o Minecraft Java.'; $b = 'Entrar na conta'; $ok = $true; $bj = 'ENTRAR'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
+    'semlauncher' { $t = "Versão $v instalada. Não tem o launcher do Minecraft? O botão ao lado instala o oficial."; $b = 'Instalar Minecraft'; $ok = $true; $cor = '#4CE06F'; $bj = 'PRONTO'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
     default { $t = "Falhou: $($j.msg)"; $ok = [bool]$j.pasta; $cor = '#FF8A80'; $bj = 'ERRO'; $bjF = '#36181A'; $bjB = '#9E3E44'; $bjT = '#FFB3AD' }
   }
   if ($vi.jogo -and $j.estado -in 'pronto', 'maisnova', 'semrede') { $t = "Versão $v em execução."; $b = 'Jogo aberto'; $ok = $false; $cor = '#4CE06F'; $bj = 'JOGANDO'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
-  $ui.TxtJogo.Text = $t; $ui.TxtJogo.ToolTip = $t; Letreiro $ui.Jogar $b; $ui.Jogar.IsEnabled = $ok -and $fim
+  $ui.TxtJogo.Text = $t; $ui.TxtJogo.ToolTip = $t; Letreiro $ui.Jogar $b; $ui.Jogar.IsEnabled = ($ok -and $fim) -or $S.entrando
+  if ($S.entrando) { Letreiro $ui.Jogar 'Cancelar' }
+  $ui.SaiConta.Visibility = $(if ((Direto) -and $S.conta) { 'Visible' } else { 'Collapsed' }); $ui.SaiConta.IsEnabled = $fim
   SetaBadge $ui.BadgeJogo $ui.BadgeJogoT $ui.PtoJogo $bj $cor $bjF $bjB $bjT
   if ($S.conta) { $ui.ContaT.Text = $(if ($vi.jogo) { 'jogando' } else { 'fora do jogo' }); Ponto $ui.ContaP $(if ($vi.jogo) { '#4CE06F' } else { '#7EA2B5' }) }
 
@@ -352,7 +355,7 @@ function PintaConfig {
   $p = $S.srv.pasta; $c = LeConfig; $ui.CfgSrv.Visibility = $(if ($p) { 'Visible' } else { 'Collapsed' }); $ui.CfgEnd.Visibility = $(if ($p) { 'Collapsed' } else { 'Visible' })
   $ui.SrvPasta.Text = $(if ($p) { $p } else { 'Nenhum servidor neste PC.' }); $ui.AbrirSrv.IsEnabled = [bool]$p; $ui.End.Text = "$($c.endereco)"; $ui.Trocando.IsChecked = -not $c.fotoparada
   $tot = TotalRam
-  $ui.MemJogoTxt.Text = "Este PC tem $tot GB. No automático, o jogo usa até $(MemoriaAuto $tot) GB. Vale na próxima vez que você clicar em JOGAR, com o launcher do Minecraft fechado."
+  $ui.MemJogoTxt.Text = "Este PC tem $tot GB. No automático, o jogo usa até $(MemoriaAuto $tot) GB. Vale na próxima vez que você clicar em JOGAR, $(if (-not (Direto)) { 'com o launcher do Minecraft fechado' })".TrimEnd(', ') + '.'
   PintaMemoria $ui.MemJogo ([int]$c.memoriajogo) @(3, 4, 6, 8, 10, 12 | Where-Object { $_ -le $tot - 3 -or $_ -eq 3 }) 'Automático' { param($quem) $c = LeConfig; $c.memoriajogo = [int]$quem.DataContext; GravaConfig $c; $S.texto = 'Memória do jogo mudada.'; PintaConfig }
   if (-not $p) { return }
   $ui.MemTxt.Text = "Este PC tem $tot GB. O jogo também precisa de memória, então deixe sobrar. Vale na próxima vez que o servidor ligar."
@@ -403,7 +406,11 @@ $ui.Trocando.Add_Click({ $c = LeConfig; $c.fotoparada = -not $ui.Trocando.IsChec
 $ui.SalvaEnd.Add_Click({ $c = LeConfig; $c.endereco = $ui.End.Text.Trim(); GravaConfig $c; $S.olha = $true; $S.texto = $(if ($c.endereco) { 'Endereço salvo' } else { 'Endereço apagado' }) })
 function EnviaDoConsole { $t = $ui.Cmd.Text.Trim() -replace '^/', ''; if (-not $t -or -not $S.fim) { return }; if ($t -eq 'stop' -and -not (Pergunta 'Desligar o servidor? O mundo é salvo antes.')) { return }; $ui.Cmd.Text = ''; Comeca 'Comanda $arg' $t }
 $ui.EnviaCmd.Add_Click({ EnviaDoConsole }); $ui.Cmd.Add_KeyDown({ param($quem, $e) if ($e.Key -eq 'Return') { EnviaDoConsole } })
-$ui.Jogar.Add_Click({ Comeca $(if ($S.jogo.estado -in 'instalar', 'semlauncher') { 'Instala' } else { 'AbreJogo' }) })
+$ui.Jogar.Add_Click({
+    if ($S.entrando) { $S.cancela = $true; return }
+    Comeca $(if ($S.jogo.estado -eq 'instalar') { 'Instala' } elseif ($S.jogo.estado -eq 'semlauncher') { 'PoeOficial' } elseif (-not (Direto)) { 'AbreJogo' } elseif ($S.jogo.estado -eq 'entrar') { 'Entra' } else { 'AbreDireto' })
+  })
+$ui.SaiConta.Add_Click({ if (Pergunta 'Sair da sua conta neste launcher? Para jogar de novo, é só entrar outra vez.') { SaiDaConta; $ui.Conta.Visibility = 'Collapsed'; $script:contaVista = ''; $S.texto = 'Você saiu da conta.'; Pinta } })
 $ui.Ligar.Add_Click({
     try {
       if ($S.srv.estado -eq 'nenhum') { EscolhePasta; return }
@@ -423,7 +430,7 @@ $rel.Add_Tick({
       if ($S.reinicia) { $rel.Stop(); $S.para = $true; $trava.ReleaseMutex(); Start-Process -WindowStyle Hidden -FilePath (Get-Process -Id $PID).Path -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $Eu + '"'); $w.Close(); return }
       if ($S.visual -and -not $script:temVisual) { $script:temVisual = $true; PintaNoticias; TrocaFoto; if (-not (LeConfig).fotoparada) { $relFoto.Start() } }
       if ($S.conta -and "$($S.conta.nome)|$($S.conta.pele)" -ne $script:contaVista) { $script:contaVista = "$($S.conta.nome)|$($S.conta.pele)"; PintaConta }
-      $k = "$($S.fim)|$($S.jogo.estado)|$($S.srv.estado)|$($S.publicada)|$($S.vivo.hora.Ticks)|$($S.conta.nome)"
+      $k = "$($S.fim)|$($S.jogo.estado)|$($S.srv.estado)|$($S.publicada)|$($S.vivo.hora.Ticks)|$($S.conta.nome)|$($S.entrando)"
       if ($k -ne $script:pintado) { $script:pintado = $k; Pinta }
       # a aba Mods acompanha o fim da conferencia e o jogo abrindo ou fechando
       $km = "$($S.fim)|$($S.jogo.estado)|$($S.jogo.pasta)|$($S.publicada)|$([bool]$S.vivo.jogo)"

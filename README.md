@@ -6,7 +6,7 @@ Atualizador e versões do servidor CobbleSpin (Cobblemon, Minecraft 1.21.1, Fabr
 
 1. Tenha o Minecraft Java original na sua conta Microsoft.
 2. Baixe o [CobbleSpin-Launcher.zip](https://github.com/vidaaal/cobblespin/raw/main/CobbleSpin-Launcher.zip), abra e dê dois cliques em **Instalar CobbleSpin**.
-3. Clique em **Instalar jogo**. Ele baixa os mods, prepara tudo e, se faltar, instala o launcher oficial do Minecraft.
+3. Clique em **Instalar jogo**. Ele baixa os mods e prepara tudo. Se você não tem o launcher oficial do Minecraft, o botão **Instalar Minecraft** coloca ele.
 4. Clique em **JOGAR**. O launcher oficial abre com o CobbleSpin escolhido: entre com a sua conta e clique em Jogar.
 
 Quem jogava pelo Modrinth leva opções, mundos e mods extras para a instalação nova. A antiga não é mexida.
