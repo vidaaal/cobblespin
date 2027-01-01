@@ -1,6 +1,12 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Skin sem disco! Ganhou, já fica na sua conta: abra /skins e vista em quantos pokémon quiser. Skins antigas que tinham sumido voltaram, e dá pra vender ou leiloar direto pela Coleção.",
+  "data": "2027-01-01",
+  "imagem": "n-skins-conta.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Seu clã agora tem terreno no Mundo de Exploração, com nome e cor no mapa: só o clã entra e mexe. Jogando junto o clã sobe de nível, cumpre missões da semana e libera prêmios. Veja no /cla.",
   "data": "2027-01-01",
   "imagem": "n-cla-terreno.jpg"
