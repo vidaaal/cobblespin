@@ -1,5 +1,5 @@
 {
- "versao": "fabric-loader-0.20.1-1.21.1",
+ "versao": "CobbleSpin",
  "principal": "net.fabricmc.loader.impl.launch.knot.KnotClient",
  "cliente": {
   "caminho": "versions/1.21.1/1.21.1.jar",

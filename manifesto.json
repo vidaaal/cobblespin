@@ -6,8 +6,8 @@
  ],
  "programa": {
   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/atualizador.ps1",
-  "sha512": "188d452e25ac2c1e499324e04ca667121f58ee06fb9257d0f4d8762c380b63644c3facacc0d728261336cf6ecb583eaa696a7093b411aa07da5364ecae13b4f1",
-  "tamanho": 1564977
+  "sha512": "a64ceec33b4d2ad6f86ee2b3c9d1412fe31a0046444c95be899811454c58bb78cbfa4c768089fe269dfde336ef6101cd05e2151a76943b5550eeedbaf2b529ee",
+  "tamanho": 1566232
  },
  "visual": {
   "fotos": [
@@ -121,15 +121,19 @@
   "loader": "0.20.1+1.21.1",
   "loader_antigo": "0.20.1+1.21.1",
   "fabric": {
-   "id": "fabric-loader-0.20.1-1.21.1",
+   "id": "CobbleSpin",
+   "antiga": {
+    "id": "fabric-loader-0.20.1-1.21.1",
+    "sha512": "a6f6f8939c0757b9d5294bfb9b6036c64748c7136b71cb1c1461aeb9ad4bd51177d788da28eeeb496e285daa25ae9a337fc9eebb3a1b5ab99771fd7423c204c4"
+   },
    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/fabric.json",
-   "sha512": "a6f6f8939c0757b9d5294bfb9b6036c64748c7136b71cb1c1461aeb9ad4bd51177d788da28eeeb496e285daa25ae9a337fc9eebb3a1b5ab99771fd7423c204c4",
-   "tamanho": 3252
+   "sha512": "f997f70faed884e07f2fee43c6bf1cfe3ed8780170110b5b774938c6feab472429340c929f612345ecff6918ce0c8a7a02ad991f6fc5dd3706acbf775d0f6f4b",
+   "tamanho": 3235
   },
   "lanca": {
    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/lanca.json",
-   "sha512": "7fd4d1b2f7bd11de64bce560e54ba4d163928e2612241eeaf2c361e37429043a4ee16189f8ee5c5b734d95d30117a2ed8bbda47bfba788085018ad00c3ffc674",
-   "tamanho": 18620
+   "sha512": "098c42510fd38962f7b18905534dc4dafc0912cdff917abf7f84ad76cbe67a1776a5b1bcda1d67007fc9f6b8ddd715892cea7c82c7076525c1d4773b7502fa92",
+   "tamanho": 18603
   },
   "mrpack": {
    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/CobbleSpin.mrpack",
