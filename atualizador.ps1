@@ -6,6 +6,9 @@ if (-not $Fonte) { $Fonte = 'https://raw.githubusercontent.com/vidaaal/cobblespi
 if (-not $Casa) { $Casa = Join-Path $env:LOCALAPPDATA 'CobbleSpin' }
 $Eu = $PSCommandPath
 $ServidorDllSqlite = 'winsqlite3'
+# numero do nosso app na Microsoft (publico). Vazio: o JOGAR passa pelo launcher oficial. Preenchido: login aqui e jogo direto
+$ClienteMs = ''
+$UrlMs = 'https://login.microsoftonline.com/consumers/oauth2/v2.0'; $UrlXbl = 'https://user.auth.xboxlive.com'; $UrlXsts = 'https://xsts.auth.xboxlive.com'; $UrlMc = 'https://api.minecraftservices.com'
 $ExtraInstalar = @()
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 New-Item -ItemType Directory -Force -Path $Casa | Out-Null
@@ -201,6 +204,174 @@ function AbreJogo {
   } catch { Anota "jogar: $($_ | Out-String)"; Diz $_.Exception.Message 0 } finally { $S.fim = $true }
 }
 
+# ---------------------------------------------------------------- jogo direto: login da Microsoft aqui e o nosso launcher abre o Java
+function Direto { return [bool]$ClienteMs }
+
+# baixa muitos arquivos pequenos de uma vez, conferindo o SHA-1 que a Mojang publica
+function PreparaBaixador {
+  if ('CobbleSpin.Baixador' -as [type]) { return }
+  Add-Type -IgnoreWarnings -TypeDefinition @'
+using System; using System.Collections.Generic; using System.IO; using System.Net; using System.Security.Cryptography; using System.Threading;
+namespace CobbleSpin { public class Baixador {
+ readonly Queue<string[]> fila = new Queue<string[]>(); readonly List<Thread> ts = new List<Thread>(); int vivos; long lido; volatile string erro;
+ public long Lido { get { return Interlocked.Read(ref lido); } } public string Erro { get { return erro; } } public bool Fim { get { return Interlocked.CompareExchange(ref vivos, 0, 0) == 0; } }
+ public void Poe(string url, string dest, string sha1) { fila.Enqueue(new[] { url, dest, sha1 }); }
+ public void Comeca(int n) { ServicePointManager.DefaultConnectionLimit = Math.Max(ServicePointManager.DefaultConnectionLimit, n + 4); vivos = n; for (int i = 0; i < n; i++) { var t = new Thread(Anda); t.IsBackground = true; ts.Add(t); t.Start(); } }
+ void Anda() { try { while (erro == null) { string[] a; lock (fila) { if (fila.Count == 0) return; a = fila.Dequeue(); } Um(a); } } catch (Exception e) { erro = e.Message; } finally { Interlocked.Decrement(ref vivos); } }
+ void Um(string[] a) { string ult = ""; Directory.CreateDirectory(Path.GetDirectoryName(a[1])); string tmp = a[1] + "." + Guid.NewGuid().ToString("N").Substring(0, 6) + ".parcial";
+  for (int k = 0; k < 4 && erro == null; k++) { long aqui = 0; try {
+    var q = (HttpWebRequest)WebRequest.Create(a[0]); q.UserAgent = "atualizador/1.0"; q.Timeout = 20000; q.ReadWriteTimeout = 30000; string h;
+    using (var r = q.GetResponse()) using (var s = r.GetResponseStream()) using (var o = File.Create(tmp)) using (var x = SHA1.Create()) { var b = new byte[65536]; int n;
+     while ((n = s.Read(b, 0, b.Length)) > 0) { o.Write(b, 0, n); x.TransformBlock(b, 0, n, null, 0); aqui += n; Interlocked.Add(ref lido, n); } x.TransformFinalBlock(b, 0, 0); h = BitConverter.ToString(x.Hash).Replace("-", "").ToLowerInvariant(); }
+    if (h != a[2]) throw new IOException("o arquivo veio corrompido"); if (File.Exists(a[1])) File.Delete(a[1]); File.Move(tmp, a[1]); return;
+   } catch (Exception e) { ult = e.Message; Interlocked.Add(ref lido, -aqui); try { File.Delete(tmp); } catch { } Thread.Sleep(600 * (k + 1)); } }
+  throw new Exception("Não consegui baixar " + Path.GetFileName(a[1]) + ": " + ult); } } }
+'@
+}
+function Hash1($f) { return (Get-FileHash -LiteralPath $f -Algorithm SHA1).Hash.ToLower() }
+function BaixaMuitos($lista, $texto) {
+  # tamanho igual basta aqui: o conteudo foi conferido quando baixou
+  $falta = @($lista | Where-Object { $x = [IO.FileInfo]$_.dest; -not $x.Exists -or $x.Length -ne $_.tamanho }); if (-not $falta.Count) { return }
+  $total = 0L; foreach ($a in $falta) { $total += [long]$a.tamanho }; TemEspaco $falta[0].dest $total; PreparaBaixador
+  $b = New-Object CobbleSpin.Baixador; foreach ($a in $falta) { $b.Poe($a.url, $a.dest, $a.sha1) }
+  Diz ('{0} ({1:0} MB)' -f $texto, ($total / 1MB)) 0
+  $b.Comeca(12); while (-not $b.Fim) { Start-Sleep -Milliseconds 150; $S.pct = [math]::Min(100, 100 * $b.Lido / [math]::Max(1, $total)) }
+  if ($b.Erro) { throw $b.Erro }
+}
+function ArquivoMojang($a, $dest) { if (-not (Test-Path -LiteralPath $dest) -or (Hash1 $dest) -ne $a.sha1) { BaixaMuitos @(@{ url = $a.url; dest = $dest; sha1 = $a.sha1; tamanho = -1 }) 'Baixando a lista de arquivos do Minecraft' } }
+function PastaJava($l) { return (Join-Path $Casa "java/$($l.java.versao)") }
+# Minecraft e Java, direto da Mojang. No lugar de sempre (.minecraft), entao o que a pessoa ja tinha e aproveitado
+function PoeMinecraft($m) {
+  $fl = Join-Path $Casa 'lanca.json'; Baixa $m.jogo.lanca.url $fl $m.jogo.lanca.sha512 0 0 0; $l = LeJson $fl
+  $pronto = Join-Path $Casa 'minecraft-pronto.txt'; $mc = PastaMinecraft
+  if ((Test-Path -LiteralPath $pronto) -and [IO.File]::ReadAllText($pronto) -eq $m.jogo.lanca.sha512 -and (Test-Path -LiteralPath (Join-Path (PastaJava $l) 'bin/javaw.exe')) -and (Test-Path -LiteralPath (Join-Path $mc $l.cliente.caminho))) { return }
+  $lista = @(@($l.cliente) + @($l.libs) | ForEach-Object { @{ url = $_.url; dest = (Join-Path $mc $_.caminho); sha1 = $_.sha1; tamanho = $_.tamanho } })
+  $fi = Join-Path $mc "assets/indexes/$($l.assets.id).json"; ArquivoMojang $l.assets $fi
+  $visto = @{}
+  foreach ($p in (LeJson $fi).objects.PSObject.Properties) { $h = $p.Value.hash; if ($visto[$h]) { continue }; $visto[$h] = 1; $s2 = $h.Substring(0, 2) + '/' + $h; $lista += @{ url = "https://resources.download.minecraft.net/$s2"; dest = (Join-Path $mc "assets/objects/$s2"); sha1 = $h; tamanho = $p.Value.size } }
+  BaixaMuitos $lista 'Baixando o Minecraft'
+  $fj = Join-Path $Casa 'java.json'; ArquivoMojang $l.java $fj; $pj = PastaJava $l
+  BaixaMuitos @(foreach ($p in (LeJson $fj).files.PSObject.Properties) { if ($p.Value.type -eq 'file') { $r = $p.Value.downloads.raw; @{ url = $r.url; dest = (Join-Path $pj $p.Name); sha1 = $r.sha1; tamanho = $r.size } } }) 'Baixando o Java'
+  [IO.File]::WriteAllText($pronto, $m.jogo.lanca.sha512)
+}
+
+# --- conta: o nome fica em conta.json; a chave fica cifrada pelo Windows em conta.dat e so abre neste usuario deste PC
+function Cifra($t) { Add-Type -AssemblyName System.Security; return , [Security.Cryptography.ProtectedData]::Protect([Text.Encoding]::UTF8.GetBytes($t), $null, 'CurrentUser') }
+function Decifra($b) { Add-Type -AssemblyName System.Security; return [Text.Encoding]::UTF8.GetString([Security.Cryptography.ProtectedData]::Unprotect($b, $null, 'CurrentUser')) }
+function GravaChaves($o) { [IO.File]::WriteAllBytes((Join-Path $Casa 'conta.dat'), (Cifra ($o | ConvertTo-Json -Compress))) }
+function LeChaves { $f = Join-Path $Casa 'conta.dat'; if (Test-Path -LiteralPath $f) { try { return (Decifra ([IO.File]::ReadAllBytes($f)) | ConvertFrom-Json) } catch { Anota 'conta: a chave guardada nao abriu' } }; return $null }
+function TemConta { return [bool]((LeJson (Join-Path $Casa 'conta.json')) -and (Test-Path -LiteralPath (Join-Path $Casa 'conta.dat'))) }
+function SaiDaConta { foreach ($n in 'conta.dat', 'conta.json') { Remove-Item -Force -LiteralPath (Join-Path $Casa $n) -ErrorAction SilentlyContinue }; $S.conta = $null; if ($S.jogo.estado -in 'pronto', 'semrede') { $S.jogo.estado = 'entrar' } }
+
+# devolve @{ cod; o }. Nunca anota corpo nem cabecalho: ali passam as chaves da conta
+function Pede($metodo, $url, $corpo, $tipo = 'application/json', $chave = '') {
+  $q = [Net.HttpWebRequest]::Create($url); $q.Method = $metodo; $q.Accept = 'application/json'; $q.UserAgent = 'atualizador/1.0'; $q.Timeout = 30000
+  if ($chave) { $q.Headers.Add('Authorization', "Bearer $chave") }
+  if ($corpo) { $b = [Text.Encoding]::UTF8.GetBytes($corpo); $q.ContentType = $tipo; $q.ContentLength = $b.Length; $s1 = $q.GetRequestStream(); $s1.Write($b, 0, $b.Length); $s1.Close() }
+  try { $r = $q.GetResponse() } catch {
+    $x = $_.Exception; while ($x -and -not ($x -is [Net.WebException])) { $x = $x.InnerException }
+    if (-not $x -or -not $x.Response) { throw 'Sem conexão com a Microsoft. Confira a internet e tente de novo.' }; $r = $x.Response
+  }
+  $cod = [int]$r.StatusCode; $l = New-Object IO.StreamReader $r.GetResponseStream(); $t = $l.ReadToEnd(); $l.Close(); $r.Close()
+  $o = $null; try { $o = $t | ConvertFrom-Json } catch { }
+  Anota ('conta: {0} {1}' -f $cod, ([Uri]$url).AbsolutePath); return @{ cod = $cod; o = $o }
+}
+function Formulario($h) { return (($h.GetEnumerator() | ForEach-Object { $_.Key + '=' + [Uri]::EscapeDataString($_.Value) }) -join '&') }
+function B64Url($b) { return [Convert]::ToBase64String($b).TrimEnd('=').Replace('+', '-').Replace('/', '_') }
+function Sorteia($n) { $b = New-Object byte[] $n; $g = [Security.Cryptography.RandomNumberGenerator]::Create(); $g.GetBytes($b); return (B64Url $b) }
+
+# abre a pagina da Microsoft no navegador da pessoa; a senha nunca passa por aqui. A resposta volta por localhost
+function CodigoDoNavegador {
+  $v = Sorteia 48; $est = Sorteia 16; $des = B64Url ([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::ASCII.GetBytes($v)))
+  $o = New-Object Net.Sockets.TcpListener ([Net.IPAddress]::Loopback), 0; $o.Start(); $volta = "http://localhost:$($o.LocalEndpoint.Port)"
+  try {
+    Start-Process ("$UrlMs/authorize?" + (Formulario @{ client_id = $ClienteMs; response_type = 'code'; redirect_uri = $volta; response_mode = 'query'; scope = 'XboxLive.signin offline_access'; prompt = 'select_account'; state = $est; code_challenge = $des; code_challenge_method = 'S256' }))
+    Diz 'Entre com a sua conta Microsoft no navegador que abriu' 0
+    $ate = (Get-Date).AddMinutes(10)
+    while ((Get-Date) -lt $ate) {
+      if ($S.cancela) { throw 'Login cancelado.' }
+      if (-not $o.Pending()) { Start-Sleep -Milliseconds 200; continue }
+      $c = $o.AcceptTcpClient()
+      try {
+        $c.ReceiveTimeout = 3000; $n = $c.GetStream(); $linha = (New-Object IO.StreamReader $n).ReadLine()
+        if ($linha -notmatch '^GET /\?(\S+) HTTP') { $x = [Text.Encoding]::ASCII.GetBytes("HTTP/1.1 404 Not Found`r`nContent-Length: 0`r`nConnection: close`r`n`r`n"); $n.Write($x, 0, $x.Length); continue }
+        $h = @{}; foreach ($p in $Matches[1] -split '&') { $k, $w1 = $p -split '=', 2; $h[$k] = [Uri]::UnescapeDataString("$w1".Replace('+', ' ')) }
+        if ($h.state -cne $est) { $x = [Text.Encoding]::ASCII.GetBytes("HTTP/1.1 400 Bad Request`r`nContent-Length: 0`r`nConnection: close`r`n`r`n"); $n.Write($x, 0, $x.Length); continue }
+        $pg = [Text.Encoding]::UTF8.GetBytes('<!doctype html><meta charset="utf-8"><title>CobbleSpin</title><body style="background:#0A1620;color:#F2FAFF;font:20px sans-serif;text-align:center;padding-top:20vh">' + $(if ($h.code) { 'Pronto! Pode fechar esta aba e voltar ao CobbleSpin.' } else { 'O login não foi feito. Volte ao CobbleSpin e tente de novo.' }))
+        $x = [Text.Encoding]::ASCII.GetBytes("HTTP/1.1 200 OK`r`nContent-Type: text/html; charset=utf-8`r`nContent-Length: $($pg.Length)`r`nConnection: close`r`n`r`n"); $n.Write($x, 0, $x.Length); $n.Write($pg, 0, $pg.Length); $n.Flush()
+        if (-not $h.code) { Anota "conta: a Microsoft recusou ($($h.error))"; throw 'O login não foi feito. Tente de novo.' }
+        return @{ code = $h.code; code_verifier = $v; redirect_uri = $volta }
+      } catch [IO.IOException] { } finally { $c.Close() }
+    }
+    throw 'O login demorou demais. Clique para tentar de novo.'
+  } finally { $o.Stop() }
+}
+function ChaveMicrosoft($h) {
+  $h.client_id = $ClienteMs; $h.scope = 'XboxLive.signin offline_access'
+  $r = Pede 'POST' "$UrlMs/token" (Formulario $h) 'application/x-www-form-urlencoded'
+  if ($r.cod -ne 200 -or -not $r.o.access_token) { Anota "conta: $($r.o.error)"; if ($r.o.error -eq 'invalid_grant') { SaiDaConta; throw 'Seu login venceu. Entre de novo.' }; throw 'A Microsoft não aceitou o login agora. Tente de novo.' }
+  return $r.o
+}
+# Microsoft, Xbox, Minecraft; confere que a conta tem o jogo e guarda o resultado
+function ChaveMinecraft($ms) {
+  Diz 'Conferindo a sua conta do Minecraft' 50
+  $r = Pede 'POST' "$UrlXbl/user/authenticate" (@{ Properties = @{ AuthMethod = 'RPS'; SiteName = 'user.auth.xboxlive.com'; RpsTicket = "d=$($ms.access_token)" }; RelyingParty = 'http://auth.xboxlive.com'; TokenType = 'JWT' } | ConvertTo-Json -Depth 5)
+  if ($r.cod -ne 200) { throw 'O Xbox não aceitou o login agora. Tente de novo daqui a pouco.' }
+  $r = Pede 'POST' "$UrlXsts/xsts/authorize" (@{ Properties = @{ SandboxId = 'RETAIL'; UserTokens = @($r.o.Token) }; RelyingParty = 'rp://api.minecraftservices.com/'; TokenType = 'JWT' } | ConvertTo-Json -Depth 5)
+  if ($r.cod -ne 200) {
+    Anota "conta: XErr $($r.o.XErr)"
+    throw $(switch ("$($r.o.XErr)") { '2148916227' { 'Essa conta está banida do Xbox.' } '2148916233' { 'Essa conta ainda não tem perfil do Xbox. Crie um em xbox.com e tente de novo.' } '2148916235' { 'O Xbox não funciona no país dessa conta.' } '2148916238' { 'Conta de menor de idade: um adulto precisa pôr ela numa família da Microsoft.' } default { 'O Xbox recusou essa conta.' } })
+  }
+  $r = Pede 'POST' "$UrlMc/authentication/login_with_xbox" (@{ identityToken = "XBL3.0 x=$($r.o.DisplayClaims.xui[0].uhs);$($r.o.Token)" } | ConvertTo-Json)
+  if ($r.cod -eq 403) { throw 'O Minecraft ainda não liberou o login do nosso launcher. Avise a equipe do servidor.' }
+  if ($r.cod -ne 200) { throw 'O Minecraft não aceitou o login agora. Tente de novo daqui a pouco.' }
+  $k = $r.o.access_token; $vence = [DateTime]::UtcNow.AddSeconds([int]$r.o.expires_in - 1800).ToString('o')
+  $r = Pede 'GET' "$UrlMc/entitlements/license?requestId=$([guid]::NewGuid())" $null '' $k
+  if ($r.cod -ne 200) { throw 'Não consegui conferir se a conta tem o Minecraft. Tente de novo.' }
+  if (-not @($r.o.items | Where-Object { $_.name -in 'product_minecraft', 'game_minecraft' }).Count) { throw 'Essa conta não tem o Minecraft Java. Entre com a conta que comprou o jogo.' }
+  $r = Pede 'GET' "$UrlMc/minecraft/profile" $null '' $k
+  if ($r.cod -eq 404) { throw 'Essa conta ainda não escolheu o nome no Minecraft. Escolha em minecraft.net e tente de novo.' }
+  if ($r.cod -ne 200 -or -not $r.o.id) { throw 'Não consegui ler o seu perfil do Minecraft. Tente de novo.' }
+  GravaChaves @{ renova = $ms.refresh_token; chave = $k; vence = $vence }
+  GravaJson (Join-Path $Casa 'conta.json') @{ nome = $r.o.name; id = $r.o.id }
+  return @{ nome = $r.o.name; id = $r.o.id; chave = $k }
+}
+function ContaPronta {
+  $c = LeJson (Join-Path $Casa 'conta.json'); $k = LeChaves; if (-not $c -or -not $k) { SaiDaConta; throw 'Entre com a sua conta para jogar.' }
+  if ([DateTime]::Parse($k.vence, [cultureinfo]::InvariantCulture, 'RoundtripKind') -gt [DateTime]::UtcNow) { return @{ nome = $c.nome; id = $c.id; chave = $k.chave } }
+  return (ChaveMinecraft (ChaveMicrosoft @{ grant_type = 'refresh_token'; refresh_token = $k.renova }))
+}
+function Entra {
+  try {
+    $S.cancela = $false; $S.entrando = $true; $h = CodigoDoNavegador; $S.entrando = $false
+    $h.grant_type = 'authorization_code'; $c = ChaveMinecraft (ChaveMicrosoft $h); $S.conta = $null
+    if ($S.jogo.estado -eq 'entrar') { $S.jogo.estado = 'pronto' }; Diz "Oi, $($c.nome)! Clique em JOGAR." 100
+  } catch { Anota "entrar: $($_.Exception.Message)"; Diz $_.Exception.Message 0 } finally { $S.entrando = $false; $S.fim = $true }
+}
+
+# --- abre o jogo
+function Aspas($t) { if ($t -match '[\s"]') { return '"' + $t.Replace('"', '\"') + '"' }; return $t }
+function LinhaDoJogo($l, $c, $onde) {
+  $mc = PastaMinecraft; $p = PastaJogo; $cp = (@($l.libs) + @($l.cliente) | ForEach-Object { Join-Path $mc $_.caminho }) -join [IO.Path]::PathSeparator
+  $nat = Join-Path $Casa 'natives'; New-Item -ItemType Directory -Force -Path $nat | Out-Null
+  $troca = @{ auth_player_name = $c.nome; version_name = $l.versao; game_directory = $p; assets_root = (Join-Path $mc 'assets'); assets_index_name = $l.assets.id; auth_uuid = $c.id; auth_access_token = $c.chave; clientid = $ClienteMs; auth_xuid = '0'; user_type = 'msa'; version_type = 'CobbleSpin'; natives_directory = $nat; launcher_name = 'CobbleSpin'; launcher_version = '1'; classpath = $cp }
+  $a = @("-Xmx$(MemoriaJogo)G", '-XX:+UnlockExperimentalVMOptions', '-XX:+UseG1GC', '-XX:G1NewSizePercent=20', '-XX:G1ReservePercent=20', '-XX:MaxGCPauseMillis=50', '-XX:G1HeapRegionSize=32M') + @($l.jvm) + $l.principal + @($l.jogo)
+  if ($onde) { $a += '--quickPlayMultiplayer', $onde }
+  return (($a | ForEach-Object { $t = $_; foreach ($k in $troca.Keys) { $t = $t.Replace('${' + $k + '}', [string]$troca[$k]) }; Aspas $t }) -join ' ')
+}
+function OndeJogar { if (-not $S.vivo.responde) { return '' }; if ($S.srv.pasta) { $pt = PortaLocal $S.srv.pasta; if ($pt -eq 25565) { return 'localhost' }; return "localhost:$pt" }; return [string](LeConfig).endereco }
+function AbreDireto {
+  try {
+    $l = LeJson (Join-Path $Casa 'lanca.json'); $java = $(if ($l) { Join-Path (PastaJava $l) 'bin/javaw.exe' }); if (-not $l -or -not (Test-Path -LiteralPath $java)) { throw 'A instalação ficou pela metade. Clique em Conferir.' }
+    Diz 'Abrindo o jogo' 30; $c = ContaPronta
+    $i = New-Object Diagnostics.ProcessStartInfo; $i.FileName = $java; $i.Arguments = LinhaDoJogo $l $c (OndeJogar); $i.WorkingDirectory = PastaJogo; $i.UseShellExecute = $false
+    foreach ($v in 'JAVA_TOOL_OPTIONS', '_JAVA_OPTIONS', 'JDK_JAVA_OPTIONS') { $i.EnvironmentVariables.Remove($v) }
+    $x = [Diagnostics.Process]::Start($i); Diz 'Abrindo o jogo. A primeira vez demora mais.' 60
+    if ($x.WaitForExit(12000) -and $x.ExitCode -ne 0) { throw "O jogo fechou logo ao abrir (código $($x.ExitCode)). Veja logs/latest.log na pasta do jogo." }
+    Diz 'Bom jogo!' 100
+  } catch { Anota "jogar: $($_.Exception.Message)"; Diz $_.Exception.Message 0 } finally { $S.olha = $true; $S.fim = $true }
+}
+
 # quem jogava pelo Modrinth leva tudo: opcoes, mundos, mapas, mods extras. A pasta antiga nao e mexida.
 # jar e zip viram atalho de disco (hard link): nao ocupam espaco de novo, e trocar um nao muda o outro
 function TrazDoModrinth($de, $para) {
@@ -355,7 +526,10 @@ function Trabalha {
       if (-not (JogoInstalado)) { $S.jogo = @{ estado = 'instalar'; modrinth = [bool]((-not (Test-Path -LiteralPath $p)) -and (AchaInstancia (AchaModrinth))) } }
       else {
         $r = $(if ($m) { AtualizaJogo $p $m } else { @{ estado = 'semrede'; versao = "$((JarJojo (Join-Path $p 'mods')).versao)" } })
-        $r.pasta = $p; if ($r.estado -ne 'aberto' -and -not (AchaOficial)) { $r.estado = 'semlauncher' }; $S.jogo = $r
+        $r.pasta = $p
+        if (Direto) { if ($m -and $r.estado -ne 'aberto') { PoeMinecraft $m }; if ($r.estado -in 'pronto', 'maisnova', 'semrede' -and -not (TemConta)) { $r.estado = 'entrar' } }
+        elseif ($r.estado -ne 'aberto' -and -not (AchaOficial)) { $r.estado = 'semlauncher' }
+        $S.jogo = $r
       }
     } catch { Anota "ERRO jogo: $($_ | Out-String)"; $S.jogo = @{ estado = 'erro'; msg = $_.Exception.Message; pasta = $(if (JogoInstalado) { PastaJogo }) } }
     # servidor
@@ -371,6 +545,7 @@ function Trabalha {
     if (-not $m) { Diz 'Sem conexão. Dá para jogar com a versão que você tem.' 0 }
     elseif ($S.jogo.estado -eq 'erro' -or $S.srv.estado -eq 'erro') { Diz 'Algo falhou. Clique em Conferir de novo.' 0 }
     elseif ($S.jogo.mudou -or $S.srv.mudou) { Diz "Atualizado para a $($m.versao)" 100 }
+    elseif ($S.jogo.estado -eq 'semlauncher') { Diz 'Tudo pronto! Abra o seu launcher do Minecraft e escolha o perfil CobbleSpin.' 100 }
     elseif ($S.jogo.estado -eq 'pronto' -and $S.srv.estado -in 'pronto', 'nenhum') { Diz 'Tudo na versão mais nova' 100 }
     else { Diz 'Falta um passo seu' 100 }
   } catch { Anota "ERRO: $($_ | Out-String)"; Diz "Algo falhou: $($_.Exception.Message)" 0 } finally { $S.fim = $true }
@@ -384,12 +559,22 @@ function Instala {
     if (-not (Test-Path -LiteralPath $p)) { $i = AchaInstancia (AchaModrinth); if ($i) { TrazDoModrinth $i.pasta $p } }
     $r = AtualizaJogo $p $m; $r.pasta = $p
     if ($r.estado -eq 'aberto') { $S.jogo = $r; Diz 'Feche o jogo e clique em Conferir.' 0; return }
-    if (-not (AchaOficial) -and -not (InstalaOficial)) {
-      $r.estado = 'semlauncher'; $S.jogo = $r; Diz 'Falta o launcher do Minecraft. Abri a página dele: instale e clique em Conferir.' 100; return
+    if (Direto) { PoeMinecraft $m; if (-not (TemConta)) { $r.estado = 'entrar' } }
+    else {
+      $of = AchaOficial; if (-not $of) { $r.estado = 'semlauncher' }
+      try { PoePerfil $(if ($of) { $of } else { @{ perfis = 'launcher_profiles.json' } }) $m.jogo.fabric.id } catch { Anota "perfil: $($_.Exception.Message)" }  # o JOGAR tenta de novo
     }
     Remove-Item -Recurse -Force -LiteralPath $Baixando -ErrorAction SilentlyContinue
-    $S.jogo = $r; Diz 'Tudo instalado. Clique em JOGAR.' 100
+    $S.jogo = $r; Diz $(if ($r.estado -eq 'entrar') { 'Tudo instalado. Entre com a sua conta.' } elseif ($r.estado -eq 'semlauncher') { 'Tudo pronto! Abra o seu launcher do Minecraft e escolha o perfil CobbleSpin.' } else { 'Tudo instalado. Clique em JOGAR.' }) 100
   } catch { Anota "ERRO instalar: $($_ | Out-String)"; Diz "$($_.Exception.Message)" 0 } finally { $S.fim = $true }
+}
+
+# opcional: o launcher oficial, para quem ainda nao tem
+function PoeOficial {
+  try {
+    if (InstalaOficial) { $S.jogo.estado = 'pronto'; Diz 'Launcher do Minecraft instalado. Clique em JOGAR.' 100 }
+    else { Diz 'Abri a página do launcher do Minecraft. Instale e clique em Conferir.' 100 }
+  } catch { Anota "oficial: $($_.Exception.Message)"; Diz $_.Exception.Message 0 } finally { $S.fim = $true }
 }
 
 # --- fotos e noticias da tela de inicio
@@ -407,6 +592,7 @@ function BaixaVisual {
 
 # --- quem esta jogando: so o nome e o numero da conta ativa. As senhas e chaves da conta nao sao usadas nem guardadas
 function ContaOficial {
+  if (Direto) { $a = LeJson (Join-Path $Casa 'conta.json'); if ($a) { return , @([string]$a.id, [string]$a.nome) }; return }
   foreach ($n in 'launcher_accounts_microsoft_store.json', 'launcher_accounts.json') {
     $a = LeJson (Join-Path (PastaMinecraft) $n); if (-not $a -or -not $a.activeAccountLocalId -or -not $a.accounts) { continue }
     $x = $a.accounts.PSObject.Properties[[string]$a.activeAccountLocalId]
@@ -416,7 +602,7 @@ function ContaOficial {
 function LeConta {
   try {
     $l = @(); $c = ContaOficial
-    if ($c) { $l = @(, $c) } else { $mr = AchaModrinth; if ($mr) { $l = ConsultaSqlite $mr.db 'select uuid, username from minecraft_users where active = 1 limit 1' } }
+    if ($c) { $l = @(, $c) } elseif (-not (Direto)) { $mr = AchaModrinth; if ($mr) { $l = ConsultaSqlite $mr.db 'select uuid, username from minecraft_users where active = 1 limit 1' } }
     if (-not $l.Count) { return }
     $u = $l[0][0] -replace '-', ''; $pele = Join-Path $Casa "pele-$u.png"; $S.conta = @{ nome = $l[0][1]; pele = $(if (Test-Path -LiteralPath $pele) { $pele }) }
     if (-not (Test-Path -LiteralPath $pele) -or (Get-Item -LiteralPath $pele).LastWriteTime -lt (Get-Date).AddDays(-1)) {
@@ -477,7 +663,7 @@ function Vigia {
   while (-not $S.para) {
     try { Olha } catch { Anota "vigia: $($_.Exception.Message)" }
     if ($S.fim -and -not $S.visual) { try { BaixaVisual } catch { Anota "visual: $($_.Exception.Message)" } }
-    if ($S.fim -and -not $S.conta -and ($k -lt 3 -or $S.vivo.jogo)) { $k++; LeConta }
+    if ($S.fim -and -not $S.conta -and ($k -lt 3 -or $S.vivo.jogo -or (Direto))) { $k++; LeConta }
     foreach ($i in 1..25) { if ($S.para -or $S.olha) { $S.olha = $false; break }; Start-Sleep -Milliseconds 200 }
   }
 }
@@ -1438,6 +1624,7 @@ $MONOCRAFT_BOLD = 'AAEAAAASAQAABAAgRkZUTaqLBR0AAAEsAAAAHEdERUYG2AuPAAABSAAAACRHU
           </StackPanel>
           <TextBlock Text="Se algo falhar ao atualizar ou abrir o servidor, confira o registro de eventos." TextWrapping="Wrap" Foreground="{StaticResource Fraco}" FontSize="11" LineHeight="17" Margin="0,0,0,12"/>
           <Button x:Name="Registro" Style="{StaticResource Chip}" Tag="&#xE8A5;" Content="Abrir registro do launcher" HorizontalAlignment="Left"/>
+          <Button x:Name="SaiConta" Style="{StaticResource Chip}" Tag="&#xE77B;" Content="Sair da conta" HorizontalAlignment="Left" Margin="0,8,0,0" Visibility="Collapsed"/>
          </StackPanel>
          <StackPanel DockPanel.Dock="Bottom">
           <Border Height="1" Background="#1A3548" Margin="0,0,0,10"/>
@@ -1862,11 +2049,14 @@ function Pinta {
     'semrede' { $t = "Versão $v (sem conexão)."; $ok = $true; $bj = 'OFFLINE'; $bjF = '#21262E'; $bjB = '#4A5866'; $bjT = '#C4D2DC' }
     'aberto' { $t = "Aberto na $v. Feche para receber a $pub."; $b = 'Jogo aberto'; $ok = $false; $cor = '#F5C451'; $bj = 'ABERTO'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
     'instalar' { $t = $(if ($j.modrinth) { 'Um clique instala e traz tudo o que você tinha no Modrinth.' } else { 'Um clique instala tudo: jogo, mods e configurações.' }); $b = 'Instalar jogo'; $ok = [bool]$pub; $bj = 'INSTALAR'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
-    'semlauncher' { $t = 'Falta só o launcher do Minecraft, para entrar com a sua conta.'; $b = 'Instalar Minecraft'; $ok = [bool]$pub; $bj = 'FALTA 1'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
+    'entrar' { $t = 'Entre uma vez com a conta Microsoft que tem o Minecraft Java.'; $b = 'Entrar na conta'; $ok = $true; $bj = 'ENTRAR'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
+    'semlauncher' { $t = "Versão $v instalada. Não tem o launcher do Minecraft? O botão ao lado instala o oficial."; $b = 'Instalar Minecraft'; $ok = $true; $cor = '#4CE06F'; $bj = 'PRONTO'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
     default { $t = "Falhou: $($j.msg)"; $ok = [bool]$j.pasta; $cor = '#FF8A80'; $bj = 'ERRO'; $bjF = '#36181A'; $bjB = '#9E3E44'; $bjT = '#FFB3AD' }
   }
   if ($vi.jogo -and $j.estado -in 'pronto', 'maisnova', 'semrede') { $t = "Versão $v em execução."; $b = 'Jogo aberto'; $ok = $false; $cor = '#4CE06F'; $bj = 'JOGANDO'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
-  $ui.TxtJogo.Text = $t; $ui.TxtJogo.ToolTip = $t; Letreiro $ui.Jogar $b; $ui.Jogar.IsEnabled = $ok -and $fim
+  $ui.TxtJogo.Text = $t; $ui.TxtJogo.ToolTip = $t; Letreiro $ui.Jogar $b; $ui.Jogar.IsEnabled = ($ok -and $fim) -or $S.entrando
+  if ($S.entrando) { Letreiro $ui.Jogar 'Cancelar' }
+  $ui.SaiConta.Visibility = $(if ((Direto) -and $S.conta) { 'Visible' } else { 'Collapsed' }); $ui.SaiConta.IsEnabled = $fim
   SetaBadge $ui.BadgeJogo $ui.BadgeJogoT $ui.PtoJogo $bj $cor $bjF $bjB $bjT
   if ($S.conta) { $ui.ContaT.Text = $(if ($vi.jogo) { 'jogando' } else { 'fora do jogo' }); Ponto $ui.ContaP $(if ($vi.jogo) { '#4CE06F' } else { '#7EA2B5' }) }
 
@@ -2021,7 +2211,7 @@ function PintaConfig {
   $p = $S.srv.pasta; $c = LeConfig; $ui.CfgSrv.Visibility = $(if ($p) { 'Visible' } else { 'Collapsed' }); $ui.CfgEnd.Visibility = $(if ($p) { 'Collapsed' } else { 'Visible' })
   $ui.SrvPasta.Text = $(if ($p) { $p } else { 'Nenhum servidor neste PC.' }); $ui.AbrirSrv.IsEnabled = [bool]$p; $ui.End.Text = "$($c.endereco)"; $ui.Trocando.IsChecked = -not $c.fotoparada
   $tot = TotalRam
-  $ui.MemJogoTxt.Text = "Este PC tem $tot GB. No automático, o jogo usa até $(MemoriaAuto $tot) GB. Vale na próxima vez que você clicar em JOGAR, com o launcher do Minecraft fechado."
+  $ui.MemJogoTxt.Text = "Este PC tem $tot GB. No automático, o jogo usa até $(MemoriaAuto $tot) GB. Vale na próxima vez que você clicar em JOGAR, $(if (-not (Direto)) { 'com o launcher do Minecraft fechado' })".TrimEnd(', ') + '.'
   PintaMemoria $ui.MemJogo ([int]$c.memoriajogo) @(3, 4, 6, 8, 10, 12 | Where-Object { $_ -le $tot - 3 -or $_ -eq 3 }) 'Automático' { param($quem) $c = LeConfig; $c.memoriajogo = [int]$quem.DataContext; GravaConfig $c; $S.texto = 'Memória do jogo mudada.'; PintaConfig }
   if (-not $p) { return }
   $ui.MemTxt.Text = "Este PC tem $tot GB. O jogo também precisa de memória, então deixe sobrar. Vale na próxima vez que o servidor ligar."
@@ -2072,7 +2262,11 @@ $ui.Trocando.Add_Click({ $c = LeConfig; $c.fotoparada = -not $ui.Trocando.IsChec
 $ui.SalvaEnd.Add_Click({ $c = LeConfig; $c.endereco = $ui.End.Text.Trim(); GravaConfig $c; $S.olha = $true; $S.texto = $(if ($c.endereco) { 'Endereço salvo' } else { 'Endereço apagado' }) })
 function EnviaDoConsole { $t = $ui.Cmd.Text.Trim() -replace '^/', ''; if (-not $t -or -not $S.fim) { return }; if ($t -eq 'stop' -and -not (Pergunta 'Desligar o servidor? O mundo é salvo antes.')) { return }; $ui.Cmd.Text = ''; Comeca 'Comanda $arg' $t }
 $ui.EnviaCmd.Add_Click({ EnviaDoConsole }); $ui.Cmd.Add_KeyDown({ param($quem, $e) if ($e.Key -eq 'Return') { EnviaDoConsole } })
-$ui.Jogar.Add_Click({ Comeca $(if ($S.jogo.estado -in 'instalar', 'semlauncher') { 'Instala' } else { 'AbreJogo' }) })
+$ui.Jogar.Add_Click({
+    if ($S.entrando) { $S.cancela = $true; return }
+    Comeca $(if ($S.jogo.estado -eq 'instalar') { 'Instala' } elseif ($S.jogo.estado -eq 'semlauncher') { 'PoeOficial' } elseif (-not (Direto)) { 'AbreJogo' } elseif ($S.jogo.estado -eq 'entrar') { 'Entra' } else { 'AbreDireto' })
+  })
+$ui.SaiConta.Add_Click({ if (Pergunta 'Sair da sua conta neste launcher? Para jogar de novo, é só entrar outra vez.') { SaiDaConta; $ui.Conta.Visibility = 'Collapsed'; $script:contaVista = ''; $S.texto = 'Você saiu da conta.'; Pinta } })
 $ui.Ligar.Add_Click({
     try {
       if ($S.srv.estado -eq 'nenhum') { EscolhePasta; return }
@@ -2092,7 +2286,7 @@ $rel.Add_Tick({
       if ($S.reinicia) { $rel.Stop(); $S.para = $true; $trava.ReleaseMutex(); Start-Process -WindowStyle Hidden -FilePath (Get-Process -Id $PID).Path -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $Eu + '"'); $w.Close(); return }
       if ($S.visual -and -not $script:temVisual) { $script:temVisual = $true; PintaNoticias; TrocaFoto; if (-not (LeConfig).fotoparada) { $relFoto.Start() } }
       if ($S.conta -and "$($S.conta.nome)|$($S.conta.pele)" -ne $script:contaVista) { $script:contaVista = "$($S.conta.nome)|$($S.conta.pele)"; PintaConta }
-      $k = "$($S.fim)|$($S.jogo.estado)|$($S.srv.estado)|$($S.publicada)|$($S.vivo.hora.Ticks)|$($S.conta.nome)"
+      $k = "$($S.fim)|$($S.jogo.estado)|$($S.srv.estado)|$($S.publicada)|$($S.vivo.hora.Ticks)|$($S.conta.nome)|$($S.entrando)"
       if ($k -ne $script:pintado) { $script:pintado = $k; Pinta }
       # a aba Mods acompanha o fim da conferencia e o jogo abrindo ou fechando
       $km = "$($S.fim)|$($S.jogo.estado)|$($S.jogo.pasta)|$($S.publicada)|$([bool]$S.vivo.jogo)"
