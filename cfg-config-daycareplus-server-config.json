@@ -1,0 +1,37 @@
+{
+  "egg_production": {
+    "ticks_per_egg_attempt": 24000,
+    "success_rate_per_egg_attempt": 1.0,
+    "pasture_inventory_size": 4,
+    "max_pastures_per_player": 2,
+    "show_shiny_chance": true,
+    "allow_hoppers": false,
+    "apply_marks": false,
+    "produce_for_offline_players": true,
+    "disable_daycares_for_banned_players": false
+  },
+  "competitive_mode": {
+    "use_competitive_mode": false,
+    "allow_breeding_without_fertility": false,
+    "consume_held_items": true,
+    "eggs_inherit_fertility": true,
+    "max_fertility": 8,
+    "kill_infertile_parents": false
+  },
+  "shiny_chance": {
+    "use_event_trigger": true,
+    "standard_multiplier": 1.0,
+    "masuda_multiplier": 2.0,
+    "crystal_multiplier": 1.0,
+    "shiny_booster_rate": 0.05
+  },
+  "breeding_rules": {
+    "inherit_moves_from_both_parents": true,
+    "ticks_per_egg_cycle": 400,
+    "show_egg_tooltip": true,
+    "show_shiny_texture": true
+  },
+  "compatibility_features": {
+    "size_variation": false
+  }
+}
