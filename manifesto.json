@@ -6,8 +6,8 @@
  ],
  "programa": {
   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/atualizador.ps1",
-  "sha512": "a64ceec33b4d2ad6f86ee2b3c9d1412fe31a0046444c95be899811454c58bb78cbfa4c768089fe269dfde336ef6101cd05e2151a76943b5550eeedbaf2b529ee",
-  "tamanho": 1566232
+  "sha512": "d7eef0a180cab7e9d421a016850d8f8a8fea5ff6c2cb344972f673062953f3330fe019bb440ce100435de309e51ab4562c20842f5f281e8faf3a9e6f72874edf",
+  "tamanho": 1578104
  },
  "visual": {
   "fotos": [
@@ -87,7 +87,7 @@
   "noticias": [
    {
     "tipo": "NOVIDADE",
-    "texto": "Quem não tem conta original também entra no servidor: é só criar uma senha na primeira vez. Conta original continua entrando direto, e ninguém usa o nick dela. Dá pra ligar o Authenticator em /senha.",
+    "texto": "Sem conta original? Crie uma senha e entre. Authenticator em /senha.",
     "data": "2027-01-01",
     "imagem": {
      "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/foto-n-login.jpg",
@@ -97,7 +97,7 @@
    },
    {
     "tipo": "NOVIDADE",
-    "texto": "Quem chega agora não precisa mais do Modrinth: é só clicar em Instalar jogo que o launcher prepara tudo. Já joga pelo Modrinth? Continua igual, e dá pra trocar em Configurações.",
+    "texto": "Instalar ficou fácil: um clique e é só jogar.",
     "data": "2027-01-01",
     "imagem": {
      "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/foto-n-menu.jpg",
@@ -107,7 +107,7 @@
    },
    {
     "tipo": "NOVIDADE",
-    "texto": "Skin sem disco! Ganhou, já fica na sua conta: abra /skins e vista em quantos pokémon quiser. Skins antigas que tinham sumido voltaram, e dá pra vender ou leiloar direto pela Coleção.",
+    "texto": "Ganhou skin, é sua: sem disco. Vista em /skins.",
     "data": "2027-01-01",
     "imagem": {
      "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/foto-n-skins-conta.jpg",
