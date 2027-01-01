@@ -1,6 +1,12 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Quem não tem conta original também entra no servidor: é só criar uma senha na primeira vez. Conta original continua entrando direto, e ninguém usa o nick dela. Dá pra ligar o Authenticator em /senha.",
+  "data": "2027-01-01",
+  "imagem": "n-login.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Quem chega agora não precisa mais do Modrinth: é só clicar em Instalar jogo que o launcher prepara tudo. Já joga pelo Modrinth? Continua igual, e dá pra trocar em Configurações.",
   "data": "2027-01-01",
   "imagem": "n-menu.jpg"
