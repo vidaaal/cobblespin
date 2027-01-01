@@ -354,7 +354,11 @@ function PintaMemoria($grade, $agora, $opcoes, $autoTxt, $muda) {
 function PintaConfig {
   $p = $S.srv.pasta; $c = LeConfig; $ui.CfgSrv.Visibility = $(if ($p) { 'Visible' } else { 'Collapsed' }); $ui.CfgEnd.Visibility = $(if ($p) { 'Collapsed' } else { 'Visible' })
   $ui.SrvPasta.Text = $(if ($p) { $p } else { 'Nenhum servidor neste PC.' }); $ui.AbrirSrv.IsEnabled = [bool]$p; $ui.End.Text = "$($c.endereco)"; $ui.Trocando.IsChecked = -not $c.fotoparada
-  $meu = AbreCom; $ui.AbreComTxt.Text = $(if ($meu) { $meu } elseif ($S.jogo.modrinth) { 'Modrinth, direto no jogo.' } elseif (Direto) { 'Padrão: entra direto no jogo.' } else { 'Padrão: launcher oficial do Minecraft.' }); $ui.AbreComPadrao.IsEnabled = [bool]$meu -and $S.fim; $ui.AbreComEscolhe.IsEnabled = $S.fim
+  $meu = AbreCom; $of = $S.oficial; $sabe = $S.Contains('oficial')
+  $oficial = $(if (-not $sabe) { 'Procurando o launcher oficial do Minecraft...' } elseif ($of.exe) { "Launcher oficial do Minecraft:`n$($of.exe)" } elseif ($of) { 'Launcher oficial do Minecraft, versão da Microsoft Store.' } else { '' })
+  $ui.AbreComTxt.Text = $(if ($meu) { $meu } elseif ($S.jogo.modrinth) { 'Modrinth, direto no jogo.' } elseif (Direto) { 'Entra direto no jogo.' } elseif ($oficial) { $oficial } else { 'Não achei o launcher do Minecraft neste PC. Instale o oficial ou escolha o programa que você usa.' })
+  $ui.AbreComPadrao.Visibility = $(if ($meu) { 'Visible' } else { 'Collapsed' }); $ui.AbreComPadrao.IsEnabled = $S.fim; $ui.AbreComEscolhe.IsEnabled = $S.fim
+  $ui.AbreComInstala.Visibility = $(if ($sabe -and -not $of -and -not $meu -and -not $S.jogo.modrinth -and -not (Direto)) { 'Visible' } else { 'Collapsed' }); $ui.AbreComInstala.IsEnabled = $S.fim
   $ui.TrocaModo.Visibility = $(if ($S.temModrinth -and -not $meu) { 'Visible' } else { 'Collapsed' }); $ui.TrocaModo.Content = $(if ($c.semmodrinth) { 'Voltar ao Modrinth' } else { 'Usar sem o Modrinth' }); $ui.TrocaModo.IsEnabled = $S.fim
   $tot = TotalRam
   $ui.MemJogoTxt.Text = "Este PC tem $tot GB. No automático, o jogo usa até $(MemoriaAuto $tot) GB. Vale na próxima vez que você abrir o jogo, $(if (-not (Direto)) { 'com o launcher do Minecraft fechado' })".TrimEnd(', ') + '.'
@@ -403,12 +407,16 @@ function EscolhePasta {
   else { $S.texto = 'Essa pasta não tem um servidor instalado. Escolha a que tem "1 - Instalar" dentro.' }
 }
 function EscolheLauncher {
-  $d = New-Object Windows.Forms.OpenFileDialog; $d.Title = 'Escolha o programa do launcher que você usa'; $d.Filter = 'Programas (*.exe)|*.exe'
+  # comeca onde esta o launcher de agora; sem nenhum, na Area de Trabalho, porque o atalho tambem serve
+  $d = New-Object Windows.Forms.OpenFileDialog; $d.Title = 'Escolha o programa em que você clica para abrir o Minecraft'; $d.Filter = 'Programas e atalhos|*.exe;*.lnk'
+  $x = $(if (AbreCom) { AbreCom } else { $S.oficial.exe }); $d.InitialDirectory = $(if ($x) { Split-Path $x -Parent } else { [Environment]::GetFolderPath('Desktop') }); if ($x) { $d.FileName = Split-Path $x -Leaf }
   if ($d.ShowDialog() -ne 'OK') { return }
+  if ($d.FileName -notlike '*.exe') { $S.texto = 'Esse atalho não leva a um programa. Escolha o .exe.'; return }
+  if ($d.FileName -eq $S.oficial.exe) { $c = LeConfig; $c.abrecom = ''; GravaConfig $c; $S.texto = 'O JOGAR abre o launcher oficial.'; PintaConfig; Comeca 'Trabalha'; return }
   $c = LeConfig; $c.abrecom = $d.FileName; GravaConfig $c; $S.texto = "O JOGAR agora abre: $([IO.Path]::GetFileName($d.FileName))"; PintaConfig; Comeca 'Trabalha'
 }
 $ui.TrocaModo.Add_Click({ $c = LeConfig; $c.semmodrinth = -not $c.semmodrinth; GravaConfig $c; $S.texto = 'Mudando o jeito de abrir o jogo'; $S.jogo = @{ estado = 'conferindo' }; Comeca 'Trabalha' })
-$ui.AbreComEscolhe.Add_Click({ EscolheLauncher })
+$ui.AbreComEscolhe.Add_Click({ EscolheLauncher }); $ui.AbreComInstala.Add_Click({ Comeca 'PoeOficial' })
 $ui.AbreComPadrao.Add_Click({ $c = LeConfig; $c.abrecom = ''; GravaConfig $c; $S.texto = 'O JOGAR voltou ao padrão.'; PintaConfig; Comeca 'Trabalha' })
 function Abre($p) { if ($p -and (Test-Path -LiteralPath $p)) { Start-Process -FilePath 'explorer.exe' -ArgumentList ('"' + $p + '"') } else { $S.texto = 'Essa pasta não existe mais.' } }
 $ui.Trocar.Add_Click({ EscolhePasta }); $ui.Trocar2.Add_Click({ EscolhePasta }); $ui.AbrirSrv.Add_Click({ Abre $S.srv.pasta }); $ui.PastaJogo.Add_Click({ Abre $S.jogo.pasta }); $ui.PastaMods.Add_Click({ Abre (Join-Path $S.jogo.pasta 'mods') })
@@ -465,7 +473,7 @@ if ($Retrato) {
   $S.m = BuscaManifesto; $S.publicada = $S.m.versao; $ex = $S.m.versao; BaixaVisual; $anima = $false
   $S.jogo = @{ estado = 'pronto'; versao = $ex; pasta = 'C:\Exemplo\jogo' }; $S.srv = @{ estado = 'pronto'; versao = $ex; pasta = 'C:\Exemplo\Servidor-JoJo' }
   $S.vivo = @{ hora = Get-Date; servidor = $true; responde = $true; agora = 2; max = 6; ping = 1; ram = 3.1; teto = 4; log = "[12:00:00] [Server thread/INFO]: Exemplo de linha do servidor`n" * 30 }
-  $S.temModrinth = $true; $S.conta = @{ nome = 'Exemplo' }; $S.fim = $true; $S.texto = 'Tudo na versão mais nova'; $ui.Barra.Width = 1200; $ui.Status.Text = $S.texto
+  $S.oficial = AchaOficial; $S.temModrinth = $true; $S.conta = @{ nome = 'Exemplo' }; $S.fim = $true; $S.texto = 'Tudo na versão mais nova'; $ui.Barra.Width = 1200; $ui.Status.Text = $S.texto
   PintaConta; Pinta; PintaNoticias; TrocaFoto; if ($Aba -ne 'Inicio') { $ui["Aba$Aba"].IsChecked = $true }
 }
 [void]$w.ShowDialog()

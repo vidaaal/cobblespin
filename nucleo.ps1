@@ -130,7 +130,7 @@ function PastaMinecraft { return (Join-Path $env:APPDATA '.minecraft') }
 # dentro da .minecraft porque o launcher da loja grava la de verdade, e separada dos outros jogos da pessoa
 function PastaJogo { return (Join-Path (PastaMinecraft) 'cobblespin') }
 function AchaOficial {
-  foreach ($r in ${env:ProgramFiles(x86)}, $env:ProgramFiles) { if ($r) { $x = Join-Path $r 'Minecraft Launcher\MinecraftLauncher.exe'; if (Test-Path -LiteralPath $x) { return @{ abre = $x; perfis = 'launcher_profiles.json' } } } }
+  foreach ($r in ${env:ProgramFiles(x86)}, $env:ProgramFiles) { if ($r) { $x = Join-Path $r 'Minecraft Launcher\MinecraftLauncher.exe'; if (Test-Path -LiteralPath $x) { return @{ abre = $x; exe = $x; perfis = 'launcher_profiles.json' } } } }
   try {
     $a = Get-AppxPackage -Name 'Microsoft.4297127D64EC6' -ErrorAction Stop | Select-Object -First 1
     if ($a) {
@@ -536,7 +536,7 @@ function BuscaManifesto {
 function Trabalha {
   try {
     Diz 'Procurando versão nova' 0
-    $c = LeConfig; $m = $null; $semRede = ''
+    $c = LeConfig; $m = $null; $semRede = ''; $S.oficial = AchaOficial
     try { $m = BuscaManifesto } catch { $semRede = $_.Exception.Message; Anota $semRede }
     if ($m) {
       $S.publicada = $m.versao; $S.m = $m
@@ -601,7 +601,7 @@ function Instala {
 # opcional: o launcher oficial, para quem ainda nao tem
 function PoeOficial {
   try {
-    if (InstalaOficial) { $S.jogo.estado = 'pronto'; Diz 'Launcher do Minecraft instalado. Clique em JOGAR.' 100 }
+    if (InstalaOficial) { $S.oficial = AchaOficial; if ($S.jogo.estado -eq 'semlauncher') { $S.jogo.estado = 'pronto'; Diz 'Launcher do Minecraft instalado. Clique em JOGAR.' 100 } else { Diz 'Launcher do Minecraft instalado.' 100 } }
     else { Diz 'Instale pela página que abriu e clique em Conferir.' 100 }
   } catch { Anota "oficial: $($_.Exception.Message)"; Diz $_.Exception.Message 0 } finally { $S.fim = $true }
 }

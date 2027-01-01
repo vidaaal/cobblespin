@@ -782,11 +782,13 @@
        <DockPanel>
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
          <Button x:Name="TrocaModo" Style="{StaticResource Chip}" Tag="&#xE8AB;" Content="Usar sem o Modrinth" Margin="0,0,8,0" Visibility="Collapsed"/>
-         <Button x:Name="AbreComEscolhe" Style="{StaticResource Chip}" Tag="&#xF12B;" Content="Escolher launcher" Margin="0,0,8,0"/>
-         <Button x:Name="AbreComPadrao" Style="{StaticResource Chip}" Tag="&#xE777;" Content="Usar o padrão"/>
+         <Button x:Name="AbreComEscolhe" Style="{StaticResource Chip}" Tag="&#xF12B;" Content="Escolher programa"/>
+         <Button x:Name="AbreComPadrao" Style="{StaticResource Chip}" Tag="&#xE777;" Content="Usar o padrão" Margin="8,0,0,0" Visibility="Collapsed"/>
+         <Button x:Name="AbreComInstala" Style="{StaticResource ChipVerde}" Tag="&#xE896;" Content="Instalar o oficial" Margin="8,0,0,0" Visibility="Collapsed"/>
         </StackPanel>
         <StackPanel VerticalAlignment="Center">
          <TextBlock Text="Abrir o jogo com" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="12.5" Foreground="#F2FAFF"/>
+         <TextBlock Text="É o programa que o JOGAR abre, o mesmo em que você clica para jogar Minecraft." TextWrapping="Wrap" Foreground="{StaticResource Fraco}" FontSize="11" LineHeight="17" Margin="0,4,0,2"/>
          <TextBlock x:Name="AbreComTxt" TextWrapping="Wrap" Foreground="#A9D2E3" FontSize="11" Margin="0,4,0,0"/>
         </StackPanel>
        </DockPanel>
