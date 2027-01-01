@@ -2,7 +2,7 @@
 """Monta os arquivos de uma versao do CobbleSpin para o atualizador.
 uso: monta.py <CobbleSpin-X.mrpack> <CobbleSpin-Servidor-X.zip> <pasta de saida> [nota ...]
 As notas aparecem na janela, uma por linha. FONTE muda o endereco (testes)."""
-import sys,os,json,zipfile,hashlib,base64,io,urllib.parse
+import sys,os,json,zipfile,hashlib,base64,io,urllib.parse,urllib.request
 A=os.path.dirname(os.path.abspath(__file__)); mr,kz,out,*notas=sys.argv[1:]; os.makedirs(out,exist_ok=True)
 sha=lambda b:hashlib.sha512(b).hexdigest()
 Z=zipfile.ZipFile(mr); I=json.loads(Z.read('modrinth.index.json')); V=I['versionId']
@@ -10,6 +10,10 @@ F=os.environ.get('FONTE',f'https://raw.githubusercontent.com/vidaaal/cobblespin/
 def poe(nome,b):
     open(os.path.join(out,nome),'wb').write(b); return {'url':f'{F}/{urllib.parse.quote(nome)}','sha512':sha(b),'tamanho':len(b)}
 arq=[{'caminho':f['path'],'sha512':f['hashes']['sha512'],'tamanho':f['fileSize'],'url':f['downloads'][0],'opcional':f['env']['server']=='unsupported','modo':'sempre'} for f in I['files']]
+# a versao que o launcher oficial do Minecraft abre: Fabric por cima do Minecraft, como o instalador do Fabric escreve
+mc,fl=I['dependencies']['minecraft'],I['dependencies']['fabric-loader']
+pf=json.load(urllib.request.urlopen(f'https://meta.fabricmc.net/v2/versions/loader/{mc}/{fl}/profile/json')); pf['time']=pf['releaseTime']='2026-01-01T00:00:00+0000'
+assert pf['inheritsFrom']==mc; fabric={'id':pf['id'],**poe('fabric.json',json.dumps(pf,indent=1).encode())}
 jar=None
 for n in Z.namelist():
     if not n.startswith('overrides/') or n.endswith('/'): continue
@@ -47,6 +51,6 @@ vis={'fotos':[{'lugar':x['lugar'],**foto(x['arquivo'])} for x in json.loads(L('f
 prog=poe('atualizador.ps1',b'\xef\xbb\xbf'+p.replace('\r\n','\n').replace('\n','\r\n').encode())
 poe('Instalar CobbleSpin.bat'.replace(' ','-'),open(f'{A}/Instalar CobbleSpin.bat').read().replace('\n','\r\n').encode())
 m={'formato':1,'versao':V,'notas':notas,'programa':prog,'visual':vis,
- 'jogo':{'loader':I['dependencies']['fabric-loader']+'+'+I['dependencies']['minecraft'],'loader_antigo':'0.20.1+1.21.1','mrpack':poe('CobbleSpin.mrpack',open(mr,'rb').read()),'arquivos':arq},
+ 'jogo':{'loader':I['dependencies']['fabric-loader']+'+'+I['dependencies']['minecraft'],'loader_antigo':'0.20.1+1.21.1','fabric':fabric,'mrpack':poe('CobbleSpin.mrpack',open(mr,'rb').read()),'arquivos':arq},
  'servidor':{'kit':{'caminho':'servidor-kit.zip',**kit},'mod':jar},'antigos':sorted(ant)}
 poe('manifesto.json',json.dumps(m,indent=1,ensure_ascii=False).encode()); print(V,os.listdir(out))

@@ -763,8 +763,22 @@
        <Rectangle Width="6" Height="18" Fill="#F5C451" Margin="0,0,10,0" VerticalAlignment="Center"/>
        <TextBlock Style="{StaticResource Cab}" Text="Configurações" VerticalAlignment="Center"/>
       </StackPanel>
-      <TextBlock Text="Ajuste o servidor local, a aparência e os arquivos do launcher." Foreground="{StaticResource Fraco}" FontSize="11.5" Margin="16,4,0,0"/>
+      <TextBlock Text="Ajuste o jogo, o servidor, a aparência e os arquivos do launcher." Foreground="{StaticResource Fraco}" FontSize="11.5" Margin="16,4,0,0"/>
      </StackPanel>
+
+     <!-- Jogo: memoria -->
+     <Border Style="{StaticResource CardPainel}" Margin="0,0,0,12">
+      <StackPanel>
+       <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+        <Border Width="28" Height="28" CornerRadius="7" Background="#2B2412" BorderBrush="#F5C451" BorderThickness="1" Margin="0,0,10,0">
+         <TextBlock Text="&#xE7FC;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="#FFDA63" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <TextBlock Text="MEMÓRIA DO JOGO" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="13.5" Foreground="#F2FAFF" VerticalAlignment="Center"/>
+       </StackPanel>
+       <TextBlock x:Name="MemJogoTxt" TextWrapping="Wrap" Foreground="{StaticResource Fraco}" FontSize="11" LineHeight="17" Margin="0,0,0,10"/>
+       <UniformGrid x:Name="MemJogo" Columns="7" Margin="0,0,-7,-7"/>
+      </StackPanel>
+     </Border>
 
      <!-- Grade de 2 colunas equilibradas e alinhadas na base -->
      <Grid>

@@ -135,12 +135,13 @@ function PintaConta {
 }
 
 function CriaAtalho {
-  $c = LeConfig; if ($c.atalho) { return }
+  $c = LeConfig; if ($c.atalho -and (Test-Path -LiteralPath (Join-Path $Casa 'icone.png'))) { return }; $novo = -not $c.atalho
   try {
-    $png = DeBase64 $ICONE; $ico = Join-Path $Casa 'cobblespin.ico'
+    $png = DeBase64 $ICONE; [IO.File]::WriteAllBytes((Join-Path $Casa 'icone.png'), $png); $ico = Join-Path $Casa 'cobblespin.ico'
     $b = New-Object IO.MemoryStream; $e = New-Object IO.BinaryWriter $b
     $e.Write([uint16]0); $e.Write([uint16]1); $e.Write([uint16]1); $e.Write([byte]0); $e.Write([byte]0); $e.Write([byte]0); $e.Write([byte]0); $e.Write([uint16]1); $e.Write([uint16]32); $e.Write([uint32]$png.Length); $e.Write([uint32]22); $e.Write($png); $e.Flush()
     [IO.File]::WriteAllBytes($ico, $b.ToArray())
+    if (-not $novo) { return }  # quem apagou o atalho de proposito continua sem ele
     $a = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'CobbleSpin.lnk'))
     $a.TargetPath = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
     $a.Arguments = '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $Eu + '"'
@@ -191,9 +192,9 @@ function Pinta {
     'maisnova' { $t = "Versão $v (mais nova). Não mexi."; $ok = $true; $cor = '#4CE06F'; $bj = 'ATUAL'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
     'semrede' { $t = "Versão $v (sem conexão)."; $ok = $true; $bj = 'OFFLINE'; $bjF = '#21262E'; $bjB = '#4A5866'; $bjT = '#C4D2DC' }
     'aberto' { $t = "Aberto na $v. Feche para receber a $pub."; $b = 'Jogo aberto'; $ok = $false; $cor = '#F5C451'; $bj = 'ABERTO'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
-    'semmodrinth' { $t = 'Falta o Modrinth App. Instale, entre com a sua conta e volte aqui.'; $b = 'Baixar Modrinth'; $ok = $true; $bj = 'MODRINTH'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
-    'reimportar' { $t = 'Precisa instalar no Modrinth desta vez.'; $b = 'Instalar jogo'; $ok = [bool]$pub; $bj = 'INSTALAR'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
-    default { $t = "Falhou: $($j.msg)"; $ok = [bool]$j.id; $cor = '#FF8A80'; $bj = 'ERRO'; $bjF = '#36181A'; $bjB = '#9E3E44'; $bjT = '#FFB3AD' }
+    'instalar' { $t = $(if ($j.modrinth) { 'Um clique instala e traz tudo o que você tinha no Modrinth.' } else { 'Um clique instala tudo: jogo, mods e configurações.' }); $b = 'Instalar jogo'; $ok = [bool]$pub; $bj = 'INSTALAR'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
+    'semlauncher' { $t = 'Falta só o launcher do Minecraft, para entrar com a sua conta.'; $b = 'Instalar Minecraft'; $ok = [bool]$pub; $bj = 'FALTA 1'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
+    default { $t = "Falhou: $($j.msg)"; $ok = [bool]$j.pasta; $cor = '#FF8A80'; $bj = 'ERRO'; $bjF = '#36181A'; $bjB = '#9E3E44'; $bjT = '#FFB3AD' }
   }
   if ($vi.jogo -and $j.estado -in 'pronto', 'maisnova', 'semrede') { $t = "Versão $v em execução."; $b = 'Jogo aberto'; $ok = $false; $cor = '#4CE06F'; $bj = 'JOGANDO'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
   $ui.TxtJogo.Text = $t; $ui.TxtJogo.ToolTip = $t; Letreiro $ui.Jogar $b; $ui.Jogar.IsEnabled = $ok -and $fim
@@ -331,26 +332,31 @@ function PintaMods {
     $ui.ListaModsChips.Visibility = 'Collapsed'
   }
 }
-function PintaConfig {
-  $p = $S.srv.pasta; $c = LeConfig; $ui.CfgSrv.Visibility = $(if ($p) { 'Visible' } else { 'Collapsed' }); $ui.CfgEnd.Visibility = $(if ($p) { 'Collapsed' } else { 'Visible' })
-  $ui.SrvPasta.Text = $(if ($p) { $p } else { 'Nenhum servidor neste PC.' }); $ui.AbrirSrv.IsEnabled = [bool]$p; $ui.End.Text = "$($c.endereco)"; $ui.Trocando.IsChecked = -not $c.fotoparada
-  if (-not $p) { return }
-  $tot = 16; try { $tot = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB) } catch { }
-  $agora = LeMemoria $p; $ui.MemTxt.Text = "Este PC tem $tot GB. O jogo também precisa de memória, então deixe sobrar. Vale na próxima vez que o servidor ligar. A memória do jogo se muda no Modrinth."
-  $ui.MemOp.Children.Clear()
-  foreach ($g in @(0) + @(3, 4, 6, 8, 10, 12 | Where-Object { $_ -le $tot - 6 -or $_ -eq 3 })) {
+function PintaMemoria($grade, $agora, $opcoes, $autoTxt, $muda) {
+  $grade.Children.Clear()
+  foreach ($g in @(0) + @($opcoes)) {
     $ativo = ($g -eq $agora)
     $b = New-Object Windows.Controls.Button
     $b.Style = $w.FindResource($(if ($ativo) { 'ChipVerde' } else { 'Chip' }))
     $b.Tag = [string][char]$(if ($ativo) { 0xE73E } else { 0xE950 })
-    $b.Content = $(if ($g) { "$g GB" } else { 'Automático' })
+    $b.Content = $(if ($g) { "$g GB" } else { $autoTxt })
     $b.DataContext = $g
     $b.Margin = '0,0,7,7'
     $b.Padding = '8,0'
     if ($ativo) { $b.FontWeight = 'SemiBold' }
-    $b.Add_Click({ param($quem) try { GravaMemoria $S.srv.pasta ([int]$quem.DataContext); $S.texto = $(if ($S.vivo.servidor) { 'Memória mudada. Reinicie o servidor para valer.' } else { 'Memória do servidor mudada.' }) } catch { $S.texto = "Não consegui mudar: $($_.Exception.Message)" }; PintaConfig })
-    [void]$ui.MemOp.Children.Add($b)
+    $b.Add_Click($muda)
+    [void]$grade.Children.Add($b)
   }
+}
+function PintaConfig {
+  $p = $S.srv.pasta; $c = LeConfig; $ui.CfgSrv.Visibility = $(if ($p) { 'Visible' } else { 'Collapsed' }); $ui.CfgEnd.Visibility = $(if ($p) { 'Collapsed' } else { 'Visible' })
+  $ui.SrvPasta.Text = $(if ($p) { $p } else { 'Nenhum servidor neste PC.' }); $ui.AbrirSrv.IsEnabled = [bool]$p; $ui.End.Text = "$($c.endereco)"; $ui.Trocando.IsChecked = -not $c.fotoparada
+  $tot = TotalRam
+  $ui.MemJogoTxt.Text = "Este PC tem $tot GB. No automático, o jogo usa até $(MemoriaAuto $tot) GB. Vale na próxima vez que você clicar em JOGAR, com o launcher do Minecraft fechado."
+  PintaMemoria $ui.MemJogo ([int]$c.memoriajogo) @(3, 4, 6, 8, 10, 12 | Where-Object { $_ -le $tot - 3 -or $_ -eq 3 }) 'Automático' { param($quem) $c = LeConfig; $c.memoriajogo = [int]$quem.DataContext; GravaConfig $c; $S.texto = 'Memória do jogo mudada.'; PintaConfig }
+  if (-not $p) { return }
+  $ui.MemTxt.Text = "Este PC tem $tot GB. O jogo também precisa de memória, então deixe sobrar. Vale na próxima vez que o servidor ligar."
+  PintaMemoria $ui.MemOp (LeMemoria $p) @(3, 4, 6, 8, 10, 12 | Where-Object { $_ -le $tot - 6 -or $_ -eq 3 }) 'Automático' { param($quem) try { GravaMemoria $S.srv.pasta ([int]$quem.DataContext); $S.texto = $(if ($S.vivo.servidor) { 'Memória mudada. Reinicie o servidor para valer.' } else { 'Memória do servidor mudada.' }) } catch { $S.texto = "Não consegui mudar: $($_.Exception.Message)" }; PintaConfig }
 }
 function MostraAba($a) {
   foreach ($p in 'Inicio', 'Mods', 'Config', 'Console') {
@@ -397,18 +403,7 @@ $ui.Trocando.Add_Click({ $c = LeConfig; $c.fotoparada = -not $ui.Trocando.IsChec
 $ui.SalvaEnd.Add_Click({ $c = LeConfig; $c.endereco = $ui.End.Text.Trim(); GravaConfig $c; $S.olha = $true; $S.texto = $(if ($c.endereco) { 'Endereço salvo' } else { 'Endereço apagado' }) })
 function EnviaDoConsole { $t = $ui.Cmd.Text.Trim() -replace '^/', ''; if (-not $t -or -not $S.fim) { return }; if ($t -eq 'stop' -and -not (Pergunta 'Desligar o servidor? O mundo é salvo antes.')) { return }; $ui.Cmd.Text = ''; Comeca 'Comanda $arg' $t }
 $ui.EnviaCmd.Add_Click({ EnviaDoConsole }); $ui.Cmd.Add_KeyDown({ param($quem, $e) if ($e.Key -eq 'Return') { EnviaDoConsole } })
-$ui.Jogar.Add_Click({
-    try {
-      if ($S.jogo.estado -eq 'semmodrinth') { Start-Process 'https://modrinth.com/app'; return }
-      if ($S.jogo.estado -eq 'reimportar') { Comeca 'Importa'; return }
-      if ($S.jogo.id) {
-        $u = 'modrinth://launch/instance/' + [Uri]::EscapeDataString($S.jogo.id); $onde = ''
-        if ($S.vivo.responde) { $onde = $(if ($S.srv.pasta) { $pt = PortaLocal $S.srv.pasta; if ($pt -eq 25565) { 'localhost' } else { "localhost:$pt" } } else { (LeConfig).endereco }) }
-        if ($onde) { $u += '?server=' + [Uri]::EscapeDataString($onde) }
-        Start-Process $u; $S.texto = $(if ($onde) { 'Abrindo o jogo. No menu, clique em JOGAR' } else { 'Abrindo o jogo pelo Modrinth' })
-      } else { Start-Process -FilePath (AchaProgramaModrinth); $S.texto = 'No Modrinth, abra o CobbleSpin e clique em Play' }
-    } catch { Anota "jogar: $($_.Exception.Message)"; $S.texto = "Não consegui abrir o Modrinth: $($_.Exception.Message)" }
-  })
+$ui.Jogar.Add_Click({ Comeca $(if ($S.jogo.estado -in 'instalar', 'semlauncher') { 'Instala' } else { 'AbreJogo' }) })
 $ui.Ligar.Add_Click({
     try {
       if ($S.srv.estado -eq 'nenhum') { EscolhePasta; return }

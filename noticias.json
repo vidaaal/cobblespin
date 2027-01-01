@@ -1,6 +1,12 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Não precisa mais do Modrinth! Clique em Instalar jogo e o launcher prepara tudo, trazendo suas configurações e mundos. Depois é só JOGAR e entrar pelo launcher oficial do Minecraft.",
+  "data": "2027-01-01",
+  "imagem": "n-menu.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Skin sem disco! Ganhou, já fica na sua conta: abra /skins e vista em quantos pokémon quiser. Skins antigas que tinham sumido voltaram, e dá pra vender ou leiloar direto pela Coleção.",
   "data": "2027-01-01",
   "imagem": "n-skins-conta.jpg"
