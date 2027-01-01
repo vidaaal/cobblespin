@@ -1137,14 +1137,34 @@
   <Border x:Name="Programas" Grid.RowSpan="9" Background="#D9050B12" Visibility="Collapsed">
    <Border Style="{StaticResource CardPainel}" Width="520" Height="520" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="26,22">
     <DockPanel>
-     <TextBlock DockPanel.Dock="Top" Text="Com qual programa você abre o Minecraft?" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="18" Foreground="#F2FAFF"/>
-     <TextBox x:Name="ProgBusca" DockPanel.Dock="Top" Style="{StaticResource Campo}" Padding="10,0" Height="36" VerticalContentAlignment="Center" AutomationProperties.Name="Buscar programa" ToolTip="Digite para buscar"/>
+     <TextBlock DockPanel.Dock="Top" Margin="0,0,0,12" Text="Qual programa você usa?" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="18" Foreground="#F2FAFF"/>
+     <Grid DockPanel.Dock="Top">
+      <TextBox x:Name="ProgBusca" Style="{StaticResource Campo}" Padding="10,0" Height="36" VerticalContentAlignment="Center" AutomationProperties.Name="Buscar programa"/>
+      <TextBlock x:Name="ProgDica" Text="Buscar" Foreground="{StaticResource Apagado}" FontSize="12" Margin="13,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+     </Grid>
      <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
       <Button x:Name="ProgFecha" DockPanel.Dock="Right" Style="{StaticResource Chip}" Tag="&#xE711;" Content="Cancelar"/>
       <Button x:Name="ProgArquivo" Style="{StaticResource Chip}" Tag="&#xE8B7;" Content="Não está na lista" HorizontalAlignment="Left"/>
      </DockPanel>
      <Grid Margin="0,10,0,0">
-      <ListBox x:Name="ProgLista" Background="#060D14" BorderBrush="#214256" BorderThickness="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Programas do PC"/>
+      <ListBox x:Name="ProgLista" Background="#060D14" BorderBrush="#214256" BorderThickness="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Programas do PC">
+       <ListBox.ItemContainerStyle>
+        <Style TargetType="ListBoxItem">
+         <Setter Property="Template">
+          <Setter.Value>
+           <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="bd" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+            <ControlTemplate.Triggers>
+             <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="#14303F"/></Trigger>
+             <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="bd" Property="Background" Value="#14303F"/></Trigger>
+             <Trigger Property="IsSelected" Value="True"><Setter TargetName="bd" Property="Background" Value="#1B4A4C"/></Trigger>
+            </ControlTemplate.Triggers>
+           </ControlTemplate>
+          </Setter.Value>
+         </Setter>
+        </Style>
+       </ListBox.ItemContainerStyle>
+      </ListBox>
       <TextBlock x:Name="ProgVazio" Text="Nada encontrado." Foreground="{StaticResource Apagado}" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
      </Grid>
     </DockPanel>

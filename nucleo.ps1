@@ -231,9 +231,9 @@ function Programas {
       foreach ($x in Get-ChildItem -LiteralPath $d -Recurse -Filter '*.lnk' -ErrorAction SilentlyContinue) {
         try {
           $a = $w.CreateShortcut($x.FullName); $alvo = [string]$a.TargetPath; $arg = [string]$a.Arguments
-          if ($alvo -notmatch '\.(exe|jar)$' -or $x.BaseName -match '^(desinstalar|uninstall)' -or -not (Test-Path -LiteralPath $alvo -PathType Leaf)) { continue }
+          if ($alvo -notmatch '\.(exe|jar)$' -or $x.BaseName -match '^(desinstalar|uninstall)' -or $arg -match 'atualizador\.ps1' -or -not (Test-Path -LiteralPath $alvo -PathType Leaf)) { continue }
           # atalho com opcoes, ou que abre um .jar, so funciona inteiro
-          $k = "$alvo|$arg".ToLower(); if (-not $l[$k]) { $l[$k] = [pscustomobject]@{ nome = $x.BaseName; alvo = $alvo; abre = $(if ($arg -or $alvo -like '*.jar') { $x.FullName } else { $alvo }) } }
+          $k = $x.BaseName.ToLower(); if (-not $l[$k]) { $l[$k] = [pscustomobject]@{ nome = $x.BaseName; alvo = $alvo; abre = $(if ($arg -or $alvo -like '*.jar') { $x.FullName } else { $alvo }) } }
         } catch { }
       }
     }
