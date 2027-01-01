@@ -4,8 +4,8 @@
  "notas": [],
  "programa": {
   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/atualizador.ps1",
-  "sha512": "6976870e5bbf916ce49d10e6904ffd5e83a48c479b7f7d7f1f294ccd40c45671a3a7d3267c661a1bfa9630a3559abcabc8a5dc33504d8d3cbf45ea6b46b79ece",
-  "tamanho": 1559046
+  "sha512": "329c2677e42aa3058ed3ef5ac4fd2e3596a26fd0caf0a8103ba02d2efe0a5365e1b99d65df134b9ca07c20bbace3909e885c79ab6c24928593dd07006f25d0d3",
+  "tamanho": 1561342
  },
  "visual": {
   "fotos": [
@@ -85,7 +85,7 @@
   "noticias": [
    {
     "tipo": "NOVIDADE",
-    "texto": "Não precisa mais do Modrinth! Clique em Instalar jogo e o launcher prepara tudo, trazendo suas configurações e mundos. Depois é só JOGAR e entrar pelo launcher oficial do Minecraft.",
+    "texto": "Quem chega agora não precisa mais do Modrinth: é só clicar em Instalar jogo que o launcher prepara tudo. Já joga pelo Modrinth? Continua igual, e dá pra trocar em Configurações.",
     "data": "2027-01-01",
     "imagem": {
      "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/foto-n-menu.jpg",
