@@ -194,13 +194,21 @@ function PoePerfil($of, $versaoId) {
     [IO.File]::WriteAllText("$f.novo", ($o | ConvertTo-Json -Depth 30), (New-Object Text.UTF8Encoding $false)); Move-Item -Force -LiteralPath "$f.novo" -Destination $f
   }
 }
+# o programa que a pessoa escolheu em Configuracoes, "Abrir o jogo com"; vazio e o padrao
+function AbreCom { $p = [string](LeConfig).abrecom; if ($p -and (Test-Path -LiteralPath $p -PathType Leaf)) { return $p }; return '' }
 function AbreJogo {
   try {
-    $of = AchaOficial; if (-not $of) { throw 'Não achei o launcher do Minecraft. Clique em Conferir.' }
+    $meu = AbreCom; $of = $(if ($meu) { @{ abre = $meu; perfis = 'launcher_profiles.json' } } else { AchaOficial }); if (-not $of) { throw 'Não achei o launcher do Minecraft. Clique em Conferir.' }
     $e = LeJson (Join-Path (PastaJogo) 'cobblespin.json'); if (-not $e -or -not $e.perfil) { throw 'A instalação ficou pela metade. Clique em Conferir.' }
-    PoePerfil $of $e.perfil
-    Start-Process $of.abre
-    Diz 'No launcher do Minecraft, com o CobbleSpin escolhido, clique em JOGAR' 100
+    if ($meu) {
+      try { PoePerfil $of $e.perfil } catch { Anota "perfil: $($_.Exception.Message)" }
+      Start-Process -FilePath $meu -WorkingDirectory (Split-Path $meu -Parent)
+      Diz 'No launcher que abriu, escolha o perfil CobbleSpin' 100
+    } else {
+      PoePerfil $of $e.perfil
+      Start-Process $of.abre
+      Diz 'No launcher do Minecraft, com o CobbleSpin escolhido, clique em JOGAR' 100
+    }
   } catch { Anota "jogar: $($_ | Out-String)"; Diz $_.Exception.Message 0 } finally { $S.fim = $true }
 }
 
@@ -527,8 +535,8 @@ function Trabalha {
       else {
         $r = $(if ($m) { AtualizaJogo $p $m } else { @{ estado = 'semrede'; versao = "$((JarJojo (Join-Path $p 'mods')).versao)" } })
         $r.pasta = $p
-        if (Direto) { if ($m -and $r.estado -ne 'aberto') { PoeMinecraft $m }; if ($r.estado -in 'pronto', 'maisnova', 'semrede' -and -not (TemConta)) { $r.estado = 'entrar' } }
-        elseif ($r.estado -ne 'aberto' -and -not (AchaOficial)) { $r.estado = 'semlauncher' }
+        if (Direto) { if ($m -and $r.estado -ne 'aberto') { PoeMinecraft $m }; if ($r.estado -in 'pronto', 'maisnova', 'semrede' -and -not (AbreCom) -and -not (TemConta)) { $r.estado = 'entrar' } }
+        elseif ($r.estado -ne 'aberto' -and -not (AbreCom) -and -not (AchaOficial)) { $r.estado = 'semlauncher' }
         $S.jogo = $r
       }
     } catch { Anota "ERRO jogo: $($_ | Out-String)"; $S.jogo = @{ estado = 'erro'; msg = $_.Exception.Message; pasta = $(if (JogoInstalado) { PastaJogo }) } }
@@ -559,9 +567,9 @@ function Instala {
     if (-not (Test-Path -LiteralPath $p)) { $i = AchaInstancia (AchaModrinth); if ($i) { TrazDoModrinth $i.pasta $p } }
     $r = AtualizaJogo $p $m; $r.pasta = $p
     if ($r.estado -eq 'aberto') { $S.jogo = $r; Diz 'Feche o jogo e clique em Conferir.' 0; return }
-    if (Direto) { PoeMinecraft $m; if (-not (TemConta)) { $r.estado = 'entrar' } }
+    if (Direto) { PoeMinecraft $m; if (-not (AbreCom) -and -not (TemConta)) { $r.estado = 'entrar' } }
     else {
-      $of = AchaOficial; if (-not $of) { $r.estado = 'semlauncher' }
+      $of = AchaOficial; if (-not $of -and -not (AbreCom)) { $r.estado = 'semlauncher' }
       try { PoePerfil $(if ($of) { $of } else { @{ perfis = 'launcher_profiles.json' } }) $m.jogo.fabric.id } catch { Anota "perfil: $($_.Exception.Message)" }  # o JOGAR tenta de novo
     }
     Remove-Item -Recurse -Force -LiteralPath $Baixando -ErrorAction SilentlyContinue
@@ -1524,17 +1532,29 @@ $MONOCRAFT_BOLD = 'AAEAAAASAQAABAAgRkZUTaqLBR0AAAEsAAAAHEdERUYG2AuPAAABSAAAACRHU
       <TextBlock Text="Ajuste o jogo, o servidor, a aparência e os arquivos do launcher." Foreground="{StaticResource Fraco}" FontSize="11.5" Margin="16,4,0,0"/>
      </StackPanel>
 
-     <!-- Jogo: memoria -->
+     <!-- Jogo: memoria e programa que abre -->
      <Border Style="{StaticResource CardPainel}" Margin="0,0,0,12">
       <StackPanel>
        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
         <Border Width="28" Height="28" CornerRadius="7" Background="#2B2412" BorderBrush="#F5C451" BorderThickness="1" Margin="0,0,10,0">
          <TextBlock Text="&#xE7FC;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="#FFDA63" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Border>
-        <TextBlock Text="MEMÓRIA DO JOGO" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="13.5" Foreground="#F2FAFF" VerticalAlignment="Center"/>
+        <TextBlock Text="JOGO" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="13.5" Foreground="#F2FAFF" VerticalAlignment="Center"/>
        </StackPanel>
-       <TextBlock x:Name="MemJogoTxt" TextWrapping="Wrap" Foreground="{StaticResource Fraco}" FontSize="11" LineHeight="17" Margin="0,0,0,10"/>
+       <TextBlock Text="Memória do jogo" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="12.5" Foreground="#F2FAFF"/>
+       <TextBlock x:Name="MemJogoTxt" TextWrapping="Wrap" Foreground="{StaticResource Fraco}" FontSize="11" LineHeight="17" Margin="0,4,0,10"/>
        <UniformGrid x:Name="MemJogo" Columns="7" Margin="0,0,-7,-7"/>
+       <Border Height="1" Background="#1A3548" Margin="0,14,0,12"/>
+       <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+         <Button x:Name="AbreComEscolhe" Style="{StaticResource Chip}" Tag="&#xF12B;" Content="Escolher launcher" Margin="0,0,8,0"/>
+         <Button x:Name="AbreComPadrao" Style="{StaticResource Chip}" Tag="&#xE777;" Content="Usar o padrão"/>
+        </StackPanel>
+        <StackPanel VerticalAlignment="Center">
+         <TextBlock Text="Abrir o jogo com" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="12.5" Foreground="#F2FAFF"/>
+         <TextBlock x:Name="AbreComTxt" TextWrapping="Wrap" Foreground="#A9D2E3" FontSize="11" Margin="0,4,0,0"/>
+        </StackPanel>
+       </DockPanel>
       </StackPanel>
      </Border>
 
@@ -2210,6 +2230,7 @@ function PintaMemoria($grade, $agora, $opcoes, $autoTxt, $muda) {
 function PintaConfig {
   $p = $S.srv.pasta; $c = LeConfig; $ui.CfgSrv.Visibility = $(if ($p) { 'Visible' } else { 'Collapsed' }); $ui.CfgEnd.Visibility = $(if ($p) { 'Collapsed' } else { 'Visible' })
   $ui.SrvPasta.Text = $(if ($p) { $p } else { 'Nenhum servidor neste PC.' }); $ui.AbrirSrv.IsEnabled = [bool]$p; $ui.End.Text = "$($c.endereco)"; $ui.Trocando.IsChecked = -not $c.fotoparada
+  $meu = AbreCom; $ui.AbreComTxt.Text = $(if ($meu) { $meu } elseif (Direto) { 'Padrão: entra direto no jogo.' } else { 'Padrão: launcher oficial do Minecraft.' }); $ui.AbreComPadrao.IsEnabled = [bool]$meu -and $S.fim; $ui.AbreComEscolhe.IsEnabled = $S.fim
   $tot = TotalRam
   $ui.MemJogoTxt.Text = "Este PC tem $tot GB. No automático, o jogo usa até $(MemoriaAuto $tot) GB. Vale na próxima vez que você clicar em JOGAR, $(if (-not (Direto)) { 'com o launcher do Minecraft fechado' })".TrimEnd(', ') + '.'
   PintaMemoria $ui.MemJogo ([int]$c.memoriajogo) @(3, 4, 6, 8, 10, 12 | Where-Object { $_ -le $tot - 3 -or $_ -eq 3 }) 'Automático' { param($quem) $c = LeConfig; $c.memoriajogo = [int]$quem.DataContext; GravaConfig $c; $S.texto = 'Memória do jogo mudada.'; PintaConfig }
@@ -2255,6 +2276,13 @@ function EscolhePasta {
   if (PastaServidor $d.SelectedPath) { $c = LeConfig; $c.servidor = $d.SelectedPath; GravaConfig $c; $S.srv = @{ estado = 'conferindo' }; Comeca 'Trabalha' }
   else { $S.texto = 'Essa pasta não tem um servidor instalado. Escolha a que tem "1 - Instalar" dentro.' }
 }
+function EscolheLauncher {
+  $d = New-Object Windows.Forms.OpenFileDialog; $d.Title = 'Escolha o programa do launcher que você usa'; $d.Filter = 'Programas (*.exe)|*.exe'
+  if ($d.ShowDialog() -ne 'OK') { return }
+  $c = LeConfig; $c.abrecom = $d.FileName; GravaConfig $c; $S.texto = "O JOGAR agora abre: $([IO.Path]::GetFileName($d.FileName))"; PintaConfig; Comeca 'Trabalha'
+}
+$ui.AbreComEscolhe.Add_Click({ EscolheLauncher })
+$ui.AbreComPadrao.Add_Click({ $c = LeConfig; $c.abrecom = ''; GravaConfig $c; $S.texto = 'O JOGAR voltou ao padrão.'; PintaConfig; Comeca 'Trabalha' })
 function Abre($p) { if ($p -and (Test-Path -LiteralPath $p)) { Start-Process -FilePath 'explorer.exe' -ArgumentList ('"' + $p + '"') } else { $S.texto = 'Essa pasta não existe mais.' } }
 $ui.Trocar.Add_Click({ EscolhePasta }); $ui.Trocar2.Add_Click({ EscolhePasta }); $ui.AbrirSrv.Add_Click({ Abre $S.srv.pasta }); $ui.PastaJogo.Add_Click({ Abre $S.jogo.pasta }); $ui.PastaMods.Add_Click({ Abre (Join-Path $S.jogo.pasta 'mods') })
 $ui.Ram.Add_Click({ $ui.AbaConfig.IsChecked = $true }); $ui.Reinicia.Add_Click({ Reiniciar }); $ui.Registro.Add_Click({ Start-Process notepad.exe ('"' + (Join-Path $Casa 'registro.txt') + '"') })
@@ -2264,7 +2292,7 @@ function EnviaDoConsole { $t = $ui.Cmd.Text.Trim() -replace '^/', ''; if (-not $
 $ui.EnviaCmd.Add_Click({ EnviaDoConsole }); $ui.Cmd.Add_KeyDown({ param($quem, $e) if ($e.Key -eq 'Return') { EnviaDoConsole } })
 $ui.Jogar.Add_Click({
     if ($S.entrando) { $S.cancela = $true; return }
-    Comeca $(if ($S.jogo.estado -eq 'instalar') { 'Instala' } elseif ($S.jogo.estado -eq 'semlauncher') { 'PoeOficial' } elseif (-not (Direto)) { 'AbreJogo' } elseif ($S.jogo.estado -eq 'entrar') { 'Entra' } else { 'AbreDireto' })
+    Comeca $(if ($S.jogo.estado -eq 'instalar') { 'Instala' } elseif ($S.jogo.estado -eq 'semlauncher') { 'PoeOficial' } elseif ((AbreCom) -or -not (Direto)) { 'AbreJogo' } elseif ($S.jogo.estado -eq 'entrar') { 'Entra' } else { 'AbreDireto' })
   })
 $ui.SaiConta.Add_Click({ if (Pergunta 'Sair da sua conta neste launcher? Para jogar de novo, é só entrar outra vez.') { SaiDaConta; $ui.Conta.Visibility = 'Collapsed'; $script:contaVista = ''; $S.texto = 'Você saiu da conta.'; Pinta } })
 $ui.Ligar.Add_Click({
