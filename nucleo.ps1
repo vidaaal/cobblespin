@@ -184,7 +184,7 @@ function PoePerfil($of, $versaoId) {
     if ($aberto) {
       # com ele aberto, o que eu gravasse seria desfeito quando ele fechasse
       if ($certo -or $n -ne $of.perfis) { continue }
-      throw 'Feche o launcher do Minecraft e clique em JOGAR de novo, para ele ver o CobbleSpin.'
+      throw 'Feche o launcher do Minecraft e clique em JOGAR.'
     }
     $agora = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
     if (-not $p) { $p = [pscustomobject]@{ name = 'CobbleSpin'; type = 'custom'; created = $agora; icon = $(if (Test-Path -LiteralPath (Join-Path $Casa 'icone.png')) { 'data:image/png;base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $Casa 'icone.png'))) } else { 'Grass' }) } }
@@ -193,6 +193,13 @@ function PoePerfil($of, $versaoId) {
     if ($tem -and -not (Test-Path -LiteralPath "$f.antes-do-cobblespin")) { Copy-Item -LiteralPath $f -Destination "$f.antes-do-cobblespin" }
     [IO.File]::WriteAllText("$f.novo", ($o | ConvertTo-Json -Depth 30), (New-Object Text.UTF8Encoding $false)); Move-Item -Force -LiteralPath "$f.novo" -Destination $f
   }
+}
+# quem abre o launcher por conta propria, sem o JOGAR, tambem recebe a memoria e a versao certas
+function AcertaPerfil {
+  if ((Direto) -or $S.jogo.modrinth) { return }
+  $e = LeJson (Join-Path (PastaJogo) 'cobblespin.json'); if (-not $e -or -not $e.perfil) { return }
+  $n = @('launcher_profiles.json', 'launcher_profiles_microsoft_store.json' | Where-Object { Test-Path -LiteralPath (Join-Path (PastaMinecraft) $_) })[0]
+  try { PoePerfil @{ perfis = $(if ($n) { $n } else { 'launcher_profiles.json' }) } $e.perfil } catch { Anota "perfil: $($_.Exception.Message)" }
 }
 # o programa que a pessoa escolheu em Configuracoes, "Abrir o jogo com"; vazio e o padrao
 function AbreCom { $p = [string](LeConfig).abrecom; if ($p -and (Test-Path -LiteralPath $p -PathType Leaf)) { return $p }; return '' }
@@ -216,7 +223,7 @@ function AbreJogo {
     } else {
       PoePerfil $of $e.perfil
       Start-Process $of.abre
-      Diz 'No launcher do Minecraft, com o CobbleSpin escolhido, clique em JOGAR' 100
+      Diz 'Escolha o CobbleSpin no launcher do Minecraft' 100
     }
   } catch { Anota "jogar: $($_ | Out-String)"; Diz $_.Exception.Message 0 } finally { $S.fim = $true }
 }
@@ -551,7 +558,7 @@ function Trabalha {
         $r.pasta = $p
         if (Direto) { if ($m -and $r.estado -ne 'aberto') { PoeMinecraft $m }; if ($r.estado -in 'pronto', 'maisnova', 'semrede' -and -not (AbreCom) -and -not (TemConta)) { $r.estado = 'entrar' } }
         elseif ($r.estado -ne 'aberto' -and -not (AbreCom) -and -not (AchaOficial)) { $r.estado = 'semlauncher' }
-        $S.jogo = $r
+        $S.jogo = $r; if ($r.estado -ne 'aberto') { AcertaPerfil }
       }
     } catch { Anota "ERRO jogo: $($_ | Out-String)"; $S.jogo = @{ estado = 'erro'; msg = $_.Exception.Message; id = $i.id; modrinth = [bool]$i; pasta = $(if ($i) { $i.pasta } elseif (JogoInstalado) { PastaJogo }) } }
     # servidor
@@ -567,7 +574,7 @@ function Trabalha {
     if (-not $m) { Diz 'Sem conexão. Dá para jogar com a versão que você tem.' 0 }
     elseif ($S.jogo.estado -eq 'erro' -or $S.srv.estado -eq 'erro') { Diz 'Algo falhou. Clique em Conferir de novo.' 0 }
     elseif ($S.jogo.mudou -or $S.srv.mudou) { Diz "Atualizado para a $($m.versao)" 100 }
-    elseif ($S.jogo.estado -eq 'semlauncher') { Diz 'Tudo pronto! Abra o seu launcher do Minecraft e escolha o perfil CobbleSpin.' 100 }
+    elseif ($S.jogo.estado -eq 'semlauncher') { Diz 'Tudo pronto! O perfil CobbleSpin já está criado.' 100 }
     elseif ($S.jogo.estado -eq 'pronto' -and $S.srv.estado -in 'pronto', 'nenhum') { Diz 'Tudo na versão mais nova' 100 }
     else { Diz 'Falta um passo seu' 100 }
   } catch { Anota "ERRO: $($_ | Out-String)"; Diz "Algo falhou: $($_.Exception.Message)" 0 } finally { $S.fim = $true }
@@ -587,7 +594,7 @@ function Instala {
       try { PoePerfil $(if ($of) { $of } else { @{ perfis = 'launcher_profiles.json' } }) $m.jogo.fabric.id } catch { Anota "perfil: $($_.Exception.Message)" }  # o JOGAR tenta de novo
     }
     Remove-Item -Recurse -Force -LiteralPath $Baixando -ErrorAction SilentlyContinue
-    $c = LeConfig; $c.semmodrinth = $true; GravaConfig $c; $S.jogo = $r; Diz $(if ($r.estado -eq 'entrar') { 'Tudo instalado. Entre com a sua conta.' } elseif ($r.estado -eq 'semlauncher') { 'Tudo pronto! Abra o seu launcher do Minecraft e escolha o perfil CobbleSpin.' } else { 'Tudo instalado. Clique em JOGAR.' }) 100
+    $c = LeConfig; $c.semmodrinth = $true; GravaConfig $c; $S.jogo = $r; Diz $(if ($r.estado -eq 'entrar') { 'Tudo instalado. Entre com a sua conta.' } elseif ($r.estado -eq 'semlauncher') { 'Tudo pronto! O perfil CobbleSpin já está criado.' } else { 'Tudo instalado. Clique em JOGAR.' }) 100
   } catch { Anota "ERRO instalar: $($_ | Out-String)"; Diz "$($_.Exception.Message)" 0 } finally { $S.fim = $true }
 }
 
@@ -595,7 +602,7 @@ function Instala {
 function PoeOficial {
   try {
     if (InstalaOficial) { $S.jogo.estado = 'pronto'; Diz 'Launcher do Minecraft instalado. Clique em JOGAR.' 100 }
-    else { Diz 'Abri a página do launcher do Minecraft. Instale e clique em Conferir.' 100 }
+    else { Diz 'Instale pela página que abriu e clique em Conferir.' 100 }
   } catch { Anota "oficial: $($_.Exception.Message)"; Diz $_.Exception.Message 0 } finally { $S.fim = $true }
 }
 

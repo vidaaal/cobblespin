@@ -194,7 +194,7 @@ function Pinta {
     'aberto' { $t = "Aberto na $v. Feche para receber a $pub."; $b = 'Jogo aberto'; $ok = $false; $cor = '#F5C451'; $bj = 'ABERTO'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
     'instalar' { $t = $(if ($j.traz) { 'Um clique instala e traz tudo o que você tinha no Modrinth.' } else { 'Um clique instala tudo: jogo, mods e configurações.' }); $b = 'Instalar jogo'; $ok = [bool]$pub; $bj = 'INSTALAR'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
     'entrar' { $t = 'Entre uma vez com a conta Microsoft que tem o Minecraft Java.'; $b = 'Entrar na conta'; $ok = $true; $bj = 'ENTRAR'; $bjF = '#2C2310'; $bjB = '#8F6C1B'; $bjT = '#FFE28A' }
-    'semlauncher' { $t = "Versão $v instalada. Não tem o launcher do Minecraft? O botão ao lado instala o oficial."; $b = 'Instalar Minecraft'; $ok = $true; $cor = '#4CE06F'; $bj = 'PRONTO'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
+    'semlauncher' { $t = 'Abra o seu launcher do Minecraft e escolha o perfil CobbleSpin.'; $b = 'Instalar Minecraft'; $ok = $true; $cor = '#4CE06F'; $bj = 'PRONTO'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
     default { $t = "Falhou: $($j.msg)"; $ok = [bool]$j.pasta; $cor = '#FF8A80'; $bj = 'ERRO'; $bjF = '#36181A'; $bjB = '#9E3E44'; $bjT = '#FFB3AD' }
   }
   if ($vi.jogo -and $j.estado -in 'pronto', 'maisnova', 'semrede') { $t = "Versão $v em execução."; $b = 'Jogo aberto'; $ok = $false; $cor = '#4CE06F'; $bj = 'JOGANDO'; $bjF = '#0D2922'; $bjB = '#267A52'; $bjT = '#8BF5B0' }
@@ -255,7 +255,7 @@ function Pinta {
   $ui.Dados.Visibility = $(if ($temDados) { 'Visible' } else { 'Collapsed' })
   $ui.SemDados.Visibility = $(if ($temDados) { 'Collapsed' } else { 'Visible' })
   if (-not $temDados) {
-    $ui.SemDadosT.Text = $(if ($s2.estado -eq 'nenhum' -and -not (LeConfig).endereco) { 'Configure o endereço em Configurações para ver quem está online.' } elseif ($s2.estado -eq 'semeula') { 'Clique em Abrir instalador e aceite os termos do Minecraft.' } elseif ($s2.estado -notin 'pronto', 'maisnova', 'semrede', 'aberto', 'nenhum', 'conferindo') { "$($s2.msg)" } elseif ($s2.estado -eq 'conferindo') { 'Aguardando verificação do servidor...' } else { 'Servidor desligado. Ligue para ver RAM, jogadores e ping.' })
+    $ui.SemDadosT.Text = $(if ($s2.estado -eq 'nenhum' -and -not (LeConfig).endereco) { 'Configure o endereço em Configurações para ver quem está online.' } elseif ($s2.estado -eq 'semeula') { 'Clique em Abrir instalador e aceite os termos do Minecraft.' } elseif ($s2.estado -notin 'pronto', 'maisnova', 'semrede', 'aberto', 'nenhum', 'conferindo') { "$($s2.msg)" } elseif ($s2.estado -eq 'conferindo') { 'Aguardando verificação do servidor...' } elseif (-not $temSrv) { 'Sem resposta no endereço. O servidor pode estar desligado.' } else { 'Servidor desligado. Ligue para ver RAM, jogadores e ping.' })
   }
   $temRam = [bool]$vi.ram
   $ui.CxRam.Visibility = $(if ($temRam) { 'Visible' } else { 'Collapsed' })
@@ -359,7 +359,7 @@ function PintaConfig {
   $tot = TotalRam
   $ui.MemJogoTxt.Text = "Este PC tem $tot GB. No automático, o jogo usa até $(MemoriaAuto $tot) GB. Vale na próxima vez que você clicar em JOGAR, $(if (-not (Direto)) { 'com o launcher do Minecraft fechado' })".TrimEnd(', ') + '.'
   $ui.MemJogo.IsEnabled = -not $S.jogo.modrinth; if ($S.jogo.modrinth) { $ui.MemJogoTxt.Text = "Este PC tem $tot GB. Como você joga pelo Modrinth, a memória do jogo se muda lá." }
-  PintaMemoria $ui.MemJogo ([int]$c.memoriajogo) @(3, 4, 6, 8, 10, 12 | Where-Object { $_ -le $tot - 3 -or $_ -eq 3 }) 'Automático' { param($quem) $c = LeConfig; $c.memoriajogo = [int]$quem.DataContext; GravaConfig $c; $S.texto = 'Memória do jogo mudada.'; PintaConfig }
+  PintaMemoria $ui.MemJogo ([int]$c.memoriajogo) @(3, 4, 6, 8, 10, 12 | Where-Object { $_ -le $tot - 3 -or $_ -eq 3 }) 'Automático' { param($quem) $c = LeConfig; $c.memoriajogo = [int]$quem.DataContext; GravaConfig $c; AcertaPerfil; $S.texto = 'Memória do jogo mudada.'; PintaConfig }
   if (-not $p) { return }
   $ui.MemTxt.Text = "Este PC tem $tot GB. O jogo também precisa de memória, então deixe sobrar. Vale na próxima vez que o servidor ligar."
   PintaMemoria $ui.MemOp (LeMemoria $p) @(3, 4, 6, 8, 10, 12 | Where-Object { $_ -le $tot - 6 -or $_ -eq 3 }) 'Automático' { param($quem) try { GravaMemoria $S.srv.pasta ([int]$quem.DataContext); $S.texto = $(if ($S.vivo.servidor) { 'Memória mudada. Reinicie o servidor para valer.' } else { 'Memória do servidor mudada.' }) } catch { $S.texto = "Não consegui mudar: $($_.Exception.Message)" }; PintaConfig }

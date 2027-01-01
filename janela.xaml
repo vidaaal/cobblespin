@@ -543,7 +543,7 @@
     <Setter.Value>
      <ControlTemplate TargetType="TextBox">
       <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
-       <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+       <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
       </Border>
       <ControlTemplate.Triggers>
        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="BorderBrush" Value="#2F627D"/></Trigger>
@@ -824,7 +824,7 @@
          <TextBlock Text="Para quem só joga: com o endereço, o launcher mostra quem está online e o menu do jogo já sabe pra onde ir." TextWrapping="Wrap" Foreground="{StaticResource Fraco}" FontSize="11" LineHeight="17" Margin="0,4,0,8"/>
          <DockPanel>
           <Button x:Name="SalvaEnd" DockPanel.Dock="Right" Style="{StaticResource ChipVerde}" Height="37" VerticalAlignment="Center" Tag="&#xE74E;" Content="Salvar" Margin="8,1,0,0"/>
-          <TextBox x:Name="End" Style="{StaticResource Campo}" Height="36" VerticalContentAlignment="Center" VerticalAlignment="Center" AutomationProperties.Name="Endereço do servidor"/>
+          <TextBox x:Name="End" Style="{StaticResource Campo}" Padding="10,0" Height="36" VerticalContentAlignment="Center" VerticalAlignment="Center" AutomationProperties.Name="Endereço do servidor"/>
          </DockPanel>
         </StackPanel>
 
@@ -937,12 +937,12 @@
         <Border Width="26" DockPanel.Dock="Left" VerticalAlignment="Center">
          <TextBlock Text="&gt;" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="15" Foreground="#4CE06F" HorizontalAlignment="Center"/>
         </Border>
-        <TextBox x:Name="Cmd" Style="{StaticResource Campo}" Height="36" VerticalContentAlignment="Center" VerticalAlignment="Center" BorderBrush="#1E3D50" FontSize="12" AutomationProperties.Name="Comando do servidor"/>
+        <TextBox x:Name="Cmd" Style="{StaticResource Campo}" Padding="10,0" Height="36" VerticalContentAlignment="Center" VerticalAlignment="Center" BorderBrush="#1E3D50" FontSize="12" AutomationProperties.Name="Comando do servidor"/>
        </DockPanel>
       </Border>
 
       <!-- Area do log -->
-      <TextBox x:Name="Log" Style="{StaticResource Campo}" Background="#050C12" Foreground="#CBEFE0" BorderThickness="0" IsReadOnly="True" FontSize="11.5" TextBlock.LineHeight="15" Padding="12,8,12,12" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"/>
+      <TextBox x:Name="Log" Style="{StaticResource Campo}" VerticalContentAlignment="Stretch" Background="#050C12" Foreground="#CBEFE0" BorderThickness="0" IsReadOnly="True" FontSize="11.5" TextBlock.LineHeight="15" Padding="12,8,12,12" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"/>
      </DockPanel>
     </Border>
    </DockPanel>
