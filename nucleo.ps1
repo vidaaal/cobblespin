@@ -194,13 +194,21 @@ function PoePerfil($of, $versaoId) {
     [IO.File]::WriteAllText("$f.novo", ($o | ConvertTo-Json -Depth 30), (New-Object Text.UTF8Encoding $false)); Move-Item -Force -LiteralPath "$f.novo" -Destination $f
   }
 }
+# o programa que a pessoa escolheu em Configuracoes, "Abrir o jogo com"; vazio e o padrao
+function AbreCom { $p = [string](LeConfig).abrecom; if ($p -and (Test-Path -LiteralPath $p -PathType Leaf)) { return $p }; return '' }
 function AbreJogo {
   try {
-    $of = AchaOficial; if (-not $of) { throw 'Não achei o launcher do Minecraft. Clique em Conferir.' }
+    $meu = AbreCom; $of = $(if ($meu) { @{ abre = $meu; perfis = 'launcher_profiles.json' } } else { AchaOficial }); if (-not $of) { throw 'Não achei o launcher do Minecraft. Clique em Conferir.' }
     $e = LeJson (Join-Path (PastaJogo) 'cobblespin.json'); if (-not $e -or -not $e.perfil) { throw 'A instalação ficou pela metade. Clique em Conferir.' }
-    PoePerfil $of $e.perfil
-    Start-Process $of.abre
-    Diz 'No launcher do Minecraft, com o CobbleSpin escolhido, clique em JOGAR' 100
+    if ($meu) {
+      try { PoePerfil $of $e.perfil } catch { Anota "perfil: $($_.Exception.Message)" }
+      Start-Process -FilePath $meu -WorkingDirectory (Split-Path $meu -Parent)
+      Diz 'No launcher que abriu, escolha o perfil CobbleSpin' 100
+    } else {
+      PoePerfil $of $e.perfil
+      Start-Process $of.abre
+      Diz 'No launcher do Minecraft, com o CobbleSpin escolhido, clique em JOGAR' 100
+    }
   } catch { Anota "jogar: $($_ | Out-String)"; Diz $_.Exception.Message 0 } finally { $S.fim = $true }
 }
 
@@ -527,8 +535,8 @@ function Trabalha {
       else {
         $r = $(if ($m) { AtualizaJogo $p $m } else { @{ estado = 'semrede'; versao = "$((JarJojo (Join-Path $p 'mods')).versao)" } })
         $r.pasta = $p
-        if (Direto) { if ($m -and $r.estado -ne 'aberto') { PoeMinecraft $m }; if ($r.estado -in 'pronto', 'maisnova', 'semrede' -and -not (TemConta)) { $r.estado = 'entrar' } }
-        elseif ($r.estado -ne 'aberto' -and -not (AchaOficial)) { $r.estado = 'semlauncher' }
+        if (Direto) { if ($m -and $r.estado -ne 'aberto') { PoeMinecraft $m }; if ($r.estado -in 'pronto', 'maisnova', 'semrede' -and -not (AbreCom) -and -not (TemConta)) { $r.estado = 'entrar' } }
+        elseif ($r.estado -ne 'aberto' -and -not (AbreCom) -and -not (AchaOficial)) { $r.estado = 'semlauncher' }
         $S.jogo = $r
       }
     } catch { Anota "ERRO jogo: $($_ | Out-String)"; $S.jogo = @{ estado = 'erro'; msg = $_.Exception.Message; pasta = $(if (JogoInstalado) { PastaJogo }) } }
@@ -559,9 +567,9 @@ function Instala {
     if (-not (Test-Path -LiteralPath $p)) { $i = AchaInstancia (AchaModrinth); if ($i) { TrazDoModrinth $i.pasta $p } }
     $r = AtualizaJogo $p $m; $r.pasta = $p
     if ($r.estado -eq 'aberto') { $S.jogo = $r; Diz 'Feche o jogo e clique em Conferir.' 0; return }
-    if (Direto) { PoeMinecraft $m; if (-not (TemConta)) { $r.estado = 'entrar' } }
+    if (Direto) { PoeMinecraft $m; if (-not (AbreCom) -and -not (TemConta)) { $r.estado = 'entrar' } }
     else {
-      $of = AchaOficial; if (-not $of) { $r.estado = 'semlauncher' }
+      $of = AchaOficial; if (-not $of -and -not (AbreCom)) { $r.estado = 'semlauncher' }
       try { PoePerfil $(if ($of) { $of } else { @{ perfis = 'launcher_profiles.json' } }) $m.jogo.fabric.id } catch { Anota "perfil: $($_.Exception.Message)" }  # o JOGAR tenta de novo
     }
     Remove-Item -Recurse -Force -LiteralPath $Baixando -ErrorAction SilentlyContinue
