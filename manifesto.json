@@ -1,13 +1,13 @@
 {
  "formato": 1,
- "versao": "2.3.2",
+ "versao": "2.4.0",
  "notas": [
   "teste"
  ],
  "programa": {
   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/atualizador.ps1",
-  "sha512": "edac68aba4ce8254fff6cf0eec5b33a6fa5191d7bb3b72167d9c4ebb2629f7a665bed5de84431c7bb0c2eaec63e63f6c5e4eb92afbfd70bc7a8e8bb109e30fac",
-  "tamanho": 1563067
+  "sha512": "188d452e25ac2c1e499324e04ca667121f58ee06fb9257d0f4d8762c380b63644c3facacc0d728261336cf6ecb583eaa696a7093b411aa07da5364ecae13b4f1",
+  "tamanho": 1564977
  },
  "visual": {
   "fotos": [
@@ -87,6 +87,16 @@
   "noticias": [
    {
     "tipo": "NOVIDADE",
+    "texto": "Quem não tem conta original também entra no servidor: é só criar uma senha na primeira vez. Conta original continua entrando direto, e ninguém usa o nick dela. Dá pra ligar o Authenticator em /senha.",
+    "data": "2027-01-01",
+    "imagem": {
+     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/foto-n-login.jpg",
+     "sha512": "c377de117c1baff110c14050b97050a35197d301baf0aaaf9e1ba4cb590158ad3dd06642e6e6fb1e236cd65315097c957828bce37d2c1e0ba2a4e056491d6a9e",
+     "tamanho": 52775
+    }
+   },
+   {
+    "tipo": "NOVIDADE",
     "texto": "Quem chega agora não precisa mais do Modrinth: é só clicar em Instalar jogo que o launcher prepara tudo. Já joga pelo Modrinth? Continua igual, e dá pra trocar em Configurações.",
     "data": "2027-01-01",
     "imagem": {
@@ -103,16 +113,6 @@
      "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/foto-n-skins-conta.jpg",
      "sha512": "8d55fc7800c13d60283452df042449c6947ae36625f5af9a7854ec85e060289d367cfe7512e351457ae8ca4b5b95dd953672c42409b1cbd083242feff878a26c",
      "tamanho": 282299
-    }
-   },
-   {
-    "tipo": "NOVIDADE",
-    "texto": "Seu clã agora tem terreno no Mundo de Exploração, com nome e cor no mapa: só o clã entra e mexe. Jogando junto o clã sobe de nível, cumpre missões da semana e libera prêmios. Veja no /cla.",
-    "data": "2027-01-01",
-    "imagem": {
-     "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/foto-n-cla-terreno.jpg",
-     "sha512": "94818c7f150dd1e8b72e74bd4880ca543f067edc0cc80d58dbb3f1073d87570212d0fbbf38a18d8bb02d936b49e9e31bc0e47313b023a9e60099b0f16ea3e089",
-     "tamanho": 142427
     }
    }
   ]
@@ -133,8 +133,8 @@
   },
   "mrpack": {
    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/CobbleSpin.mrpack",
-   "sha512": "0fb5da74c67bca8d539453dcbfe95fd5b879a8e14580cff44e60248c41055d6b1c89384d89825f4c602feb2f8372907993fa166e76c0547f3933f9b2736b85eb",
-   "tamanho": 49808493
+   "sha512": "976e41dc255d72fbb05618694e3364809417faf14912991f247e67b4c7020ebf6ab842357664bccc45b46682aa3962dadd4539467aa7d5c021f40634f2c6af1a",
+   "tamanho": 49859329
   },
   "arquivos": [
    {
@@ -546,10 +546,10 @@
     "modo": "sempre"
    },
    {
-    "caminho": "mods/jojo-cobblemon-2.3.2.jar",
-    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/jojo-cobblemon-2.3.2.jar",
-    "sha512": "699c5ad0b3a30d291994ee082210123b82e55fdce8269b9835e020ba5113fc872decea18e6b3fe6603de7d096c26f1123709431f2e5d43c2b75cd0ce63e3f667",
-    "tamanho": 51118735,
+    "caminho": "mods/jojo-cobblemon-2.4.0.jar",
+    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/jojo-cobblemon-2.4.0.jar",
+    "sha512": "0993bb6cd23d6386dc3b6444ac19db464187d0e81686473aefaba3f6f4d4818cb43dba13245d607e671c22c7e9c8225f889b06e9021c2d47aa2d577939bb15e8",
+    "tamanho": 51171446,
     "opcional": false,
     "modo": "sempre"
    },
@@ -623,14 +623,14 @@
   "kit": {
    "caminho": "servidor-kit.zip",
    "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/servidor-kit.zip",
-   "sha512": "7497ed7e3a288dfeba0953757b42e68ab422fcddb1fba49d10e5248838607857c131050068d923590678a657b9fa0d2a282ce2076ae4f53f8c9cb46ffd907ec7",
+   "sha512": "796274f62269ea56d9b8427c4aeeb400ee1719c29b261e53272bd7aabf6280bc90585edebfddc1d84322e4ed1736960ec369a1c35b7b315d22be59c7233b688d",
    "tamanho": 40239
   },
   "mod": {
-   "caminho": "mods/jojo-cobblemon-2.3.2.jar",
-   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/jojo-cobblemon-2.3.2.jar",
-   "sha512": "699c5ad0b3a30d291994ee082210123b82e55fdce8269b9835e020ba5113fc872decea18e6b3fe6603de7d096c26f1123709431f2e5d43c2b75cd0ce63e3f667",
-   "tamanho": 51118735
+   "caminho": "mods/jojo-cobblemon-2.4.0.jar",
+   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/jojo-cobblemon-2.4.0.jar",
+   "sha512": "0993bb6cd23d6386dc3b6444ac19db464187d0e81686473aefaba3f6f4d4818cb43dba13245d607e671c22c7e9c8225f889b06e9021c2d47aa2d577939bb15e8",
+   "tamanho": 51171446
   }
  },
  "antigos": [
@@ -712,6 +712,7 @@
   "mods/jojo-cobblemon-2.3.0.jar",
   "mods/jojo-cobblemon-2.3.1.jar",
   "mods/jojo-cobblemon-2.3.2.jar",
+  "mods/jojo-cobblemon-2.4.0.jar",
   "mods/legendarymonuments-fabric-1.21.1-8.2-Keep-Fighting.jar",
   "mods/litematica-fabric-1.21-0.19.61.jar",
   "mods/lithium-fabric-0.15.4+mc1.21.1.jar",
