@@ -1,11 +1,13 @@
 {
  "formato": 1,
  "versao": "2.3.2",
- "notas": [],
+ "notas": [
+  "teste"
+ ],
  "programa": {
   "url": "https://raw.githubusercontent.com/vidaaal/cobblespin/teste-launcher/atualizador.ps1",
-  "sha512": "431e6ed5a402f058133786752e244c9ccef2e925b2264c7664592ed1b7d5d9d984451ee3747692a943afc9db927f3b4eb769e1feb58ce36e70ee5e8d0f0c1e65",
-  "tamanho": 1561502
+  "sha512": "a0b83b753f3cffc199e802839773dff36d43869cee3bff92f05fb20c312f4382d0de91fca1a6db9ccb44aab1e0a9c9ce0515f44004b9e3a3c9271ae6f218cb0c",
+  "tamanho": 1561628
  },
  "visual": {
   "fotos": [

@@ -764,7 +764,7 @@ if ($SoNucleo) { return }
 if ($ParaPid) { exit (DigitaNo $ParaPid ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($Comando)))) }
 
 # ---------------------------------------------------------------- janela
-$trava = New-Object Threading.Mutex $false, 'CobbleSpinAtualizador'
+$trava = New-Object Threading.Mutex $false, ('CobbleSpinAtualizador' + $(if ($Casa -ne (Join-Path $env:LOCALAPPDATA 'CobbleSpin')) { '-' + ($Casa -replace '\W', '_') }))  # uma janela por pasta
 $minha = $false; try { $minha = $trava.WaitOne(4000) } catch [Threading.AbandonedMutexException] { $minha = $true }
 if (-not $minha -and -not $Retrato) { exit }
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, System.Windows.Forms
