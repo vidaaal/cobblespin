@@ -232,7 +232,7 @@ function Pinta {
   }
   $ui.Ligar.Visibility = $(if ($dono) { 'Visible' } else { 'Collapsed' }); $ui.AbaConsole.Visibility = $ui.Ligar.Visibility
   if (-not $dono -and $ui.AbaConsole.IsChecked) { $ui.AbaInicio.IsChecked = $true }
-  $ui.TxtSrv.Text = $t; $ui.TxtSrv.ToolTip = $(if ($s2.pasta) { "$t`n$($s2.msg)`n$($s2.pasta)".Replace("`n`n", "`n") } else { $t }); $ui.TxtLigar.Text = $b; $ui.Ligar.IsEnabled = $ok -and $fim
+  $ui.PtoTxtSrv.Visibility = $(if ($t) { 'Visible' } else { 'Collapsed' }); $ui.TxtSrv.Text = $t; $ui.TxtSrv.ToolTip = $(if ($s2.pasta) { "$t`n$($s2.msg)`n$($s2.pasta)".Replace("`n`n", "`n") } else { $t }); $ui.TxtLigar.Text = $b; $ui.Ligar.IsEnabled = $ok -and $fim
   SetaBadge $ui.BadgeSrv $ui.BadgeSrvT $ui.PtoSrv $bs $cor $bsF $bsB $bsT
   $ui.PtoLigar.Visibility = $(if ($b -eq 'Servidor ligado') { 'Visible' } else { 'Collapsed' })
   $script:botaoSrv = $b
@@ -358,7 +358,7 @@ function PintaMemoria($grade, $agora, $opcoes, $autoTxt, $muda) {
   }
 }
 function PintaConfig {
-  $p = $S.srv.pasta; $c = LeConfig; $ui.CfgSrv.Visibility = $(if ($p) { 'Visible' } else { 'Collapsed' }); $ui.CfgEnd.Visibility = $(if ($p) { 'Collapsed' } else { 'Visible' }); $ui.CfgPasta.Visibility = $(if (Dono) { 'Visible' } else { 'Collapsed' })
+  $p = $S.srv.pasta; $c = LeConfig; $ui.CfgSrv.Visibility = $(if ($p) { 'Visible' } else { 'Collapsed' }); $ui.CfgEnd.Visibility = $(if ($p) { 'Collapsed' } else { 'Visible' }); $ui.CfgPasta.Visibility = $(if (Dono) { 'Visible' } else { 'Collapsed' }); $ui.CfgCartao.VerticalAlignment = $(if (Dono) { 'Stretch' } else { 'Top' })
   $ui.SrvPasta.Text = $(if ($p) { $p } else { "Não achei: $($c.servidor)" }); $ui.AbrirSrv.IsEnabled = [bool]$p; $ui.End.Text = "$($c.endereco)"; $ui.Trocando.IsChecked = -not $c.fotoparada
   $v = $S.via; $muda = [bool](AbreCom) -or [bool]$c.jeito
   $ui.AbreComTxt.Text = $(if (-not $v) { 'Procurando...' } elseif (AbreCom) { [IO.Path]::GetFileNameWithoutExtension((AbreCom)) } elseif ($c.jeito -eq 'oficial') { 'Minecraft' } elseif ($v.id -eq 'nenhum') { 'Não achei o Minecraft neste PC.' } else { 'Automático' }); $ui.AbreComTxt.ToolTip = $v.exe

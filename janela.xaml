@@ -801,7 +801,7 @@
       </Grid.ColumnDefinitions>
 
       <!-- Coluna Esquerda: Servidor -->
-      <Border Grid.Column="0" Style="{StaticResource CardPainel}" VerticalAlignment="Stretch">
+      <Border x:Name="CfgCartao" Grid.Column="0" Style="{StaticResource CardPainel}" VerticalAlignment="Stretch">
        <DockPanel LastChildFill="False">
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
          <Border Width="28" Height="28" CornerRadius="7" Background="#102C22" BorderBrush="#34D16A" BorderThickness="1" Margin="0,0,10,0">
@@ -819,7 +819,7 @@
 
         <!-- Endereco (quem so joga) -->
         <StackPanel x:Name="CfgEnd" DockPanel.Dock="Top" Margin="0,0,0,14">
-         <TextBlock Text="Endereço do servidor" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="12.5" Foreground="#F2FAFF"/>
+         <TextBlock Text="Endereço do servidor" Margin="0,0,0,8" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="12.5" Foreground="#F2FAFF"/>
          <DockPanel>
           <Button x:Name="SalvaEnd" DockPanel.Dock="Right" Style="{StaticResource ChipVerde}" Height="37" VerticalAlignment="Center" Tag="&#xE74E;" Content="Salvar" Margin="8,1,0,0"/>
           <TextBox x:Name="End" Style="{StaticResource Campo}" Padding="10,0" Height="36" VerticalContentAlignment="Center" VerticalAlignment="Center" AutomationProperties.Name="Endereço do servidor"/>
@@ -1029,7 +1029,7 @@
         <DockPanel VerticalAlignment="Center">
          <Rectangle Width="5" Height="15" Fill="#34D16A" Margin="0,0,8,0"/>
          <TextBlock Style="{StaticResource Cab}" FontSize="15.5" Text="SERVIDOR"/>
-         <Rectangle Width="4" Height="4" Fill="#20D3B8" Margin="10,1,10,0" VerticalAlignment="Center"/>
+         <Rectangle x:Name="PtoTxtSrv" Width="4" Height="4" Fill="#20D3B8" Margin="10,1,10,0" VerticalAlignment="Center"/>
          <TextBlock x:Name="TxtSrv" Foreground="{StaticResource Fraco}" FontSize="11" Margin="0,1,12,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
         </DockPanel>
        </DockPanel>
