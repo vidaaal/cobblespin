@@ -826,7 +826,7 @@
          </DockPanel>
         </StackPanel>
 
-        <StackPanel DockPanel.Dock="Bottom">
+        <StackPanel x:Name="CfgPasta" DockPanel.Dock="Bottom">
          <Border Height="1" Background="#1A3548" Margin="0,0,0,12"/>
          <TextBlock Text="Pasta do servidor" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="12.5" Foreground="#F2FAFF"/>
          <Border Background="#071018" BorderBrush="#1A3548" BorderThickness="1" CornerRadius="7" Padding="10,7" Margin="0,6,0,10">
@@ -1009,7 +1009,7 @@
           <ColumnDefinition Width="*"/>
          </Grid.ColumnDefinitions>
          <Button x:Name="PastaJogo" Grid.Column="0" Style="{StaticResource Chip}" Tag="&#xF12B;" Content="Pasta" ToolTip="Abrir a pasta do jogo" AutomationProperties.Name="Pasta do jogo" Visibility="Collapsed"/>
-         <Button x:Name="DeNovo" Grid.Column="2" Style="{StaticResource Chip}" Tag="&#xE72C;" Content="Conferir" ToolTip="Conferir atualizações do jogo e do servidor" AutomationProperties.Name="Conferir de novo" IsEnabled="False"/>
+         <Button x:Name="DeNovo" Grid.Column="2" Style="{StaticResource Chip}" Tag="&#xE72C;" Content="Conferir" ToolTip="Conferir atualizações" AutomationProperties.Name="Conferir de novo" IsEnabled="False"/>
         </Grid>
        </StackPanel>
       </DockPanel>

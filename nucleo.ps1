@@ -578,9 +578,13 @@ function AtualizaJogo($pasta, $m, $v) {
 
 # --- servidor
 function PastaServidor($p) { return ($p -and (Test-Path -LiteralPath (Join-Path $p 'arquivos/instalar.ps1')) -and (Test-Path -LiteralPath (Join-Path $p 'servidor/mods'))) }
+# quem tem (ou ja teve) o servidor neste PC ve os controles dele; os outros so veem se esta ligado
+function Dono { return [bool]($S.srv.pasta -or (LeConfig).servidor) }
 function AchaServidor($c) {
   # a pasta escolhida uma vez fica valendo; a janela mostra qual e, e deixa trocar
   if (PastaServidor $c.servidor) { return $c.servidor }
+  # a pasta sumiu: pergunta, em vez de trocar sozinho por outra copia com outro mundo
+  if ($c.servidor) { Anota "a pasta do servidor sumiu: $($c.servidor)"; return $null }
   $onde = @([IO.DriveInfo]::GetDrives() | Where-Object { $_.DriveType -eq 'Fixed' -and $_.IsReady } | ForEach-Object { $_.RootDirectory.FullName })
   $onde += @((Join-Path $HOME 'Downloads'), [Environment]::GetFolderPath('Desktop'), [Environment]::GetFolderPath('MyDocuments'))
   $l = foreach ($r in ($onde | Where-Object { $_ })) { foreach ($d in @(Get-ChildItem -Directory -Path (Join-Path $r '*') -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'Servidor-JoJo|CobbleSpin' -and $_.Name -notmatch 'backup|c[oó]pia' })) { foreach ($p in $d.FullName, (Join-Path $d.FullName 'Servidor-JoJo')) {
@@ -680,6 +684,7 @@ function Trabalha {
     elseif ($S.jogo.estado -eq 'erro' -or $S.srv.estado -eq 'erro') { Diz 'Algo falhou. Clique em Conferir de novo.' 0 }
     elseif ($S.jogo.mudou -or $S.srv.mudou) { Diz "Atualizado para a $($m.versao)" 100 }
     elseif ($S.jogo.estado -eq 'semlauncher') { Diz 'Instalado. Clique em JOGAR.' 100 }
+    elseif ($S.jogo.estado -eq 'pronto' -and $S.srv.estado -eq 'nenhum' -and $c.servidor) { Diz 'Jogo atualizado. Não achei a pasta do servidor.' 100 }
     elseif ($S.jogo.estado -eq 'pronto' -and $S.srv.estado -in 'pronto', 'nenhum') { Diz 'Tudo atualizado' 100 }
     else { Diz $(if ($S.jogo.estado -eq 'instalar') { 'Clique em Instalar jogo' } else { 'Falta um passo seu' }) 100 }
   } catch { Anota "ERRO: $($_ | Out-String)"; Diz "Algo falhou: $($_.Exception.Message)" 0 } finally { $S.fim = $true }

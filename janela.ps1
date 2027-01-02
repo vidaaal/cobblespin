@@ -204,7 +204,7 @@ function Pinta {
   SetaBadge $ui.BadgeJogo $ui.BadgeJogoT $ui.PtoJogo $bj $cor $bjF $bjB $bjT
   if ($S.conta) { $ui.ContaT.Text = $(if ($vi.jogo) { 'jogando' } else { 'fora do jogo' }); Ponto $ui.ContaP $(if ($vi.jogo) { '#4CE06F' } else { '#7EA2B5' }) }
 
-  $s2 = $S.srv; $v = $s2.versao; $b = 'Ligar servidor'; $cor = '#6B8899'; $lig = [bool]$vi.servidor
+  $dono = Dono; $s2 = $S.srv; $v = $s2.versao; $b = 'Ligar servidor'; $cor = '#6B8899'; $lig = [bool]$vi.servidor
   $bs = 'CONFERINDO'; $bsF = '#10222E'; $bsB = '#284A5E'; $bsT = '#A7C7D8'
   switch ($s2.estado) {
     'conferindo' { $t = 'Conferindo...' ; $ok = $false }
@@ -213,9 +213,8 @@ function Pinta {
     'semrede' { $t = "Versão $v (sem rede)."; $ok = $true; $bs = 'OFFLINE'; $bsF = '#1F242B'; $bsB = '#495561'; $bsT = '#C4D2DC' }
     'aberto' { $t = "Na $v. Reinicie para $pub."; $ok = $true; $cor = '#F5C451'; $b = 'Reiniciar e atualizar'; $bs = 'ATUALIZAR'; $bsF = '#2C2310'; $bsB = '#8F6C1B'; $bsT = '#FFE28A' }
     'nenhum' {
-      $t = $(if ($vi.responde) { 'Servidor remoto ligado.' } elseif ((LeConfig).endereco) { 'Sem resposta no endereço.' } else { 'Nenhum servidor neste PC.' })
-      if ($vi.responde) { $cor = '#4CE06F'; $bs = 'ONLINE'; $bsF = '#0D2922'; $bsB = '#267A52'; $bsT = '#8BF5B0' }
-      else { $bs = 'REMOTO'; $bsF = '#14202B'; $bsB = '#2E485C'; $bsT = '#A7C7D8' }
+      $t = 'Não achei a pasta do servidor.'
+      $bs = 'SEM PASTA'; $bsF = '#2C2310'; $bsB = '#8F6C1B'; $bsT = '#FFE28A'; $cor = '#F5C451'
       $b = 'Escolher pasta'; $ok = $true
     }
     'semeula' { $t = 'Falta aceitar os termos.'; $b = 'Abrir instalador'; $ok = $true; $bs = 'EULA'; $bsF = '#2C2310'; $bsB = '#8F6C1B'; $bsT = '#FFE28A' }
@@ -226,6 +225,13 @@ function Pinta {
     else { $t = "Ligando a $v..."; $b = 'Ligando...'; $ok = $false; $cor = '#F5C451'; $bs = 'LIGANDO'; $bsF = '#2C2310'; $bsB = '#8F6C1B'; $bsT = '#FFE28A' }
   }
   if ($s2.estado -eq 'aberto' -and -not $lig -and $vi.hora) { $t = "Fechado na $v. Clique em Conferir."; $b = 'Ligar servidor'; $ok = $false; $bs = 'FECHADO'; $bsF = '#2C2310'; $bsB = '#8F6C1B'; $bsT = '#FFE28A' }
+  if (-not $dono) {
+    $t = ''; $ok = $false; $cor = '#6B8899'; $bsF = '#14202B'; $bsB = '#2E485C'; $bsT = '#A7C7D8'
+    if ($vi.responde) { $bs = 'ONLINE'; $cor = '#4CE06F'; $bsF = '#0D2922'; $bsB = '#267A52'; $bsT = '#8BF5B0' }
+    elseif (-not (LeConfig).endereco) { $bs = 'SEM ENDEREÇO' } elseif ($vi.hora -and $vi.Contains('responde')) { $bs = 'OFFLINE' } else { $bs = 'CONFERINDO' }
+  }
+  $ui.Ligar.Visibility = $(if ($dono) { 'Visible' } else { 'Collapsed' }); $ui.AbaConsole.Visibility = $ui.Ligar.Visibility
+  if (-not $dono -and $ui.AbaConsole.IsChecked) { $ui.AbaInicio.IsChecked = $true }
   $ui.TxtSrv.Text = $t; $ui.TxtSrv.ToolTip = $(if ($s2.pasta) { "$t`n$($s2.msg)`n$($s2.pasta)".Replace("`n`n", "`n") } else { $t }); $ui.TxtLigar.Text = $b; $ui.Ligar.IsEnabled = $ok -and $fim
   SetaBadge $ui.BadgeSrv $ui.BadgeSrvT $ui.PtoSrv $bs $cor $bsF $bsB $bsT
   $ui.PtoLigar.Visibility = $(if ($b -eq 'Servidor ligado') { 'Visible' } else { 'Collapsed' })
@@ -255,7 +261,7 @@ function Pinta {
   $ui.Dados.Visibility = $(if ($temDados) { 'Visible' } else { 'Collapsed' })
   $ui.SemDados.Visibility = $(if ($temDados) { 'Collapsed' } else { 'Visible' })
   if (-not $temDados) {
-    $ui.SemDadosT.Text = $(if ($s2.estado -eq 'nenhum' -and -not (LeConfig).endereco) { 'Ponha o endereço em Configurações.' } elseif ($s2.estado -eq 'semeula') { 'Abra o instalador e aceite os termos.' } elseif ($s2.estado -notin 'pronto', 'maisnova', 'semrede', 'aberto', 'nenhum', 'conferindo') { "$($s2.msg)" } elseif ($s2.estado -eq 'conferindo') { 'Conferindo...' } elseif (-not $temSrv) { 'Desligado, ou o endereço está errado.' } else { 'Servidor desligado.' })
+    $ui.SemDadosT.Text = $(if (-not $dono) { switch ($bs) { 'SEM ENDEREÇO' { 'Ponha o endereço em Configurações.' } 'OFFLINE' { 'Desligado, ou o endereço está errado.' } default { 'Conferindo...' } } } elseif ($s2.estado -eq 'nenhum') { 'Clique em Escolher pasta.' } elseif ($s2.estado -eq 'semeula') { 'Abra o instalador e aceite os termos.' } elseif ($s2.estado -notin 'pronto', 'maisnova', 'semrede', 'aberto', 'conferindo') { "$($s2.msg)" } elseif ($s2.estado -eq 'conferindo') { 'Conferindo...' } else { 'Servidor desligado.' })
   }
   $temRam = [bool]$vi.ram
   $ui.CxRam.Visibility = $(if ($temRam) { 'Visible' } else { 'Collapsed' })
@@ -268,7 +274,7 @@ function Pinta {
 
   if ($ui.AbaConsole.IsChecked) {
     if (-not $s2.pasta) {
-      $ui.ConsoleT.Text = 'Nenhum servidor neste PC'; $ui.PtoConsole.Fill = Pincel '#6F93A6'
+      $ui.ConsoleT.Text = 'Sem a pasta do servidor'; $ui.PtoConsole.Fill = Pincel '#6F93A6'
       $ui.BadgeConsole.Background = Pincel '#12202B'; $ui.BadgeConsole.BorderBrush = Pincel '#2C4A5E'; $ui.ConsoleT.Foreground = Pincel '#9ABCCD'
     } elseif ($lig) {
       $ui.ConsoleT.Text = 'Ligado'; $ui.PtoConsole.Fill = Pincel '#4CE06F'
@@ -352,8 +358,8 @@ function PintaMemoria($grade, $agora, $opcoes, $autoTxt, $muda) {
   }
 }
 function PintaConfig {
-  $p = $S.srv.pasta; $c = LeConfig; $ui.CfgSrv.Visibility = $(if ($p) { 'Visible' } else { 'Collapsed' }); $ui.CfgEnd.Visibility = $(if ($p) { 'Collapsed' } else { 'Visible' })
-  $ui.SrvPasta.Text = $(if ($p) { $p } else { 'Nenhum servidor neste PC.' }); $ui.AbrirSrv.IsEnabled = [bool]$p; $ui.End.Text = "$($c.endereco)"; $ui.Trocando.IsChecked = -not $c.fotoparada
+  $p = $S.srv.pasta; $c = LeConfig; $ui.CfgSrv.Visibility = $(if ($p) { 'Visible' } else { 'Collapsed' }); $ui.CfgEnd.Visibility = $(if ($p) { 'Collapsed' } else { 'Visible' }); $ui.CfgPasta.Visibility = $(if (Dono) { 'Visible' } else { 'Collapsed' })
+  $ui.SrvPasta.Text = $(if ($p) { $p } else { "Não achei: $($c.servidor)" }); $ui.AbrirSrv.IsEnabled = [bool]$p; $ui.End.Text = "$($c.endereco)"; $ui.Trocando.IsChecked = -not $c.fotoparada
   $v = $S.via; $muda = [bool](AbreCom) -or [bool]$c.jeito
   $ui.AbreComTxt.Text = $(if (-not $v) { 'Procurando...' } elseif (AbreCom) { [IO.Path]::GetFileNameWithoutExtension((AbreCom)) } elseif ($c.jeito -eq 'oficial') { 'Minecraft' } elseif ($v.id -eq 'nenhum') { 'Não achei o Minecraft neste PC.' } else { 'Automático' }); $ui.AbreComTxt.ToolTip = $v.exe
   $ui.AbreComPadrao.Visibility = $(if ($muda) { 'Visible' } else { 'Collapsed' }); $ui.AbreComPadrao.IsEnabled = $S.fim; $ui.AbreComEscolhe.IsEnabled = $S.fim
@@ -503,6 +509,10 @@ if ($Retrato) {
   $S.jogo = @{ estado = 'pronto'; versao = $ex; pasta = 'C:\Exemplo\jogo' }; $S.srv = @{ estado = 'pronto'; versao = $ex; pasta = 'C:\Exemplo\Servidor-JoJo' }
   $S.vivo = @{ hora = Get-Date; servidor = $true; responde = $true; agora = 2; max = 6; ping = 1; ram = 3.1; teto = 4; log = "[12:00:00] [Server thread/INFO]: Exemplo de linha do servidor`n" * 30 }
   [void](EscolheVia); $S.conta = @{ nome = 'Exemplo' }; $S.fim = $true; $S.texto = 'Tudo atualizado'; $ui.Barra.Width = 1200; $ui.Status.Text = $S.texto
+  if ($Aba -like 'Amigo*') {
+    $S.srv = @{ estado = 'nenhum' }; $S.vivo = @{ hora = Get-Date; responde = $true; agora = 2; max = 6; ping = 24 }
+    if ($Aba -eq 'AmigoFora') { $S.vivo = @{ hora = Get-Date; responde = $false } }; $Aba = $(if ($Aba -eq 'AmigoConfig') { 'Config' } else { 'Inicio' })
+  }
   PintaConta; Pinta; PintaNoticias; TrocaFoto; if ($Aba -eq 'Pergunta') { $ui.Pergunta.Visibility = 'Visible' } elseif ($Aba -eq 'Programas') { MostraProgramas; while ($script:semIcone.Count) { $w.Dispatcher.Invoke([Action] { }, 'ApplicationIdle'); Start-Sleep -Milliseconds 30 } } elseif ($Aba -ne 'Inicio') { $ui["Aba$Aba"].IsChecked = $true }
 }
 [void]$w.ShowDialog()
