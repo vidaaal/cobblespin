@@ -1,6 +1,12 @@
 [
  {
   "tipo": "NOVIDADE",
+  "texto": "Ponha a sua skin: /skin com um arquivo do PC ou o nick de alguém.",
+  "data": "2027-01-02",
+  "imagem": "n-skin.jpg"
+ },
+ {
+  "tipo": "NOVIDADE",
   "texto": "Sem conta original? Crie uma senha e entre. Authenticator em /senha.",
   "data": "2027-01-01",
   "imagem": "n-login.jpg"
