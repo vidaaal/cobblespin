@@ -71,8 +71,7 @@ static class Programa {
   static Form Janela() {
     var j = new Form { Text = "CobbleSpin", FormBorderStyle = FormBorderStyle.None, StartPosition = FormStartPosition.CenterScreen, BackColor = Color.FromArgb(11, 24, 35), ClientSize = new Size(440, 210), Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath) };
     var logo = new PictureBox { Image = Image.FromStream(Assembly.GetExecutingAssembly().GetManifestResourceStream("logo.png")), SizeMode = PictureBoxSizeMode.Zoom, Bounds = new Rectangle(60, 28, 320, 104) };
-    var txt = new Label { Text = "Baixando o launcher...", ForeColor = Color.FromArgb(169, 210, 227), Font = new Font("Segoe UI", 10f), TextAlign = ContentAlignment.MiddleCenter, Bounds = new Rectangle(0, 142, 440, 24) };
-    var bar = new ProgressBar { Style = ProgressBarStyle.Marquee, MarqueeAnimationSpeed = 25, Bounds = new Rectangle(60, 174, 320, 6) };
-    j.Controls.AddRange(new Control[] { logo, txt, bar }); return j;
+    var txt = new Label { Text = "Baixando o launcher...", ForeColor = Color.FromArgb(169, 210, 227), Font = new Font("Segoe UI", 10f), TextAlign = ContentAlignment.MiddleCenter, Bounds = new Rectangle(0, 150, 440, 24) };
+    j.Controls.AddRange(new Control[] { logo, txt }); return j;
   }
 }

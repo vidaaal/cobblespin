@@ -66,7 +66,6 @@ foto=lambda f:poe('foto-'+f,open(f'{A}/fotos/{f}','rb').read())
 vis={'fotos':[{'lugar':x['lugar'],**foto(x['arquivo'])} for x in json.loads(L('fotos.json'))],
  'noticias':[{**x,'imagem':foto(x['imagem']) if x.get('imagem') else None} for x in json.loads(L('noticias.json'))[:3]]}
 prog=poe('atualizador.ps1',b'\xef\xbb\xbf'+p.replace('\r\n','\n').replace('\n','\r\n').encode())
-poe('Instalar CobbleSpin.bat'.replace(' ','-'),open(f'{A}/Instalar CobbleSpin.bat').read().replace('\n','\r\n').encode())
 m={'formato':1,'versao':V,'notas':notas,'programa':prog,'visual':vis,
  'jogo':{'loader':I['dependencies']['fabric-loader']+'+'+I['dependencies']['minecraft'],'loader_antigo':'0.20.1+1.21.1','fabric':fabric,'lanca':lanca,'mrpack':poe('CobbleSpin.mrpack',open(mr,'rb').read()),'arquivos':arq},
  'servidor':{'kit':{'caminho':'servidor-kit.zip',**kit},'mod':jar},'antigos':sorted(ant)}

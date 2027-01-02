@@ -23,6 +23,6 @@ for a in L:
     if 'raw.githubusercontent' in a['url'] and hashlib.sha512(U.urlopen(a['url']).read()).hexdigest()!=a['sha512']: sys.exit('diferente no ar: '+a['url'])
 print('arquivos conferidos no ar')
 PY
-mkdir -p publicado; cp "$O/manifesto.json" "$O/atualizador.ps1" publicado/; cp "$O/Instalar-CobbleSpin.bat" "publicado/Instalar CobbleSpin.bat"
+mkdir -p publicado; cp "$O/manifesto.json" "$O/atualizador.ps1" publicado/
 git add -A; git commit -qm "Publica a $V"; git push -q origin HEAD:main; rm -rf "$O" "$W"
 echo "publicada a $V (ramo $B). Pode levar ate 5 minutos para aparecer para todos."
