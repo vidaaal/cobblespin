@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>CobbleSpin</title>
+<meta name="claude:search" content="Site de apresentação do CobbleSpin, um servidor brasileiro de Cobblemon para Minecraft Java. Mostra skins em 3D que dá para girar, os três VIPs, fotos do mapa, vídeo das raids, atividades, ranking, notas de cada versão e como entrar. Visual escuro e minimalista.">
+<meta name="description" content="Servidor de Cobblemon com 431 skins, colossos, raids, um mapa feito à mão e tudo explicado em português. Veja as skins em 3D e saiba como entrar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0d10">
+<meta property="og:title" content="CobbleSpin, servidor de Cobblemon">
+<meta property="og:description" content="431 skins, colossos, raids e um mapa inteiro pra explorar.">
+<meta property="og:image" content="https://cobblespin.vercel.app/img/capa.jpg">
+<link rel="icon" href="img/icone.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><div class="dentro">
+  <a href="#inicio"><img src="img/logo.webp" alt="CobbleSpin, voltar ao início" width="105" height="36"></a>
+  <nav aria-label="Seções"><a href="#skins">Skins</a><a href="#vip">VIP</a><a href="#ranking">Ranking</a><a href="#novidades">Atualizações</a></nav>
+  <a class="b" href="#entrar">Jogar</a>
+</div></header>
+
+<main>
+<section id="inicio"><div class="dentro">
+  <div>
+    <h1><img src="img/logo.webp" alt="CobbleSpin" width="1200" height="409"></h1>
+    <p class="frase">Minecraft com pokémon, tudo em português. Capture, batalhe com os amigos e vista seu time com skins que só existem aqui.</p>
+    <a class="b" href="#entrar">Quero jogar</a>
+    <p class="ficha">Minecraft Java 1.21.1, versão <span id="versao"></span> do servidor</p>
+  </div>
+  <div class="palco">
+    <canvas id="palco" aria-label="Palco giratório com skins do servidor em 3D. Arraste para o lado para ver as outras."></canvas>
+    <img id="reserva" src="img/gojo.webp" alt="Satoru Gojo, skin do Gallade" width="560" height="560">
+    <div class="placa">
+      <button class="seta" id="palco-volta" aria-label="Skin anterior">←</button>
+      <div id="placa"><strong>Satoru Gojo</strong><span>Gallade, Jujutsu Kaisen</span></div>
+      <button class="seta" id="palco-vai" aria-label="Próxima skin">→</button>
+    </div>
+    <p class="qual" id="qual"></p>
+  </div>
+</div></section>
+
+<section id="mundo" class="faixa"><div class="dentro">
+  <div class="topo"><h2>Um mundo feito à mão</h2><p>Os pokémon andam soltos e você captura, treina, monta neles e batalha. Em volta disso tem cidade, chefes, clãs e um mundo inteiro pra explorar.</p></div>
+  <figure><img id="foto" src="img/spawn.webp" alt="Vila do spawn, dentro do servidor" width="1280" height="720"><figcaption id="foto-texto" aria-live="polite"></figcaption></figure>
+  <div class="abas" id="lugares" role="group" aria-label="Lugares do servidor"></div>
+</div></section>
+
+<section id="skins" class="faixa"><div class="dentro">
+  <div class="topo"><h2>Skins novas</h2><p>São 37 em quatro coleções, feitas do zero. Toque numa pra girar em 3D. Ganhou no gacha, fica na sua conta e veste quantos pokémon você quiser. Muda só o visual.</p></div>
+  <div id="novas"></div>
+  <button class="b vazio" id="velhas"></button>
+  <div id="outras" hidden>
+    <div class="abas" id="abas" role="group" aria-label="Tipo de skin"></div>
+    <div class="subs" id="subs" role="group" aria-label="Coleção"></div>
+    <div class="grade" id="grade"></div>
+    <button class="b vazio" id="mais"></button>
+    <p class="nota" id="como"></p>
+  </div>
+</div></section>
+
+<section id="raids"><video id="filme" muted loop playsinline preload="none" poster="img/raids.webp" aria-label="Entrada de três chefes de raid: Mega Garchomp, Charizard Gigantamax e Gardevoir Tera"></video><button class="b vazio" id="pausa">Tocar</button></section>
+
+<section id="fazer" class="faixa"><div class="dentro lado">
+  <div class="topo"><h2>Sempre tem o que fazer</h2><p>Um guia dentro do jogo ensina cada parte. Dá pra jogar sozinho ou com os amigos.</p></div>
+  <div class="lista" id="jeitos"></div>
+</div></section>
+
+<section id="vip" class="faixa"><div class="dentro">
+  <div class="topo"><h2>VIP</h2><p>Itens todo dia, toda semana e todo mês, um visual próprio e mais casas salvas. Cada um dura 30 dias, e as quantidades são do mês inteiro.</p></div>
+  <div class="tres" id="tres"></div>
+  <p class="nota">O VIP não dá dinheiro, chave de sorteio nem vantagem na arena. Quem não é VIP tem o Kit Treinador de graça, também por dia, semana e mês.</p>
+</div></section>
+
+<section id="ranking" class="faixa"><div class="dentro">
+  <div class="topo"><h2>Ranking</h2><p>Na arena todo time luta no nível 50. Ganhe pontos e suba de rank. Campeão é só pros três primeiros.</p></div>
+  <ol class="liga" id="liga"></ol>
+  <div class="rank" id="rank"></div>
+  <p class="nota" id="rank-em"></p>
+</div></section>
+
+<section id="novidades" class="faixa"><div class="dentro">
+  <div class="topo"><h2>Atualizações</h2><p>O que mudou em cada versão. Horários de Brasília.</p></div>
+  <div class="patch" id="patch"></div>
+  <button class="b vazio" id="antigas"></button>
+</div></section>
+
+<section id="entrar" class="faixa"><div class="dentro">
+  <div class="topo"><h2>Como entrar</h2><p>Você precisa de um PC com Windows e do Minecraft Java original. O launcher cuida dos mods, das texturas e das atualizações.</p></div>
+  <ol class="passos">
+    <li><h3>Baixe o launcher</h3><p>Abra o arquivo baixado e dê dois cliques em Instalar CobbleSpin. Se o Windows avisar, clique em Mais informações e em Executar assim mesmo.</p><a class="b" href="https://github.com/vidaaal/cobblespin/raw/main/CobbleSpin-Launcher.zip" target="_blank" rel="noopener">Baixar o launcher</a></li>
+    <li><h3>Instale o jogo</h3><p>Clique em Instalar jogo e espere aparecer Instalado. O launcher acha o seu Minecraft sozinho. Se abrir uma janela pedindo pra confirmar, confirme. Não tem o Minecraft no PC? Clique em Instalar Minecraft.</p></li>
+    <li><h3>Coloque o endereço</h3><p id="endereco">No launcher, abra Configurações, cole o endereço que te mandaram e clique em Salvar. Não recebeu? Peça pra quem te chamou.</p></li>
+    <li><h3>Jogue</h3><p>Clique em JOGAR. Se abrir o launcher do Minecraft em vez do jogo, entre com a sua conta, escolha CobbleSpin e inicie. Com o jogo aberto, clique em JOGAR no menu.</p></li>
+  </ol>
+</div></section>
+
+<section id="duvidas" class="faixa"><div class="dentro lado">
+  <div class="topo"><h2>Dúvidas</h2></div>
+  <div class="lista">
+    <details><summary>Preciso já saber jogar Cobblemon?</summary><p>Não. Você faz o seu Registro de Treinador, escolhe o primeiro pokémon, ganha um kit com pokébolas, poções, ferramentas e mochila, e o guia da tecla B ensina o resto.</p></details>
+    <details><summary>Perco meus itens quando morro?</summary><p>Não. E creeper não quebra construção.</p></details>
+    <details><summary>Preciso pagar alguma coisa?</summary><p>Pra jogar no servidor, não. Você só precisa ter o Minecraft Java. As chaves dos gachas se ganham jogando. O VIP dá visual, kits de itens e mais casas salvas.</p></details>
+    <details><summary>Meu PC aguenta?</summary><p>O jogo já vem com shader. Se pesar, aperte F8 e escolha o perfil Low, ou desligue o shader: fica bem mais leve.</p></details>
+    <details><summary>Dá pra jogar no celular ou no console?</summary><p>Não. O Cobblemon só existe no Minecraft Java, de computador.</p></details>
+    <details><summary>Tenho que instalar os mods na mão?</summary><p>Não. O launcher baixa tudo e, quando sai versão nova, atualiza sozinho na próxima vez que você abre.</p></details>
+    <details><summary>Consigo jogar sozinho?</summary><p>Sim. Tem Liga com dez líderes, torre infinita, raids, expedições e encomendas da vila que não dependem de mais ninguém.</p></details>
+    <details><summary>Alguém pode entrar com o meu nick?</summary><p>Não. Nick de conta original é só do dono, que entra direto. Se quiser mais segurança, ligue o Authenticator em /senha.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="dentro">
+  <img src="img/logo.webp" alt="CobbleSpin" width="240" height="82" loading="lazy">
+  <div><p>Projeto de fãs, sem fins comerciais. Não é um produto oficial do Minecraft, nem é aprovado ou associado à Mojang ou à Microsoft. Pokémon, JoJo's Bizarre Adventure e os outros nomes citados são dos seus donos, que não têm ligação com o servidor.</p>
+  <p>Feito com Cobblemon, Mega Showdown, Raid Dens e outros mods baixados das páginas dos autores no Modrinth. Shader Complementary Reimagined, de EminGT. Texturas Whimscape. Letra Figtree.</p></div>
+</div></footer>
+
+<dialog id="ver" aria-labelledby="ver-nome"><canvas id="ver-tela" aria-label="Skin em 3D. Arraste para girar."></canvas><button class="fecha" id="ver-fecha" aria-label="Fechar">×</button>
+  <div class="info"><button class="seta" id="ver-volta" aria-label="Skin anterior">←</button><div><strong id="ver-nome"></strong><em id="ver-rar"></em></div><button class="seta" id="ver-vai" aria-label="Próxima skin">→</button><p id="ver-texto"></p></div>
+</dialog>
+<script src="catalogo.js"></script>
+<script src="versoes.js"></script>
+<script src="ranking.js"></script>
+<script src="visor.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
