@@ -11,7 +11,7 @@ R=vidaaal/cobblespin; A=$(cd "$(dirname "$0")" && pwd); O=$(mktemp -d); W=$(mkte
 git pull -q --ff-only origin main
 if [ "$1" = --assina ]; then
   B=$2; mkdir -p publicado
-  for f in manifesto.json atualizador.ps1 Instalar-CobbleSpin.bat; do curl -fsS "https://raw.githubusercontent.com/$R/$B/$f" -o "$O/$f"; done
+  for f in manifesto.json atualizador.ps1; do curl -fsS "https://raw.githubusercontent.com/$R/$B/$f" -o "$O/$f"; done
   python3 assina.py "$O/manifesto.json" "$3" "$O/manifesto.assinado.json"
   python3 -c "import json,sys,hashlib;sys.exit(hashlib.sha512(open(sys.argv[2],'rb').read()).hexdigest()!=json.load(open(sys.argv[1]))['programa']['sha512'])" "$O/manifesto.json" "$O/atualizador.ps1"
   cp "$O/manifesto.json" "$O/manifesto.assinado.json" "$O/atualizador.ps1" publicado/;
