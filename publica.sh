@@ -14,7 +14,7 @@ if [ "$1" = --assina ]; then
   for f in manifesto.json atualizador.ps1 Instalar-CobbleSpin.bat; do curl -fsS "https://raw.githubusercontent.com/$R/$B/$f" -o "$O/$f"; done
   python3 assina.py "$O/manifesto.json" "$3" "$O/manifesto.assinado.json"
   python3 -c "import json,sys,hashlib;sys.exit(hashlib.sha512(open(sys.argv[2],'rb').read()).hexdigest()!=json.load(open(sys.argv[1]))['programa']['sha512'])" "$O/manifesto.json" "$O/atualizador.ps1"
-  cp "$O/manifesto.json" "$O/manifesto.assinado.json" "$O/atualizador.ps1" publicado/; cp "$O/Instalar-CobbleSpin.bat" "publicado/Instalar CobbleSpin.bat"
+  cp "$O/manifesto.json" "$O/manifesto.assinado.json" "$O/atualizador.ps1" publicado/;
   git add -A; git commit -qm "Publica a ${B#v}"; git push -q origin HEAD:main; rm -rf "$O" "$W"
   echo "publicada a ${B#v}. Pode levar ate 5 minutos para aparecer para todos."; exit 0
 fi
