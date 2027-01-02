@@ -126,9 +126,52 @@ function AchaInstancia($mr) {
   return ($achadas | Sort-Object versao, jogado, data -Descending | Select-Object -First 1)
 }
 # --- launcher oficial do Minecraft: e por ele que a pessoa entra com a conta
-function PastaMinecraft { return (Join-Path $env:APPDATA '.minecraft') }
-# dentro da .minecraft porque o launcher da loja grava la de verdade, e separada dos outros jogos da pessoa
-function PastaJogo { return (Join-Path (PastaMinecraft) 'cobblespin') }
+function PastaPadrao { return (Join-Path $env:APPDATA '.minecraft') }
+# a .minecraft que a pessoa escolheu em Configuracoes; vazio e a padrao
+function PastaMinecraft { $p = [string](LeConfig).pasta; if ($p -and (Test-Path -LiteralPath $p -PathType Container)) { return $p }; return (PastaPadrao) }
+# aceita a .minecraft, a pasta que tem ela dentro, ou a versions de dentro dela
+function AcertaMinecraft($p) {
+  if (-not $p) { return '' }; $p = $p.TrimEnd('\', '/')
+  foreach ($x in $p, (Join-Path $p '.minecraft'), $(if ((Split-Path $p -Leaf) -eq 'versions') { Split-Path $p -Parent })) {
+    if ($x -and (Test-Path -LiteralPath $x -PathType Container) -and ((Split-Path $x -Leaf) -eq '.minecraft' -or (Test-Path -LiteralPath (Join-Path $x 'launcher_profiles.json')) -or ((Test-Path -LiteralPath (Join-Path $x 'versions')) -and (Test-Path -LiteralPath (Join-Path $x 'libraries'))))) { return $x }
+  }
+  return ''
+}
+# troca a .minecraft; o jogo de antes fica onde estava e serve de origem para as configuracoes
+function GuardaMinecraft($p) {
+  $c = LeConfig; $antes = $(if ($S.jogo.pasta) { $S.jogo.pasta } else { PastaJogo }); if (JogoInstalado $antes) { $c.deonde = $antes }
+  $c.pasta = $p; $c.jeito = ''; $c.Remove('abrecom'); GravaConfig $c
+}
+# no Minecraft oficial tudo mora junto em versions/CobbleSpin: a versao, os mods e as configuracoes.
+# ate a 2.4.0 os mods ficavam em .minecraft/cobblespin; essa vale ate MudaPasta levar tudo
+function PastaVersao { return (Join-Path (PastaMinecraft) 'versions/CobbleSpin') }
+function PastaVelha { return (Join-Path (PastaMinecraft) 'cobblespin') }
+function PastaJogo { $n = PastaVersao; $v = PastaVelha; if (-not (JogoInstalado $n) -and (Test-Path -LiteralPath (Estado $v))) { return $v }; return $n }
+# a lista do que pusemos. Em versions/CobbleSpin o nome e outro: para o Windows, cobblespin.json e o CobbleSpin.json da versao sao o mesmo arquivo
+function Estado($p) { return (Join-Path $p $(if ((Split-Path (Split-Path $p -Parent) -Leaf) -eq 'versions') { 'cobblespin-launcher.json' } else { 'cobblespin.json' })) }
+# verdadeiro se ainda nao ha jogo ali, so o arquivo da versao
+function Intocada($p) { return (-not (Test-Path -LiteralPath $p) -or -not @(Get-ChildItem -Force -LiteralPath $p | Where-Object { $_.Name -notin 'CobbleSpin.json', 'CobbleSpin.jar' }).Count) }
+# leva quem instalou na pasta antiga para versions/CobbleSpin. Nada e apagado nem trocado: o que ja existir la fica, e o da antiga continua na antiga.
+# a lista vai por ultimo: se parar no meio, a proxima vez continua dali
+function MudaPasta {
+  $de = PastaVelha; $para = PastaVersao; $e = Estado $de
+  if (-not (Test-Path -LiteralPath $e) -or (JogoInstalado $para) -or (OficialAberto)) { return }
+  $j = JarJojo (Join-Path $de 'mods'); if ($j -and (EmUso $j.arquivo)) { return }
+  New-Item -ItemType Directory -Force -Path $para | Out-Null; $foi = @()
+  try {
+    foreach ($x in @(Get-ChildItem -Force -LiteralPath $de | Where-Object { $_.FullName -ne (Get-Item -LiteralPath $e).FullName })) {
+      $d = Join-Path $para $x.Name; if (Test-Path -LiteralPath $d) { Anota "ja existia, ficou na pasta antiga: $($x.Name)"; continue }
+      if ($x.PSIsContainer) { [IO.Directory]::Move($x.FullName, $d) } else { [IO.File]::Move($x.FullName, $d) }; $foi += , @($x.FullName, $d, $x.PSIsContainer)
+    }
+    $d = Estado $para; if (Test-Path -LiteralPath $d) { Remove-Item -Force -LiteralPath $d }; [IO.File]::Move($e, $d)
+  } catch {
+    Anota "nao consegui mudar a pasta agora: $($_.Exception.Message)"
+    foreach ($y in $foi) { try { if ($y[2]) { [IO.Directory]::Move($y[1], $y[0]) } else { [IO.File]::Move($y[1], $y[0]) } } catch { Anota "ficou na pasta nova: $($y[1])" } }
+    return
+  }
+  if (-not @(Get-ChildItem -Force -LiteralPath $de).Count) { Remove-Item -Force -LiteralPath $de }
+  Anota "jogo levado para $para"; PerfilCerto
+}
 function AchaOficial {
   foreach ($r in ${env:ProgramFiles(x86)}, $env:ProgramFiles) { if ($r) { $x = Join-Path $r 'Minecraft Launcher\MinecraftLauncher.exe'; if (Test-Path -LiteralPath $x) { return @{ abre = $x; exe = $x; perfis = 'launcher_profiles.json' } } } }
   try {
@@ -201,10 +244,13 @@ function AcertaPerfil {
     $f = Join-Path $S.via.raiz 'instance.cfg'; if (-not (Test-Path -LiteralPath $f)) { return }; $t = [IO.File]::ReadAllText($f); $n = $t -replace '(?m)^MaxMemAlloc=\d+', "MaxMemAlloc=$(1024 * (MemoriaJogo))"
     if ($n -ne $t) { [IO.File]::WriteAllText($f, $n) }; return
   }
-  $e = LeJson (Join-Path (PastaJogo) 'cobblespin.json'); if (-not $e -or -not $e.perfil) { return }
+  PerfilCerto
+  try { TiraAntiga $S.m.jogo.fabric } catch { Anota "versao antiga: $($_.Exception.Message)" }
+}
+function PerfilCerto {
+  $e = LeJson (Estado (PastaJogo)); if (-not $e -or -not $e.perfil) { return }
   $n = @('launcher_profiles.json', 'launcher_profiles_microsoft_store.json' | Where-Object { Test-Path -LiteralPath (Join-Path (PastaMinecraft) $_) })[0]
   try { PoePerfil @{ perfis = $(if ($n) { $n } else { 'launcher_profiles.json' }) } $e.perfil } catch { Anota "perfil: $($_.Exception.Message)" }
-  try { TiraAntiga $S.m.jogo.fabric } catch { Anota "versao antiga: $($_.Exception.Message)" }
 }
 # tira a versao que nos pusemos com o nome do Fabric. So se o arquivo e o nosso, igualzinho, e nenhum perfil da pessoa usa ela
 function TiraAntiga($v) {
@@ -218,10 +264,8 @@ function TiraAntiga($v) {
   if (@(Get-ChildItem -Force -LiteralPath $d | Where-Object { $_.PSIsContainer -or $_.Name -notin "$($v.antiga.id).json", "$($v.antiga.id).jar" }).Count) { return }
   Remove-Item -Recurse -Force -LiteralPath $d; Anota "versao com o nome antigo tirada: $d"
 }
-# o programa que a pessoa escolheu em Configuracoes, "Abrir o jogo com"; vazio e o padrao
-function AbreCom { $p = [string](LeConfig).abrecom; if ($p -and (Test-Path -LiteralPath $p -PathType Leaf)) { return $p }; return '' }
 # --- por onde a pessoa ja abre o Minecraft. Achado sozinho; ninguem precisa escolher nada
-# programas do PC, lidos dos atalhos da Area de Trabalho e do Menu Iniciar: serve para achar os launchers e para a lista "Ja uso outro programa"
+# programas do PC, lidos dos atalhos da Area de Trabalho e do Menu Iniciar: serve para achar os launchers
 function Programas {
   $l = @{}
   try {
@@ -240,7 +284,7 @@ function Programas {
   } catch { Anota "atalhos: $($_.Exception.Message)" }
   return , @($l.Values | Sort-Object nome)
 }
-function AchaExe($nome, $lugares) { foreach ($p in @($lugares) + @(AbreCom) + @($S.programas | ForEach-Object { $_.alvo })) { if ($p -and (($p -split '[\\/]')[-1] -eq $nome) -and (Test-Path -LiteralPath $p -PathType Leaf)) { return $p } }; return $null }
+function AchaExe($nome, $lugares) { foreach ($p in @($lugares) + @($S.programas | ForEach-Object { $_.alvo })) { if ($p -and (($p -split '[\\/]')[-1] -eq $nome) -and (Test-Path -LiteralPath $p -PathType Leaf)) { return $p } }; return $null }
 function AchaProgramaModrinth {
   try { $c = [string](Get-ItemProperty -LiteralPath 'Registry::HKEY_CLASSES_ROOT\modrinth\shell\open\command' -ErrorAction Stop).'(default)'; if ($c -match '^"([^"]+)"' -and (Test-Path -LiteralPath $Matches[1])) { return $Matches[1] } } catch { }
   return (AchaExe 'Modrinth App.exe' @((Join-Path $env:LOCALAPPDATA 'Modrinth App\Modrinth App.exe'), 'C:\Program Files\Modrinth App\Modrinth App.exe'))
@@ -271,15 +315,14 @@ function Vias {
     if ($i -or $exe) { $l += @{ id = 'modrinth'; nome = 'Modrinth'; exe = $exe; instancia = $i; pasta = $i.pasta; tem = [bool]$i; usado = $usado; direto = $true } }
   }
   $of = AchaOficial; $S.oficial = $of
-  if ($of) { $l += @{ id = 'oficial'; nome = 'launcher oficial'; exe = $of.exe; pasta = (PastaJogo); tem = (JogoInstalado); usado = [bool](ContaOficial) } }
-  # o da loja nao tem atalho com caminho, entao entra na lista de programas por aqui
-  if ($of -and -not $of.exe) { $S.programas = @(@($S.programas) + [pscustomobject]@{ nome = 'Minecraft Launcher'; alvo = ''; abre = 'oficial' } | Sort-Object nome) }
+  if ($of -and (PastaMinecraft) -eq (PastaPadrao)) { $l += @{ id = 'oficial'; nome = 'launcher oficial'; exe = $of.exe; pasta = (PastaJogo); tem = (JogoInstalado); usado = [bool](ContaOficial) } }
   return , @($l | Where-Object { $_ })
 }
 # o que ja tem o CobbleSpin vale mais; depois o que a pessoa usa; depois o que cai direto no jogo
 function EscolheVia {
-  $c = LeConfig; $l = Vias; $S.vias = $l; $meu = AbreCom; $v = $null
-  if ($meu) { $v = @($l | Where-Object { $_.exe -eq $meu })[0]; if (-not $v) { $v = @{ id = 'outro'; nome = [IO.Path]::GetFileNameWithoutExtension($meu); exe = $meu; pasta = (PastaJogo); tem = (JogoInstalado) } } }
+  $c = LeConfig; $l = Vias; $S.vias = $l; $v = $null
+  # escolheu a .minecraft: e la que fica. Sem o launcher oficial para abrir, a pessoa abre o dela
+  if ($c.pasta) { $v = @($l | Where-Object { $_.id -eq 'oficial' })[0]; if (-not $v) { $v = @{ id = 'pasta'; nome = ''; pasta = (PastaJogo); tem = (JogoInstalado) } } }
   if (-not $v -and $c.jeito) { $v = @($l | Where-Object { $_.id -eq $c.jeito })[0] }
   if (-not $v) { $nota = -1; foreach ($x in $l) { $n = 100 * [int]$x.tem + 10 * [int]$x.usado + [int][bool]$x.direto; if ($n -gt $nota) { $nota = $n; $v = $x } } }
   if (-not $v) { $v = @{ id = 'nenhum'; nome = ''; pasta = (PastaJogo); tem = (JogoInstalado) } }
@@ -318,17 +361,10 @@ function AbreModrinth {
 }
 function AbreJogo {
   try {
-    $meu = AbreCom; $of = $(if ($meu) { @{ abre = $meu; perfis = 'launcher_profiles.json' } } else { AchaOficial }); if (-not $of) { throw 'Não achei o launcher do Minecraft. Clique em Conferir.' }
-    $e = LeJson (Join-Path (PastaJogo) 'cobblespin.json'); if (-not $e -or -not $e.perfil) { throw 'A instalação ficou pela metade. Clique em Conferir.' }
-    if ($meu) {
-      try { PoePerfil $of $e.perfil } catch { Anota "perfil: $($_.Exception.Message)" }
-      if ($meu -like '*.exe') { Start-Process -FilePath $meu -WorkingDirectory (Split-Path $meu -Parent) } else { Start-Process -FilePath $meu }
-      Diz 'Escolha CobbleSpin no programa que abriu' 100
-    } else {
-      PoePerfil $of $e.perfil
-      Start-Process $of.abre
-      Diz 'Escolha CobbleSpin no Minecraft que abriu' 100
-    }
+    $so = $S.via.id -eq 'pasta'; $of = $(if ($so) { @{ perfis = 'launcher_profiles.json' } } else { AchaOficial }); if (-not $of) { throw 'Não achei o launcher do Minecraft. Clique em Conferir.' }
+    $e = LeJson (Estado (PastaJogo)); if (-not $e -or -not $e.perfil) { throw 'A instalação ficou pela metade. Clique em Conferir.' }
+    PoePerfil $of $e.perfil
+    if ($so) { Diz 'Abra o seu Minecraft e escolha CobbleSpin' 100 } else { Start-Process $of.abre; Diz 'Escolha CobbleSpin no Minecraft que abriu' 100 }
   } catch { Anota "jogar: $($_ | Out-String)"; Diz $_.Exception.Message 0 } finally { $S.fim = $true }
 }
 
@@ -505,7 +541,7 @@ function AbreDireto {
 function TrazDoModrinth($de, $para) {
   $j = JarJojo (Join-Path $de 'mods'); if ($j -and (EmUso $j.arquivo)) { throw 'Feche o jogo para eu levar as suas configurações.' }
   Diz 'Trazendo as suas configurações' 0
-  $fora = 'logs', 'crash-reports', '.mixin.out', 'debug'; $de = (Get-Item -LiteralPath $de).FullName
+  $fora = 'logs', 'crash-reports', '.mixin.out', 'debug'; $de = (Get-Item -LiteralPath $de).FullName; $lista = Split-Path (Estado $de) -Leaf; if ($lista -ne 'cobblespin.json') { $fora += 'CobbleSpin.json', 'CobbleSpin.jar' }
   $pend = New-Object Collections.Queue; $pend.Enqueue($de); $arqs = @(); $pastas = @()
   while ($pend.Count) {
     $d = $pend.Dequeue()
@@ -522,10 +558,11 @@ function TrazDoModrinth($de, $para) {
   foreach ($p in $pastas) { New-Item -ItemType Directory -Force -Path (Join-Path $tmp $p.Substring($de.Length + 1)) | Out-Null }
   $i = 0
   foreach ($a in $arqs) {
-    $i++; $S.pct = 100 * $i / $arqs.Count; $d = Join-Path $tmp $a.FullName.Substring($de.Length + 1); $feito = $false
+    $i++; $S.pct = 100 * $i / $arqs.Count; $d = Join-Path $tmp $(if ($a.FullName -eq (Join-Path $de $lista)) { Split-Path (Estado $para) -Leaf } else { $a.FullName.Substring($de.Length + 1) }); $feito = $false
     if ($a.Name -match '\.(jar|zip)(\.disabled)?$') { try { New-Item -ItemType HardLink -Path $d -Target $(if ($PSVersionTable.PSVersion.Major -lt 6) { [Management.Automation.WildcardPattern]::Escape($a.FullName) } else { $a.FullName }) -ErrorAction Stop | Out-Null; $feito = $true } catch { } }
     if (-not $feito) { Copy-Item -Force -LiteralPath $a.FullName -Destination $d }
   }
+  if (Test-Path -LiteralPath $para) { Remove-Item -Recurse -Force -LiteralPath $para }  # so havia o arquivo da versao, que volta logo depois
   Move-Item -LiteralPath $tmp -Destination $para
   Anota "trazido de: $de ($($arqs.Count) arquivos)"
 }
@@ -533,13 +570,13 @@ function TemEspaco($p, $tam) {
   $livre = $null; try { $livre = (New-Object IO.DriveInfo ([IO.Path]::GetPathRoot($p))).AvailableFreeSpace } catch { return }
   $quer = $tam + 1GB; if ($livre -lt $quer) { throw ('Falta espaço no disco: precisa de {0:0.0} GB livres e tem {1:0.0} GB.' -f ($quer / 1GB), ($livre / 1GB)) }
 }
-function JogoInstalado($p = (PastaJogo)) { return [bool]((Test-Path -LiteralPath (Join-Path $p 'cobblespin.json')) -and (JarJojo (Join-Path $p 'mods'))) }
+function JogoInstalado($p = (PastaJogo)) { return [bool]((Test-Path -LiteralPath (Estado $p)) -and (JarJojo (Join-Path $p 'mods'))) }
 
 # --- jogo: deixa a instancia igual a versao publicada, sem tocar em mundo, opcoes ou mod que a pessoa colocou
 function AtualizaJogo($pasta, $m, $v) {
   $nova = [version]$m.versao; $jar = JarJojo (Join-Path $pasta 'mods')
   if ($jar -and $jar.versao -gt $nova) { return @{ estado = 'maisnova'; versao = "$($jar.versao)" } }
-  $fe = Join-Path $pasta 'cobblespin.json'; $est = LeJson $fe
+  $fe = Estado $pasta; $est = LeJson $fe
   New-Item -ItemType Directory -Force -Path (Join-Path $pasta 'mods') | Out-Null
   if ($v.id -eq 'modrinth') { if ($(if ($est) { $est.loader } else { $m.jogo.loader_antigo }) -ne $m.jogo.loader) { return @{ estado = 'instalar'; versao = "$($jar.versao)"; traz = $true } } }  # la quem troca o Fabric e o Modrinth
   elseif ($v.raiz) { PoeInstancia $v $m }
@@ -668,16 +705,16 @@ function Trabalha {
     }
     # jogo
     try {
-      $v = EscolheVia; $p = $v.pasta; $i = $v.instancia
+      MudaPasta; $v = EscolheVia; $p = $v.pasta; $i = $v.instancia
       if ($i) {
         $r = $(if ($m) { AtualizaJogo $i.pasta $m $v } else { @{ estado = 'semrede'; versao = "$($i.versao)" } })
         $r.id = $i.id; $r.modrinth = $true; if ($r.estado -ne 'instalar') { $r.pasta = $i.pasta }; $S.jogo = $r
       }
-      elseif ($v.id -eq 'modrinth' -or -not (JogoInstalado $p)) { $S.jogo = @{ estado = 'instalar'; traz = $v.id -ne 'modrinth' -and -not (Test-Path -LiteralPath $p) -and [bool](DeOnde $v) } }
+      elseif ($v.id -eq 'modrinth' -or -not (JogoInstalado $p)) { $S.jogo = @{ estado = 'instalar'; traz = $v.id -ne 'modrinth' -and (Intocada $p) -and [bool](DeOnde $v) } }
       else {
         $r = $(if ($m) { AtualizaJogo $p $m $v } else { @{ estado = 'semrede'; versao = "$((JarJojo (Join-Path $p 'mods')).versao)" } })
         $r.pasta = $p; $r.multi = [bool]$v.raiz
-        if (Direto) { if ($m -and $r.estado -ne 'aberto') { PoeMinecraft $m }; if ($r.estado -in 'pronto', 'maisnova', 'semrede' -and -not (AbreCom) -and -not (TemConta)) { $r.estado = 'entrar' } }
+        if (Direto) { if ($m -and $r.estado -ne 'aberto') { PoeMinecraft $m }; if ($r.estado -in 'pronto', 'maisnova', 'semrede' -and -not (TemConta)) { $r.estado = 'entrar' } }
         elseif ($r.estado -ne 'aberto' -and $v.id -eq 'nenhum') { $r.estado = 'semlauncher' }
         $S.jogo = $r; if ($r.estado -ne 'aberto') { AcertaPerfil }
       }
@@ -704,19 +741,19 @@ function Trabalha {
 }
 
 # de onde trazer configuracoes, mundos e mods extras, quando a pessoa ja tinha o CobbleSpin em outro lugar
-function DeOnde($v) { $i = AchaInstancia (AchaModrinth); if ($i) { return $i.pasta }; if ($v.raiz -and (JogoInstalado)) { return (PastaJogo) }; return $null }
+function DeOnde($v) { $o = [string](LeConfig).deonde; if ($o -and $o -ne $v.pasta -and (JogoInstalado $o)) { return $o }; $i = AchaInstancia (AchaModrinth); if ($i) { return $i.pasta }; if ($v.raiz -and (JogoInstalado)) { return (PastaJogo) }; return $null }
 # Primeira instalacao: traz o que a pessoa tinha no Modrinth, baixa o resto e deixa o launcher oficial pronto
 function Instala {
   try {
     Diz 'Preparando a instalação' 0
-    $m = BuscaManifesto; $S.m = $m; $S.publicada = $m.versao; $v = EscolheVia; $p = $v.pasta
+    $m = BuscaManifesto; $S.m = $m; $S.publicada = $m.versao; MudaPasta; $v = EscolheVia; $p = $v.pasta
     if ($v.id -eq 'modrinth') { if (Importa $m) { Trabalha }; return }
-    if (-not (Test-Path -LiteralPath $p)) { $i = DeOnde $v; if ($i) { TrazDoModrinth $i $p } }
+    if (Intocada $p) { $i = DeOnde $v; if ($i) { TrazDoModrinth $i $p } }
     $r = AtualizaJogo $p $m $v; $r.pasta = $p; $r.multi = [bool]$v.raiz
     if ($r.estado -eq 'aberto') { $S.jogo = $r; Diz 'Feche o jogo e clique em Conferir.' 0; return }
-    if (Direto) { PoeMinecraft $m; if (-not (AbreCom) -and -not (TemConta)) { $r.estado = 'entrar' } }
+    if (Direto) { PoeMinecraft $m; if (-not (TemConta)) { $r.estado = 'entrar' } }
     elseif (-not $v.raiz) {
-      $of = $S.oficial; if ($v.id -eq 'nenhum') { $r.estado = 'semlauncher' }
+      $of = $(if ($v.id -eq 'oficial') { $S.oficial }); if ($v.id -eq 'nenhum') { $r.estado = 'semlauncher' }
       try { PoePerfil $(if ($of) { $of } else { @{ perfis = 'launcher_profiles.json' } }) $m.jogo.fabric.id } catch { Anota "perfil: $($_.Exception.Message)" }  # o JOGAR tenta de novo
     }
     Remove-Item -Recurse -Force -LiteralPath $Baixando -ErrorAction SilentlyContinue
@@ -897,7 +934,7 @@ function LigaPacote($k, $pasta, $liga) {
   foreach ($a in ArquivosPacote $k) {
     $f = Join-Path $pasta $a; $de = $(if ($liga) { "$f.disabled" } else { $f }); $para = $(if ($liga) { $f } else { "$f.disabled" })
     if (Test-Path -LiteralPath $de) { Move-Item -Force -LiteralPath $de -Destination $para }
-    elseif ($liga -and -not (Test-Path -LiteralPath $f)) { $fe = Join-Path $pasta 'cobblespin.json'; $e = LeJson $fe; if ($e) { $e.arquivos.PSObject.Properties.Remove($a); GravaJson $fe $e }; $S.confere = $true }
+    elseif ($liga -and -not (Test-Path -LiteralPath $f)) { $fe = Estado $pasta; $e = LeJson $fe; if ($e) { $e.arquivos.PSObject.Properties.Remove($a); GravaJson $fe $e }; $S.confere = $true }
   }
 }
 if ($SoNucleo) { return }
