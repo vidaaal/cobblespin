@@ -1708,7 +1708,7 @@ $MONOCRAFT_BOLD = 'AAEAAAASAQAABAAgRkZUTaqLBR0AAAEsAAAAHEdERUYG2AuPAAABSAAAACRHU
       </Grid.ColumnDefinitions>
 
       <!-- Coluna Esquerda: Servidor -->
-      <Border Grid.Column="0" Style="{StaticResource CardPainel}" VerticalAlignment="Stretch">
+      <Border x:Name="CfgCartao" Grid.Column="0" Style="{StaticResource CardPainel}" VerticalAlignment="Stretch">
        <DockPanel LastChildFill="False">
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
          <Border Width="28" Height="28" CornerRadius="7" Background="#102C22" BorderBrush="#34D16A" BorderThickness="1" Margin="0,0,10,0">
@@ -1726,7 +1726,7 @@ $MONOCRAFT_BOLD = 'AAEAAAASAQAABAAgRkZUTaqLBR0AAAEsAAAAHEdERUYG2AuPAAABSAAAACRHU
 
         <!-- Endereco (quem so joga) -->
         <StackPanel x:Name="CfgEnd" DockPanel.Dock="Top" Margin="0,0,0,14">
-         <TextBlock Text="Endereço do servidor" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="12.5" Foreground="#F2FAFF"/>
+         <TextBlock Text="Endereço do servidor" Margin="0,0,0,8" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="12.5" Foreground="#F2FAFF"/>
          <DockPanel>
           <Button x:Name="SalvaEnd" DockPanel.Dock="Right" Style="{StaticResource ChipVerde}" Height="37" VerticalAlignment="Center" Tag="&#xE74E;" Content="Salvar" Margin="8,1,0,0"/>
           <TextBox x:Name="End" Style="{StaticResource Campo}" Padding="10,0" Height="36" VerticalContentAlignment="Center" VerticalAlignment="Center" AutomationProperties.Name="Endereço do servidor"/>
@@ -1936,7 +1936,7 @@ $MONOCRAFT_BOLD = 'AAEAAAASAQAABAAgRkZUTaqLBR0AAAEsAAAAHEdERUYG2AuPAAABSAAAACRHU
         <DockPanel VerticalAlignment="Center">
          <Rectangle Width="5" Height="15" Fill="#34D16A" Margin="0,0,8,0"/>
          <TextBlock Style="{StaticResource Cab}" FontSize="15.5" Text="SERVIDOR"/>
-         <Rectangle Width="4" Height="4" Fill="#20D3B8" Margin="10,1,10,0" VerticalAlignment="Center"/>
+         <Rectangle x:Name="PtoTxtSrv" Width="4" Height="4" Fill="#20D3B8" Margin="10,1,10,0" VerticalAlignment="Center"/>
          <TextBlock x:Name="TxtSrv" Foreground="{StaticResource Fraco}" FontSize="11" Margin="0,1,12,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
         </DockPanel>
        </DockPanel>
@@ -2297,7 +2297,7 @@ function Pinta {
   }
   $ui.Ligar.Visibility = $(if ($dono) { 'Visible' } else { 'Collapsed' }); $ui.AbaConsole.Visibility = $ui.Ligar.Visibility
   if (-not $dono -and $ui.AbaConsole.IsChecked) { $ui.AbaInicio.IsChecked = $true }
-  $ui.TxtSrv.Text = $t; $ui.TxtSrv.ToolTip = $(if ($s2.pasta) { "$t`n$($s2.msg)`n$($s2.pasta)".Replace("`n`n", "`n") } else { $t }); $ui.TxtLigar.Text = $b; $ui.Ligar.IsEnabled = $ok -and $fim
+  $ui.PtoTxtSrv.Visibility = $(if ($t) { 'Visible' } else { 'Collapsed' }); $ui.TxtSrv.Text = $t; $ui.TxtSrv.ToolTip = $(if ($s2.pasta) { "$t`n$($s2.msg)`n$($s2.pasta)".Replace("`n`n", "`n") } else { $t }); $ui.TxtLigar.Text = $b; $ui.Ligar.IsEnabled = $ok -and $fim
   SetaBadge $ui.BadgeSrv $ui.BadgeSrvT $ui.PtoSrv $bs $cor $bsF $bsB $bsT
   $ui.PtoLigar.Visibility = $(if ($b -eq 'Servidor ligado') { 'Visible' } else { 'Collapsed' })
   $script:botaoSrv = $b
@@ -2423,7 +2423,7 @@ function PintaMemoria($grade, $agora, $opcoes, $autoTxt, $muda) {
   }
 }
 function PintaConfig {
-  $p = $S.srv.pasta; $c = LeConfig; $ui.CfgSrv.Visibility = $(if ($p) { 'Visible' } else { 'Collapsed' }); $ui.CfgEnd.Visibility = $(if ($p) { 'Collapsed' } else { 'Visible' }); $ui.CfgPasta.Visibility = $(if (Dono) { 'Visible' } else { 'Collapsed' })
+  $p = $S.srv.pasta; $c = LeConfig; $ui.CfgSrv.Visibility = $(if ($p) { 'Visible' } else { 'Collapsed' }); $ui.CfgEnd.Visibility = $(if ($p) { 'Collapsed' } else { 'Visible' }); $ui.CfgPasta.Visibility = $(if (Dono) { 'Visible' } else { 'Collapsed' }); $ui.CfgCartao.VerticalAlignment = $(if (Dono) { 'Stretch' } else { 'Top' })
   $ui.SrvPasta.Text = $(if ($p) { $p } else { "Não achei: $($c.servidor)" }); $ui.AbrirSrv.IsEnabled = [bool]$p; $ui.End.Text = "$($c.endereco)"; $ui.Trocando.IsChecked = -not $c.fotoparada
   $v = $S.via; $muda = [bool](AbreCom) -or [bool]$c.jeito
   $ui.AbreComTxt.Text = $(if (-not $v) { 'Procurando...' } elseif (AbreCom) { [IO.Path]::GetFileNameWithoutExtension((AbreCom)) } elseif ($c.jeito -eq 'oficial') { 'Minecraft' } elseif ($v.id -eq 'nenhum') { 'Não achei o Minecraft neste PC.' } else { 'Automático' }); $ui.AbreComTxt.ToolTip = $v.exe
