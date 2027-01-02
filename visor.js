@@ -47,8 +47,8 @@ void main(){ vec4 c = texture(T, t);
     const aro = (T, lados = 72) => { const p = [], u = []; for (let i = 0; i < lados; i++) { const a = i / lados * 2 * Math.PI, b = (i + 1) / lados * 2 * Math.PI, q = 32767; p.push(Math.cos(a)*q,0,Math.sin(a)*q, Math.cos(b)*q,0,Math.sin(b)*q, Math.cos(b)*q,-q,Math.sin(b)*q, Math.cos(a)*q,-q,Math.sin(a)*q); u.push(0,0, 65535,0, 65535,65535, 0,65535); }
       return { n: lados, f: 1, d: 1, k: 1, T, E: vazia, plano: true, p: guarda(gl.ARRAY_BUFFER, new Int16Array(p)), u: guarda(gl.ARRAY_BUFFER, new Uint16Array(u)), i: guarda(gl.ELEMENT_ARRAY_BUFFER, indices(lados)) }; };
     let pj;
-    function limpa(alto) {
-      const r = Math.min(devicePixelRatio || 1, 2), w = Math.round(tela.clientWidth * r), h = Math.round(tela.clientHeight * r);
+    function limpa(alto, teto = 2) {
+      const r = Math.min(devicePixelRatio || 1, teto), w = Math.round(tela.clientWidth * r), h = Math.round(tela.clientHeight * r);
       if (tela.width !== w || tela.height !== h) { tela.width = w; tela.height = h; }
       gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); pj = perspectiva(alto, w / Math.max(h, 1)); gl.uniformMatrix4fv(U.pj, false, pj);
     }

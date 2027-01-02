@@ -8,6 +8,9 @@ const baixados = {}, dados = g => baixados[g] ??= fetch(`dados/${g}.json`).then(
 // cada grupo tem uma folha com 6 retratos por linha
 const retrato = (g, i) => { const l = Math.ceil(C[g].s.length / 6); return `<span class="sprite" style="background-image:url(skins/${g}.webp);background-size:600% auto;background-position:${i % 6 * 20}% ${l > 1 ? Math.floor(i / 6) / (l - 1) * 100 : 0}%"></span>`; };
 
+/* ponte entre o palco e cena.js: mira da câmera, abertura e quem está na frente */
+const Palco = { lado: 0, alto: 0, longe: 0, espera: document.documentElement.classList.contains('abrindo'), troca: null, prontos: () => 0, solta: null, liga: null };
+
 /* ---------- palco da abertura: todas as skins numa fila sem fim ---------- */
 {
   // as da frente têm animação própria; as outras vêm atrás, coleção por coleção
@@ -15,15 +18,18 @@ const retrato = (g, i) => { const l = Math.ceil(C[g].s.length / 6); return `<spa
   const VIVAS = new Set(P.map(x => x[0]));
   for (const g of ['jjk', 'yokai', 'mecha', 'pecados', 'brickmon', 'neon', 'p3', 'selva', 'astralis', 'op', 'circo', 'project', 'p5', 'doces', 'kny', 'joaillerie', 'relogio', 'p1', 'whatif', 'naruto', 'faroeste', 'p4', 'volta', 'db', 'overworld', 'torneio', 'p7', 'shrek', 'mares', 'sw', 'veu', 'p6', 'reino', 'boss', 'segredo']) for (const s of C[g].s) if (!VIVAS.has(s[0])) P.push([s[0], g]);
   const N = P.length, passo = Math.PI / 4, tela = $('palco'), V = Visor.cria(tela), modelos = new Map();
-  let alvo = 0, onde = 0, puxa = null, visto = true, mexeu = performance.now(), sombra, disco, aro, quadro = 0, antes = 0, escrita;
+  let alvo = Palco.espera ? 4 : 0, onde = alvo, puxa = null, visto = true, mexeu = performance.now(), sombra, disco, aro, quadro = 0, antes = 0, escrita;
   const item = i => P[((i % N) + N) % N];
   function placa() {
-    const i = Math.round(onde); if (i === escrita) return; escrita = i;
-    const [id, g] = item(i), s = C[g].s.find(x => x[0] === id); $('placa').style.setProperty('--cor', cor(s[3]));
+    const i = Math.round(onde); if (i === escrita || (escrita !== undefined && Math.abs(alvo - onde) > 1.2)) return; escrita = i;
+    const [id, g] = item(i), s = C[g].s.find(x => x[0] === id); Palco.agora = [s[1], C[g].c]; Palco.troca?.(s[1], C[g].c);
     $('placa').innerHTML = `<strong>${seguro(s[1])}</strong><span>${seguro(s[2])}, ${seguro(C[g].n)}</span>`; $('qual').textContent = `${((i % N) + N) % N + 1} de ${N} `;
   }
   const anda = n => { alvo = Math.round(alvo) + n; mexeu = performance.now(); pede(); };
   $('palco-vai').onclick = () => anda(1); $('palco-volta').onclick = () => anda(-1); placa();
+  Palco.prontos = () => [0, 1, 2, 3, 4].filter(i => modelos.get(i)?.pronto).length;
+  Palco.solta = () => { Palco.espera = false; alvo = 0; mexeu = performance.now() + 2200; pede(); };
+  Palco.liga = sim => { if (visto !== sim) { visto = sim; mexeu = performance.now(); pede(); } };
   function pede() { if (!quadro && V && disco) quadro = requestAnimationFrame(pinta); }
   // só ficam na memória as skins perto da frente; as de trás são trocadas onde ninguém vê
   function busca() {
@@ -39,10 +45,10 @@ const retrato = (g, i) => { const l = Math.ceil(C[g].s.length / 6); return `<spa
   function pinta(agora) {
     quadro = 0; if (!visto) return;
     const dt = Math.min(50, agora - antes); antes = agora;
-    if (!calmo && !puxa && agora - mexeu > 3800 && document.visibilityState === 'visible') anda(1);
+    if (!calmo && !puxa && !Palco.espera && agora - mexeu > 4600 && document.visibilityState === 'visible') anda(1);
     onde += (alvo - onde) * (calmo ? 1 : 1 - Math.exp(-dt / (puxa ? 45 : 190))); if (Math.abs(alvo - onde) < .0005) onde = alvo;
     placa(); busca();
-    V.limpa(.62); const cam = mult(move(0, -.98, -8.3), giraX(.25)), t = calmo ? 0 : agora / 1000; let nascendo = false;
+    V.limpa(.62, 1.6); const cam = mult(move(0, -.98 + Palco.alto * .3, -8.9 - Palco.longe), mult(giraX(.25 + Palco.alto * .06), giraY(Palco.lado * .14))), t = calmo ? 0 : agora / 1000; let nascendo = false;
     V.desenha(aro, mult(cam, mult(move(0, -.01, 0), escala(2.72, .3, 2.72))));
     V.desenha(disco, mult(cam, mult(giraY(-onde * passo), escala(2.72))));
     const L = [];
@@ -73,7 +79,6 @@ const retrato = (g, i) => { const l = Math.ceil(C[g].s.length / 6); return `<spa
       if (e.type === 'pointerup' && Math.abs(andou) < 6) { const x = (e.clientX - tela.getBoundingClientRect().left) / tela.clientWidth; anda(x < .36 ? -1 : x > .64 ? 1 : 0); }
       else anda(-Math.max(-8, Math.min(8, Math.round(solto * 5 / tela.clientWidth * 320))));
     };
-    const vigia = new IntersectionObserver(([e]) => { visto = e.isIntersecting; if (visto) { mexeu = performance.now(); pede(); } }); vigia.observe(tela);
     const mede = new ResizeObserver(pede); mede.observe(tela);
   }
 }
@@ -96,28 +101,28 @@ const retrato = (g, i) => { const l = Math.ceil(C[g].s.length / 6); return `<spa
     $('subs').innerHTML = ABAS[aba][1].map(x => `<button class="chip" data-g="${x}" style="--cor:${C[x].c}" aria-pressed="${x === g}">${seguro(C[x].n)}</button>`).join('');
     $('como').textContent = ABAS[aba][2](g);
     const cabem = innerWidth < 600 ? 6 : innerWidth < 961 ? 8 : 10;
-    $('grade').innerHTML = C[g].s.slice(0, todas ? 999 : cabem).map((s, i) => `<button data-n="${i}">${retrato(g, i)}<strong>${seguro(s[1])}</strong><small>${s[3]}</small></button>`).join('');
+    $('grade').innerHTML = C[g].s.slice(0, todas ? 999 : cabem).map((s, i) => `<button data-n="${i}" style="--cor:${C[g].c};--i:${i % 10}">${retrato(g, i)}<strong>${seguro(s[1])}</strong><small>${s[3]}</small></button>`).join('');
     $('mais').hidden = todas || C[g].s.length <= cabem; $('mais').textContent = `Ver as ${C[g].s.length} de ${C[g].n}`;
   }
   $('abas').onclick = e => { const b = e.target.closest('button'); if (!b) return; aba = +b.dataset.i; g = ABAS[aba][1][0]; todas = false; mostra(); $('abas').children[aba].focus({ preventScroll: true }); };
   $('subs').onclick = e => { const b = e.target.closest('button'); if (!b) return; g = b.dataset.g; todas = false; mostra(); $('subs').querySelector(`[data-g=${g}]`).focus({ preventScroll: true }); };
   $('grade').onclick = e => { const b = e.target.closest('button'); if (b) { g = $('subs').querySelector('[aria-pressed=true]').dataset.g; D.showModal(); abre(+b.dataset.n); } };
-  $('novas').innerHTML = NOVAS.map(x => `<h3 style="--cor:${C[x].c}">${seguro(C[x].n)}</h3><div class="grade">${C[x].s.map((s, i) => `<button data-g="${x}" data-n="${i}">${retrato(x, i)}<strong>${seguro(s[1])}</strong><small>${seguro(s[2])}</small></button>`).join('')}</div>`).join('');
+  $('novas').innerHTML = NOVAS.map(x => `<h3 style="--cor:${C[x].c}"><span>${seguro(C[x].n)}</span></h3><div class="grade">${C[x].s.map((s, i) => `<button data-g="${x}" data-n="${i}" style="--cor:${C[x].c};--i:${i % 5}">${retrato(x, i)}<strong>${seguro(s[1])}</strong><small>${seguro(s[2])}</small></button>`).join('')}</div>`).join('');
   $('novas').onclick = e => { const b = e.target.closest('button'); if (b) { g = b.dataset.g; D.showModal(); abre(+b.dataset.n); } };
   $('velhas').textContent = `Ver as outras ${Object.entries(C).reduce((t, [k, v]) => t + (NOVAS.includes(k) ? 0 : v.s.length), 0)} skins`;
-  $('velhas').onclick = () => { $('velhas').remove(); $('outras').hidden = false; $('abas').firstChild.focus({ preventScroll: true }); };
+  $('velhas').onclick = () => { $('velhas').remove(); $('outras').hidden = false; $('outras').classList.add('entra'); $('abas').firstChild.focus({ preventScroll: true }); };
   $('mais').onclick = () => { const n = $('grade').children.length; todas = true; mostra(); $('grade').children[n].focus({ preventScroll: true }); };
   mostra();
 
-  const D = $('ver'), T = $('ver-tela'); let V, m, vez = 0, lado = .5, cima = .16, puxa = null, quadro = 0;
+  const D = $('ver'), T = $('ver-tela'); let V, m, vez = 0, lado = .5, cima = .16, puxa = null, quadro = 0, giro = 0;
   const pede = () => { if (!quadro && D.open && V && m) quadro = requestAnimationFrame(pinta); };
-  function pinta() { quadro = 0; if (!D.open || !m) return; if (!puxa && !calmo) lado += .006; V.limpa(.6); const s = 1 / Math.max(m.h, m.w * .86); V.desenha(m, mult(mult(mult(move(0, 0, -2.15), giraX(cima)), giraY(lado)), mult(escala(s), move(0, -m.h / 2, 0)))); pede(); }
+  function pinta() { quadro = 0; if (!D.open || !m) return; if (!puxa && !calmo) { lado += .006 + giro; giro *= .93; } V.limpa(.6); const s = 1 / Math.max(m.h, m.w * .86); V.desenha(m, mult(mult(mult(move(0, 0, -2.15), giraX(cima)), giraY(lado)), mult(escala(s), move(0, -m.h / 2, 0)))); pede(); }
   async function abre(n) {
     const l = C[g].s; aberto = (n + l.length) % l.length; const s = l[aberto], v = ++vez;
-    D.style.setProperty('--cor', cor(s[3])); $('ver-nome').textContent = s[1]; $('ver-rar').textContent = `${s[3]}, skin de ${s[2]}`; $('ver-texto').textContent = (s[4] ? s[4] + ' ' : '') + (s[3] === 'Bônus' ? 'Vem de presente pra quem completa a coleção.' : ganha(g, s));
+    D.style.setProperty('--cor', cor(s[3])); D.style.setProperty('--aura', C[g].c); $('ver-nome').textContent = s[1]; $('ver-rar').textContent = `${s[3]}, skin de ${s[2]}`; $('ver-texto').textContent = (s[4] ? s[4] + ' ' : '') + (s[3] === 'Bônus' ? 'Vem de presente pra quem completa a coleção.' : ganha(g, s));
     V ??= Visor.cria(T); if (!V) { T.style.display = 'none'; return; }
     if (m) { V.solta(m); m = null; } V.limpa(.6); lado = .5; cima = .16;
-    try { const novo = await V.malha((await dados(g))[s[0]]); if (v !== vez) return V.solta(novo); m = novo; pede(); } catch { if (v === vez) $('ver-texto').textContent = 'Não deu pra carregar essa skin em 3D. Confira a internet e tente de novo.'; }
+    try { const novo = await V.malha((await dados(g))[s[0]]); if (v !== vez) return V.solta(novo); m = novo; if (!calmo) { lado = -2.6; giro = .21; } pede(); } catch { if (v === vez) $('ver-texto').textContent = 'Não deu pra carregar essa skin em 3D. Confira a internet e tente de novo.'; }
   }
   $('ver-vai').onclick = () => abre(aberto + 1); $('ver-volta').onclick = () => abre(aberto - 1); $('ver-fecha').onclick = () => D.close();
   D.onclick = e => { if (e.target === D) D.close(); };
@@ -129,15 +134,28 @@ const retrato = (g, i) => { const l = Math.ceil(C[g].s.length / 6); return `<spa
 
 /* ---------- textos em lista ---------- */
 const LUGARES = [
+    ['chegada', 'Ilha do Anzol', 'A primeira das dez ilhas da Liga dos Animes.'],
   ['spawn', 'Vila do spawn', 'A cidade onde todo mundo se encontra.'],
-  ['ilha', 'Ilha do Anzol', 'A primeira das dez ilhas da Liga dos Animes.'],
   ['cairo', 'Cairo à Meia-Noite', 'A ilha do sexto líder da Liga.'],
   ['ginasio', 'Forja do Vulcão', 'Um dos cinco ginásios escondidos no Mundo de Exploração.'],
   ['museu', 'Museu das Skins', 'Quem ganha uma skin vê a estátua dela aparecer.'],
   ['alameda', 'Alameda das Lendas', 'Uma rua com seis mundos inventados.'],
 ];
-const lugar = n => { const [i, t, d] = LUGARES[n]; $('foto').src = `img/${i}.webp`; $('foto').alt = `${t}, dentro do servidor`; $('foto-texto').textContent = d; [...$('lugares').children].forEach((b, k) => b.setAttribute('aria-pressed', k === n)); };
-$('lugares').innerHTML = LUGARES.map(([, t], i) => `<button data-i="${i}">${t}</button>`).join('');
+$('lugares').innerHTML = LUGARES.map(([, t], i) => `<button data-i="${i}"><span>${t}</span></button>`).join('');
+let noLugar = -1;
+const lugar = n => {
+  if (n === noLugar) return; const [i, t, d] = LUGARES[n], primeiro = noLugar < 0; noLugar = n;
+  $('foto-texto').textContent = d; [...$('lugares').children].forEach((b, k) => b.setAttribute('aria-pressed', k === n));
+  const nova = new Image(1920, 1080); nova.src = `img/${i}.webp`; nova.alt = '';
+  if (primeiro) return;
+  nova.decode().catch(() => {}).then(() => {
+    if (noLugar !== n) return; const F = $('fundo'); F.append(nova);
+    const limpa = () => { while (F.firstChild !== nova && F.contains(nova)) F.firstChild.remove(); };
+    if (calmo) return limpa();
+    nova.animate([{ clipPath: 'inset(0 0 0 100%)', transform: 'scale(1.18)' }, { clipPath: 'inset(0)', transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.76,0,.18,1)' }).onfinish = limpa;
+    $('foto-texto').animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 250, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' });
+  });
+};
 $('lugares').onclick = e => { const b = e.target.closest('button'); if (b) { lugar(+b.dataset.i); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calmo ? 'auto' : 'smooth' }); } };
 lugar(0);
 
@@ -168,12 +186,6 @@ $('tres').innerHTML = [
 ].map(([i, n, c, casas, eq, look]) => { const k = noMes(i, 'Chave Lendária'), ic = i === 'zenite' ? 'Ferramentas de netherite' : i === 'aurora' ? 'Armadura de diamante encantada' : 'Armadura de diamante'; return `<article style="--c:${c}"><img src="img/e-${i}.webp" alt="Emblema do VIP ${n}" width="640" height="640" loading="lazy"><h3>${n}</h3><p>${look}</p>
   <ul>${[['Chave Lendária', k, k > 1 ? 'lendários à sua escolha' : 'lendário à sua escolha'], ['Bola Ultra', numero(noMes(i, 'Bola Ultra')), 'Bolas Ultra'], ['Bola Mestra', noMes(i, 'Bola Mestra'), 'Bolas Mestras'], ['casa', '+' + casas, 'casas salvas']].map(([f, q, t]) => `<li>${figura(f)}<span><b>${q}</b> ${t}</span></li>`).join('')}<li>${figura(ic)}<span>${eq}</span></li></ul>
   <details><summary>Ver tudo que vem</summary>${KITS[i].map((l, v) => `<h4>${['Todo dia', 'Toda semana', 'Todo mês'][v]}</h4><dl>${l.map(([x, q]) => `<div><dt>${figura(x)}${x === 'Chave Lendária' ? 'Chave Lendária: ' + { lume: 'Bronze', aurora: 'Bronze e Prata', zenite: 'Bronze, Prata e Ouro' }[i] : x}</dt><dd>${q}</dd></div>`).join('')}</dl>`).join('')}</details></article>`; }).join('');
-/* no PC os três abrem juntos, pra comparar */
-$('tres').querySelectorAll('summary').forEach(x => x.addEventListener('click', e => {
-  if (!matchMedia('(min-width:961px)').matches) return;
-  e.preventDefault(); const abre = !x.parentNode.open; $('tres').querySelectorAll('details').forEach(d => { d.open = abre; });
-}));
-
 $('jeitos').innerHTML = [
   ['Raids e colossos', 'Chefes Mega, Tera e Gigantamax, e gigantes do tamanho de prédio', [['Raids', 'Entre pelo cristal, sozinho ou com os amigos. Venceu, aperte Y e o chefe é seu, sem sorteio.'], ['Colossos', 'Um pokémon de mais de 40 blocos aparece no mundo e o servidor inteiro bate junto. Quem ajuda leva dinheiro, chave de skin e o pokémon.']]],
   ['Batalhas', 'Liga, ginásios, arena e torre', [['Liga dos Animes', 'Dez líderes, cada um na sua ilha, com dois capangas antes. Vencer dá insígnia, dinheiro e chaves, e sobe o limite de nível do seu time.'], ['Ginásios', 'Cinco no Mundo de Exploração. Vença e o ginásio é seu: o seu time defende e você ganha dinheiro por hora.'], ['Arena', 'Ranqueada, com todo mundo no nível 50.'], ['Torre', 'Andares sem fim, cada vez mais difíceis.']]],
@@ -181,7 +193,7 @@ $('jeitos').innerHTML = [
   ['Explorar', 'Expedições, safári, rastreio e pesca', [['Expedições', 'O pokémon do PC viaja e volta com itens, mesmo com você fora.'], ['Safári', 'Um tema novo toda segunda, com um raro em destaque.'], ['Rastreio', 'Junte pistas e siga os rastros até um raro.'], ['Pesca', 'Torneio de 8 minutos: ganha quem fisgar o maior.']]],
   ['Criar e negociar', 'Mercado, leilão, fazenda e creche', [['Mercado e leilão', 'Venda pros outros jogadores, até com o jogo fechado.'], ['Fazenda', 'Seus pokémon cuidam da horta, da mina e da cozinha.'], ['Creche', 'Cruze pokémon e choque ovos. O filhote herda dos pais.']]],
   ['Classes', 'Oito profissões, cada uma com os seus kits', [['Quais são', 'Treinador, Agricultor, Artesão, Criador, Pesquisador, Explorador, Comerciante e Construtor.'], ['Níveis', 'De Aprendiz a Mestre. Cada nível libera um kit melhor.']]],
-].map(([n, r, l]) => `<details name="fazer"><summary><strong>${n}</strong><span>${r}</span></summary><dl>${l.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></details>`).join('');
+].map(([n, r, l]) => `<details name="fazer" data-foto="${{ 'Raids e colossos': 'raids', Batalhas: 'batalhas', 'Clãs': 'clas', Explorar: 'explorar', 'Criar e negociar': 'negociar', Classes: 'classes' }[n]}"><summary><strong>${n}</strong><span>${r}</span></summary><dl>${l.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></details>`).join('');
 
 /* ---------- ranks da arena (iguais aos do jogo: Regras.java) ---------- */
 const LIGA = [['poke', 'Poké', 0, '#ff6f6f'], ['grande', 'Grande', 1100, '#6fb1ff'], ['ultra', 'Ultra', 1250, '#ffd84a'], ['luxo', 'Luxo', 1400, '#ff9d5c'], ['mestre', 'Mestre', 1550, '#c98aff'], ['lenda', 'Lenda', 1750, '#6ff0e0'], ['campeao', 'Campeão', Infinity, '#ffc93c']];
@@ -213,4 +225,5 @@ $('antigas').onclick = () => { $('antigas').remove(); $('patch').insertAdjacentH
   b.onclick = () => { parou = !v.paused; if (parou) v.pause(); else toca(); };
   const olha = new IntersectionObserver(([e]) => { if (e.isIntersecting && !parou) toca(); else if (!e.isIntersecting) v.pause(); }, { threshold: .25 }); olha.observe(v);
 }
+Object.assign(window, { Palco, lugar, totalLugares: LUGARES.length });
 }
