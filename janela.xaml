@@ -763,7 +763,6 @@
        <Rectangle Width="6" Height="18" Fill="#F5C451" Margin="0,0,10,0" VerticalAlignment="Center"/>
        <TextBlock Style="{StaticResource Cab}" Text="Configurações" VerticalAlignment="Center"/>
       </StackPanel>
-      <TextBlock Text="Ajuste o jogo, o servidor, a aparência e os arquivos do launcher." Foreground="{StaticResource Fraco}" FontSize="11.5" Margin="16,4,0,0"/>
      </StackPanel>
 
      <!-- Jogo: memoria e programa que abre -->
@@ -781,13 +780,13 @@
        <Border Height="1" Background="#1A3548" Margin="0,14,0,12"/>
        <DockPanel>
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
-         <Button x:Name="TrocaModo" Style="{StaticResource Chip}" Tag="&#xE8AB;" Content="Usar sem o Modrinth" Margin="0,0,8,0" Visibility="Collapsed"/>
-         <Button x:Name="AbreComEscolhe" Style="{StaticResource Chip}" Tag="&#xF12B;" Content="Escolher launcher" Margin="0,0,8,0"/>
-         <Button x:Name="AbreComPadrao" Style="{StaticResource Chip}" Tag="&#xE777;" Content="Usar o padrão"/>
+         <Button x:Name="AbreComEscolhe" Style="{StaticResource Chip}" Tag="&#xF12B;" Content="Escolher"/>
+         <Button x:Name="AbreComPadrao" Style="{StaticResource Chip}" Tag="&#xE777;" Content="Automático" Margin="8,0,0,0" Visibility="Collapsed"/>
+         <Button x:Name="AbreComInstala" Style="{StaticResource ChipVerde}" Tag="&#xE896;" Content="Instalar Minecraft" Margin="8,0,0,0" Visibility="Collapsed"/>
         </StackPanel>
         <StackPanel VerticalAlignment="Center">
          <TextBlock Text="Abrir o jogo com" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="12.5" Foreground="#F2FAFF"/>
-         <TextBlock x:Name="AbreComTxt" TextWrapping="Wrap" Foreground="#A9D2E3" FontSize="11" Margin="0,4,0,0"/>
+         <TextBlock x:Name="AbreComTxt" TextWrapping="Wrap" Foreground="#A9D2E3" FontSize="11" LineHeight="17" Margin="0,4,0,0"/>
         </StackPanel>
        </DockPanel>
       </StackPanel>
@@ -802,7 +801,7 @@
       </Grid.ColumnDefinitions>
 
       <!-- Coluna Esquerda: Servidor -->
-      <Border Grid.Column="0" Style="{StaticResource CardPainel}" VerticalAlignment="Stretch">
+      <Border x:Name="CfgCartao" Grid.Column="0" Style="{StaticResource CardPainel}" VerticalAlignment="Stretch">
        <DockPanel LastChildFill="False">
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
          <Border Width="28" Height="28" CornerRadius="7" Background="#102C22" BorderBrush="#34D16A" BorderThickness="1" Margin="0,0,10,0">
@@ -820,15 +819,14 @@
 
         <!-- Endereco (quem so joga) -->
         <StackPanel x:Name="CfgEnd" DockPanel.Dock="Top" Margin="0,0,0,14">
-         <TextBlock Text="Endereço do servidor" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="12.5" Foreground="#F2FAFF"/>
-         <TextBlock Text="Para quem só joga: com o endereço, o launcher mostra quem está online e o menu do jogo já sabe pra onde ir." TextWrapping="Wrap" Foreground="{StaticResource Fraco}" FontSize="11" LineHeight="17" Margin="0,4,0,8"/>
+         <TextBlock Text="Endereço do servidor" Margin="0,0,0,8" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="12.5" Foreground="#F2FAFF"/>
          <DockPanel>
           <Button x:Name="SalvaEnd" DockPanel.Dock="Right" Style="{StaticResource ChipVerde}" Height="37" VerticalAlignment="Center" Tag="&#xE74E;" Content="Salvar" Margin="8,1,0,0"/>
           <TextBox x:Name="End" Style="{StaticResource Campo}" Padding="10,0" Height="36" VerticalContentAlignment="Center" VerticalAlignment="Center" AutomationProperties.Name="Endereço do servidor"/>
          </DockPanel>
         </StackPanel>
 
-        <StackPanel DockPanel.Dock="Bottom">
+        <StackPanel x:Name="CfgPasta" DockPanel.Dock="Bottom">
          <Border Height="1" Background="#1A3548" Margin="0,0,0,12"/>
          <TextBlock Text="Pasta do servidor" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="12.5" Foreground="#F2FAFF"/>
          <Border Background="#071018" BorderBrush="#1A3548" BorderThickness="1" CornerRadius="7" Padding="10,7" Margin="0,6,0,10">
@@ -860,8 +858,7 @@
          <Border Background="#071018" BorderBrush="#1A3548" BorderThickness="1" CornerRadius="9" Padding="12,10">
           <CheckBox x:Name="Trocando" Style="{StaticResource Chave}">
            <StackPanel>
-            <TextBlock Text="Trocar a foto de fundo sozinho" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="11.5" Foreground="#F2FAFF"/>
-            <TextBlock Text="Alterna as fotos do servidor na aba Início." FontSize="10.5" Foreground="{StaticResource Fraco}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+            <TextBlock Text="Trocar a foto de fundo" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="11.5" Foreground="#F2FAFF"/>
            </StackPanel>
           </CheckBox>
          </Border>
@@ -877,15 +874,14 @@
            </Border>
            <TextBlock Text="LAUNCHER" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="13.5" Foreground="#F2FAFF" VerticalAlignment="Center"/>
           </StackPanel>
-          <TextBlock Text="Se algo falhar ao atualizar ou abrir o servidor, confira o registro de eventos." TextWrapping="Wrap" Foreground="{StaticResource Fraco}" FontSize="11" LineHeight="17" Margin="0,0,0,12"/>
-          <Button x:Name="Registro" Style="{StaticResource Chip}" Tag="&#xE8A5;" Content="Abrir registro do launcher" HorizontalAlignment="Left"/>
+          <Button x:Name="Registro" Style="{StaticResource Chip}" Tag="&#xE8A5;" Content="Ver registro" HorizontalAlignment="Left"/>
           <Button x:Name="SaiConta" Style="{StaticResource Chip}" Tag="&#xE77B;" Content="Sair da conta" HorizontalAlignment="Left" Margin="0,8,0,0" Visibility="Collapsed"/>
          </StackPanel>
          <StackPanel DockPanel.Dock="Bottom">
           <Border Height="1" Background="#1A3548" Margin="0,0,0,10"/>
           <DockPanel>
            <TextBlock x:Name="CfgVersao" DockPanel.Dock="Right" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="11" Foreground="#46F0D8"/>
-           <TextBlock Text="Seus mundos e mods extras nunca são apagados." FontSize="10.5" Foreground="{StaticResource Apagado}" TextWrapping="Wrap"/>
+           <TextBlock Text="Seus mundos e mods nunca são apagados." FontSize="10.5" Foreground="{StaticResource Apagado}" TextWrapping="Wrap"/>
           </DockPanel>
          </StackPanel>
         </DockPanel>
@@ -1013,7 +1009,7 @@
           <ColumnDefinition Width="*"/>
          </Grid.ColumnDefinitions>
          <Button x:Name="PastaJogo" Grid.Column="0" Style="{StaticResource Chip}" Tag="&#xF12B;" Content="Pasta" ToolTip="Abrir a pasta do jogo" AutomationProperties.Name="Pasta do jogo" Visibility="Collapsed"/>
-         <Button x:Name="DeNovo" Grid.Column="2" Style="{StaticResource Chip}" Tag="&#xE72C;" Content="Conferir" ToolTip="Conferir atualizações do jogo e do servidor" AutomationProperties.Name="Conferir de novo" IsEnabled="False"/>
+         <Button x:Name="DeNovo" Grid.Column="2" Style="{StaticResource Chip}" Tag="&#xE72C;" Content="Conferir" ToolTip="Conferir atualizações" AutomationProperties.Name="Conferir de novo" IsEnabled="False"/>
         </Grid>
        </StackPanel>
       </DockPanel>
@@ -1033,7 +1029,7 @@
         <DockPanel VerticalAlignment="Center">
          <Rectangle Width="5" Height="15" Fill="#34D16A" Margin="0,0,8,0"/>
          <TextBlock Style="{StaticResource Cab}" FontSize="15.5" Text="SERVIDOR"/>
-         <Rectangle Width="4" Height="4" Fill="#20D3B8" Margin="10,1,10,0" VerticalAlignment="Center"/>
+         <Rectangle x:Name="PtoTxtSrv" Width="4" Height="4" Fill="#20D3B8" Margin="10,1,10,0" VerticalAlignment="Center"/>
          <TextBlock x:Name="TxtSrv" Foreground="{StaticResource Fraco}" FontSize="11" Margin="0,1,12,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
         </DockPanel>
        </DockPanel>
@@ -1105,7 +1101,7 @@
 
         <!-- Mensagem discreta quando nao ha servidor ativo/dados -->
         <Border x:Name="SemDados" Visibility="Collapsed" Background="#071018" BorderBrush="#183142" BorderThickness="1" CornerRadius="9" Padding="12,16">
-         <TextBlock x:Name="SemDadosT" Text="Aguardando dados do servidor..." Foreground="{StaticResource Apagado}" FontSize="11" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxHeight="64" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+         <TextBlock x:Name="SemDadosT" Text="Conferindo..." Foreground="{StaticResource Apagado}" FontSize="11" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxHeight="64" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
         </Border>
        </Grid>
       </DockPanel>
@@ -1123,5 +1119,56 @@
     </StackPanel>
    </Grid>
   </Grid>
+
+  <!-- Pergunta unica: so para quem nao tem nenhum launcher conhecido -->
+  <Border x:Name="Pergunta" Grid.RowSpan="9" Background="#D9050B12" Visibility="Collapsed">
+   <Border Style="{StaticResource CardPainel}" Width="520" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="26,22">
+    <StackPanel>
+     <TextBlock Text="Você já tem o Minecraft?" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="18" Foreground="#F2FAFF"/>
+     <TextBlock Text="Só pergunto uma vez." TextWrapping="Wrap" Foreground="{StaticResource Fraco}" FontSize="12" LineHeight="18" Margin="0,8,0,16"/>
+     <Button x:Name="PergOficial" Style="{StaticResource ChipVerde}" Height="46" Tag="&#xE896;" Content="Instalar Minecraft"/>
+     <Button x:Name="PergOutro" Style="{StaticResource Chip}" Height="46" Tag="&#xF12B;" Content="Já tenho" Margin="0,10,0,0"/>
+     <Button x:Name="PergFecha" Style="{StaticResource Chip}" Tag="&#xE711;" Content="Agora não" HorizontalAlignment="Right" Margin="0,16,0,0"/>
+    </StackPanel>
+   </Border>
+  </Border>
+
+  <!-- Lista dos programas do PC -->
+  <Border x:Name="Programas" Grid.RowSpan="9" Background="#D9050B12" Visibility="Collapsed">
+   <Border Style="{StaticResource CardPainel}" Width="520" Height="520" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="26,22">
+    <DockPanel>
+     <TextBlock DockPanel.Dock="Top" Margin="0,0,0,12" Text="Qual programa você usa?" FontFamily="{DynamicResource Titulo}" FontWeight="SemiBold" FontSize="18" Foreground="#F2FAFF"/>
+     <Grid DockPanel.Dock="Top">
+      <TextBox x:Name="ProgBusca" Style="{StaticResource Campo}" Padding="10,0" Height="36" VerticalContentAlignment="Center" AutomationProperties.Name="Buscar programa"/>
+      <TextBlock x:Name="ProgDica" Text="Buscar" Foreground="{StaticResource Apagado}" FontSize="12" Margin="13,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+     </Grid>
+     <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+      <Button x:Name="ProgFecha" DockPanel.Dock="Right" Style="{StaticResource Chip}" Tag="&#xE711;" Content="Cancelar"/>
+      <Button x:Name="ProgArquivo" Style="{StaticResource Chip}" Tag="&#xE8B7;" Content="Não está na lista" HorizontalAlignment="Left"/>
+     </DockPanel>
+     <Grid Margin="0,10,0,0">
+      <ListBox x:Name="ProgLista" Background="#060D14" BorderBrush="#214256" BorderThickness="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Programas do PC">
+       <ListBox.ItemContainerStyle>
+        <Style TargetType="ListBoxItem">
+         <Setter Property="Template">
+          <Setter.Value>
+           <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="bd" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+            <ControlTemplate.Triggers>
+             <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="#14303F"/></Trigger>
+             <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="bd" Property="Background" Value="#14303F"/></Trigger>
+             <Trigger Property="IsSelected" Value="True"><Setter TargetName="bd" Property="Background" Value="#1B4A4C"/></Trigger>
+            </ControlTemplate.Triggers>
+           </ControlTemplate>
+          </Setter.Value>
+         </Setter>
+        </Style>
+       </ListBox.ItemContainerStyle>
+      </ListBox>
+      <TextBlock x:Name="ProgVazio" Text="Nada encontrado." Foreground="{StaticResource Apagado}" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+     </Grid>
+    </DockPanel>
+   </Border>
+  </Border>
  </Grid>
 </Window>

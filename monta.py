@@ -13,7 +13,10 @@ arq=[{'caminho':f['path'],'sha512':f['hashes']['sha512'],'tamanho':f['fileSize']
 # a versao que o launcher oficial do Minecraft abre: Fabric por cima do Minecraft, como o instalador do Fabric escreve
 mc,fl=I['dependencies']['minecraft'],I['dependencies']['fabric-loader']
 pf=json.load(urllib.request.urlopen(f'https://meta.fabricmc.net/v2/versions/loader/{mc}/{fl}/profile/json')); pf['time']=pf['releaseTime']='2026-01-01T00:00:00+0000'
-assert pf['inheritsFrom']==mc; fabric={'id':pf['id'],**poe('fabric.json',json.dumps(pf,indent=1).encode())}
+assert pf['inheritsFrom']==mc
+# na lista de versoes ela aparece como CobbleSpin; 'antiga' e a mesma versao com o nome do Fabric, que o launcher punha ate a 2.4.0 e agora tira
+antiga={'id':pf['id'],'sha512':sha(json.dumps(pf,indent=1).encode())}; pf['id']='CobbleSpin'
+fabric={'id':pf['id'],'antiga':antiga,**poe('fabric.json',json.dumps(pf,indent=1).encode())}
 # tudo que o nosso launcher precisa para abrir o jogo direto no Windows: arquivos da Mojang e do Fabric, com o SHA-1 de cada um
 def pega(u): return urllib.request.urlopen(u).read()
 pj=json.loads(pega(next(v['url'] for v in json.loads(pega('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json'))['versions'] if v['id']==mc)))
